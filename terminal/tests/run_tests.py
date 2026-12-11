@@ -297,6 +297,8 @@ RULE = E + b"[90m" + "─".encode() * 40 + E + b"[39m"
 MARK = "❯".encode() + WHITE_MARK + E + b"[39m"   # the mark as berkeDark leaves it
 BOX = ON_SCREEN + row_at(3) + RULE + row_at(4)    # the rule on row 3, the cursor at the start of row 4
 BOX_HIGHER = ON_SCREEN + row_at(2) + RULE + row_at(3)
+NAMED_RULE = E + b"[90m" + "─".encode() * 28 + b" my name " + "─".encode() * 3 + E + b"[39m"   # Claude Code 2.1.345
+RULE_ENDING_IN_TEXT = E + b"[90m" + "─".encode() * 31 + b" my name " + E + b"[39m"
 SHORT_RULE = E + b"[90m" + "─".encode() * 39 + E + b"[39m"
 LIST_POINTER = BOX + E + b"[96m" + "❯ x".encode() + E + b"[39m" + row_at(5, 3) + b"yz"
 SHELL_MODE = ON_SCREEN + row_at(3) + E + b"[91m" + "─".encode() * 40 + row_at(4) + b"! " + E + b"[39m" + b"ls"
@@ -329,6 +331,12 @@ INPUT_CASES = [
     ("a dim hint that starts with a digit does not turn the box into a code row",
      BOX + "❯ ".encode() + E + b"[2m1a 2b" + E + b"[22m" + row_at(4, 3) + b"7" + E + b"[K",
      BOX + MARK + b" " + E + b"[2m1a 2b" + E + b"[22m" + row_at(4, 3) + INPUT + b"7" + E + b"[K"),
+    ("a rule that carries the session's name is still the box's rule",
+     ON_SCREEN + row_at(3) + NAMED_RULE + row_at(4) + "❯ ab".encode(),
+     ON_SCREEN + row_at(3) + NAMED_RULE + row_at(4) + MARK + b" " + INPUT + b"ab"),
+    ("a rule that ends in text is no box",
+     ON_SCREEN + row_at(3) + RULE_ENDING_IN_TEXT + row_at(4) + "❯ ab".encode(),
+     ON_SCREEN + row_at(3) + RULE_ENDING_IN_TEXT + row_at(4) + MARK + b" ab"),
     ("a mark with no rule above is no input box",
      ON_SCREEN + row_at(4) + "❯ ab".encode(), ON_SCREEN + row_at(4) + MARK + b" ab"),
     ("a short rule is no box",

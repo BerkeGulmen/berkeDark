@@ -761,13 +761,21 @@ static void redraw_prompt_mark(const struct style *s, bool in_claude)
     }
 }
 
-/* A rule of Claude Code's input box: a row drawn from edge to edge with line characters. */
+/*
+ * A rule of Claude Code's input box: a row drawn from edge to edge with line characters. Since Claude Code
+ * 2.1.345 the upper rule can carry the session's name near its right end ("──── name ─"), so text may stand
+ * between a run of line characters from the left edge (a quarter of the row at least) and the line character
+ * in the last column.
+ */
 static bool is_rule_row(const struct screen *sc, int row)
 {
-    for (int column = 0; column < sc->columns; ++column)
-        if (sc->text[row][column] != 0x80)
-            return false;
-    return true;
+    int run = 0;
+
+    while (run < sc->columns && sc->text[row][run] == 0x80)
+        ++run;
+    if (run == sc->columns)
+        return true;
+    return run >= 3 && run >= sc->columns / 4 && sc->text[row][sc->columns - 1] == 0x80;
 }
 
 /* The mark of the input box: the program's default colour, or grey while Claude works, right under the box's rule. */
