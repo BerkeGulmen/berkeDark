@@ -62,6 +62,7 @@ STREAM_CASES = [
 
 
 BAND = E + b"[48;2;38;3;7m"
+SLANT, UPRIGHT = E + b"[3m", E + b"[23m"   # the user's own words are slanted (2026-12-13)
 SIDE = E + b"[0;38;2;0;0;0;48;2;38;3;7m"
 LINE = E + b"[0;38;2;0;0;0m"
 OPEN, CLOSE = E + b"[?2026h" + E + b"7", E + b"8" + E + b"[?2026l"
@@ -82,18 +83,18 @@ BOX_CASES = [
     # A band row in the middle of a 5 x 6 screen: lines above and below, sides on it.
     ("one band row",
      ON_SCREEN + row_at(3) + BAND + b"  ab  " + E + b"[49m" + FRAME_END,
-     ON_SCREEN + row_at(3) + BAND + b"  ab  " + E + b"[49m" + FRAME_END + OPEN
+     ON_SCREEN + row_at(3) + BAND + SLANT + b"  ab  " + E + b"[49m" + FRAME_END + OPEN
      + row_at(2) + LINE + "▁".encode() * 6 + row_at(4) + LINE + "▔".encode() * 6
      + row_at(3) + SIDE + "▏".encode() + row_at(3, 6) + "▕".encode() + CLOSE),
     # The prompt mark keeps its cell and the blank after it (the author, 2026-11-08); the line gives way to it.
     ("the prompt mark keeps its place, solid and white on a sent row",
      ON_SCREEN + row_at(3) + BAND + "❯ ab  ".encode() + E + b"[49m" + FRAME_END,
-     ON_SCREEN + row_at(3) + BAND + "❯".encode() + SENT_MARK + E + b"[39m" + " ab  ".encode() + E + b"[49m" + FRAME_END
+     ON_SCREEN + row_at(3) + BAND + SLANT + "❯".encode() + SENT_MARK + E + b"[39m" + " ab  ".encode() + E + b"[49m" + FRAME_END
      + OPEN + row_at(2) + LINE + "▁".encode() * 6 + row_at(4) + LINE + "▔".encode() * 6
      + row_at(3) + SIDE + row_at(3, 6) + "▕".encode() + CLOSE),
     ("the grey mark of a sent row turns solid and white, the grey comes back",
      ON_SCREEN + row_at(3) + E + b"[90m" + BAND + "❯ a".encode(),
-     ON_SCREEN + row_at(3) + E + b"[90m" + BAND + "❯".encode() + SENT_MARK + E + b"[90m" + " a".encode()),
+     ON_SCREEN + row_at(3) + E + b"[90m" + BAND + SLANT + "❯".encode() + SENT_MARK + E + b"[90m" + " a".encode()),
     ("the input row's mark in white",
      ON_SCREEN + row_at(5) + E + b"[39m" + "❯\u00a0".encode(),
      ON_SCREEN + row_at(5) + E + b"[39m" + "❯".encode() + WHITE_MARK + E + b"[39m" + "\u00a0".encode()),
@@ -106,11 +107,11 @@ BOX_CASES = [
     ("no white mark on the normal screen", row_at(5) + "❯".encode(), row_at(5) + "❯".encode()),
     ("no line on a used row",
      ON_SCREEN + row_at(2) + b"x" + row_at(3) + BAND + b"      " + E + b"[49m" + row_at(4) + b"y" + FRAME_END,
-     ON_SCREEN + row_at(2) + b"x" + row_at(3) + BAND + b"      " + E + b"[49m" + row_at(4) + b"y" + FRAME_END + OPEN
+     ON_SCREEN + row_at(2) + b"x" + row_at(3) + BAND + SLANT + b"      " + E + b"[49m" + row_at(4) + UPRIGHT + b"y" + FRAME_END + OPEN
      + row_at(3) + SIDE + "▏".encode() + row_at(3, 6) + "▕".encode() + CLOSE),
     ("no box while the program holds a saved cursor",
      ON_SCREEN + E + b"7" + row_at(3) + BAND + b"  ab  " + E + b"[49m" + FRAME_END,
-     ON_SCREEN + E + b"7" + row_at(3) + BAND + b"  ab  " + E + b"[49m" + FRAME_END),
+     ON_SCREEN + E + b"7" + row_at(3) + BAND + SLANT + b"  ab  " + E + b"[49m" + FRAME_END),
     ("nothing without the band", ON_SCREEN + row_at(3) + b"ab" + FRAME_END, ON_SCREEN + row_at(3) + b"ab" + FRAME_END),
     ("nothing on the normal screen", row_at(3) + BAND + b"      " + FRAME_END, row_at(3) + BAND + b"      " + FRAME_END),
 ]
@@ -228,7 +229,7 @@ NUMBER_CASES = [
     ("second input row stays",
      ON_SCREEN + row_at(4) + E + b"[39m" + "❯ a".encode() + row_at(5, 3) + b"42 ",
      ON_SCREEN + row_at(4) + E + b"[39m" + "❯".encode() + WHITE_MARK + E + b"[39m" + b" a" + row_at(5, 3) + b"42 "),
-    ("sent row stays", ON_SCREEN + row_at(2) + BAND + b"  42 ", ON_SCREEN + row_at(2) + BAND + b"  42 "),
+    ("sent row stays", ON_SCREEN + row_at(2) + BAND + b"  42 ", ON_SCREEN + row_at(2) + BAND + SLANT + b"  42 "),
     ("tool result stays", ON_SCREEN + row_at(2, 3) + "⎿  Added 1 line ".encode(), ON_SCREEN + row_at(2, 3) + "⎿  Added 1 line ".encode()),
     ("tool summary stays", ON_SCREEN + row_at(2, 3) + b"Reading 1 file ", ON_SCREEN + row_at(2, 3) + b"Reading 1 file "),
     ("list number stays, value goes", ON_SCREEN + row_at(2, 3) + b"1. a 7 ", ON_SCREEN + row_at(2, 3) + b"1. a 7 " + painted(2, 8, b"7")),
@@ -292,7 +293,7 @@ NUMBER_CASES = [
 
 
 # Claude Code's input box (2026-11-10): a rule from edge to edge, the mark, the typed text; on a 6 x 40 screen.
-INPUT = E + b"[38;2;63;255;127m"
+INPUT = SLANT + E + b"[38;2;63;255;127m"
 RULE = E + b"[90m" + "─".encode() * 40 + E + b"[39m"
 MARK = "❯".encode() + WHITE_MARK + E + b"[39m"   # the mark as berkeDark leaves it
 BOX = ON_SCREEN + row_at(3) + RULE + row_at(4)    # the rule on row 3, the cursor at the start of row 4
@@ -319,12 +320,12 @@ INPUT_CASES = [
      BOX + E + b"[90m" + "❯".encode() + E + b"[39m" + b" " + INPUT + b"ab"),
     ("nothing under the lower rule",
      BOX_HIGHER + "❯ a".encode() + row_at(4) + RULE + row_at(5, 3) + b"xy",
-     BOX_HIGHER + MARK + b" " + INPUT + b"a" + row_at(4) + RULE + row_at(5, 3) + b"xy"),
+     BOX_HIGHER + MARK + b" " + INPUT + b"a" + row_at(4) + E + b"[90m" + UPRIGHT + RULE[5:] + row_at(5, 3) + b"xy"),
     ("leaving the box gives the colour back",
-     BOX + "❯ a".encode() + row_at(1) + b"z", BOX + MARK + b" " + INPUT + b"a" + row_at(1) + OFF + b"z"),
+     BOX + "❯ a".encode() + row_at(1) + b"z", BOX + MARK + b" " + INPUT + b"a" + row_at(1) + UPRIGHT + OFF + b"z"),
     ("the typed colour gives way to the program's and comes back",
      BOX + "❯ a".encode() + E + b"[96mb" + E + b"[39mc",
-     BOX + MARK + b" " + INPUT + b"a" + E + b"[96mb" + E + b"[39m" + INPUT + b"c"),
+     BOX + MARK + b" " + INPUT + b"a" + E + b"[96m" + UPRIGHT + b"b" + E + b"[39m" + INPUT + b"c"),
     ("italic right after typed text keeps its gold",
      BOX + "❯ a".encode() + row_at(1) + E + b"[3mi" + E + b"[23m",
      BOX + MARK + b" " + INPUT + b"a" + row_at(1) + E + b"[3m" + ON + b"i" + E + b"[23m" + OFF),
@@ -458,14 +459,14 @@ REPLY_CASES = [
      + row_at(4, 3) + b"- a" + FRAME_END),
     ("the user's own row is not reply text, the rows under it may be",
      ON_SCREEN + row_at(3) + BAND + b"  - a" + b" " * 35 + E + b"[49m" + row_at(5, 3) + b"- b" + FRAME_END,
-     ON_SCREEN + row_at(3) + BAND + b"  - a" + b" " * 35 + E + b"[49m" + row_at(5, 3) + b"- b" + FRAME_END + OPEN
+     ON_SCREEN + row_at(3) + BAND + SLANT + b"  - a" + b" " * 35 + E + b"[49m" + row_at(5, 3) + UPRIGHT + b"- b" + FRAME_END + OPEN
      + row_at(2) + LINE + "▁".encode() * 40 + row_at(4) + LINE + "▔".encode() * 40
      + row_at(3) + SIDE + "▏".encode() + row_at(3, 40) + "▕".encode() + CLOSE + settled(row_at(5, 3) + RED + b"-")),
     # While a long reply scrolls, Claude Code keeps the user's prompt on the top row, right above the reply's text.
     ("the user's prompt kept on the top row does not hide the reply under it",
      ON_SCREEN + row_at(1) + BAND + "❯ soru".encode() + b" " * 34 + E + b"[49m" + row_at(2, 3) + b"- a" + FRAME_END,
-     ON_SCREEN + row_at(1) + BAND + "❯".encode() + SENT_MARK + E + b"[39m" + b" soru" + b" " * 34 + E + b"[49m"
-     + row_at(2, 3) + b"- a" + FRAME_END + OPEN + row_at(1) + SIDE + row_at(1, 40) + "▕".encode() + CLOSE
+     ON_SCREEN + row_at(1) + BAND + SLANT + "❯".encode() + SENT_MARK + E + b"[39m" + b" soru" + b" " * 34 + E + b"[49m"
+     + row_at(2, 3) + UPRIGHT + b"- a" + FRAME_END + OPEN + row_at(1) + SIDE + row_at(1, 40) + "▕".encode() + CLOSE
      + settled(row_at(2, 3) + RED + b"-")),
     ("text typed into the input box is not reply text",
      ON_SCREEN + row_at(3) + RULE + row_at(4) + "❯ - [ ] a".encode() + FRAME_END,
@@ -597,6 +598,8 @@ WHITE = E + b"[38;2;255;255;255m"
 QWEN_SELECTION = E + b"[48;2;38;79;120m"
 SELECTION = E + b"[48;2;37;34;97m"           # the ground of berkeDark's selection class
 GROK_BAND = E + b"[48;2;33;33;39m"
+QWEN_INPUT, QWEN_SENT = E + b"[38;2;87;191;255m", E + b"[38;2;255;158;96m"   # the marks of Qwen Code's input row and sent message
+CODEX_INPUT, CODEX_SENT = E + b"[39;48;2;36;43;57m", E + b"[39;48;2;46;53;66m"   # Codex's bands on berkeDark's background
 
 OTHER_CASES = [
     # (name, taken as Claude Code's, given, wanted)
@@ -665,6 +668,43 @@ OTHER_CASES = [
     ("Grok's band on the normal screen too", False, GROK_BAND + b"x", GROK_BAND + BAND + b"x"),
     ("under Claude Code that ground stays", True, GROK_BAND + b"x", GROK_BAND + b"x"),
     ("a ground one step off stays", False, E + b"[48;2;33;33;40mx", E + b"[48;2;33;33;40mx"),
+    # Codex's two bands (0.177, measured 2026-12-13): the user's words on them are slanted, typed or sent.
+    ("Codex: what the user types on the input band is slanted, the bold mark upright", False,
+     ON_SCREEN + row_at(3) + CODEX_INPUT + E + b"[1m" + "›".encode() + E + b"[22m ab " + E + b"[49mz",
+     ON_SCREEN + row_at(3) + CODEX_INPUT + E + b"[1m" + "›".encode() + E + b"[22m" + SLANT + b" ab " + E + b"[49m" + UPRIGHT + b"z"),
+    ("Codex: a sent message is slanted, its next row too", False,
+     ON_SCREEN + row_at(2) + CODEX_SENT + E + b"[1m" + E + b"[2m" + "› ".encode() + E + b"[22mab" + row_at(3) + b"  cd",
+     ON_SCREEN + row_at(2) + CODEX_SENT + E + b"[1m" + E + b"[2m" + "› ".encode() + E + b"[22m" + SLANT + b"ab" + row_at(3) + b"  cd"),
+    ("Codex: the dim hint of an empty box stays upright", False,
+     ON_SCREEN + row_at(3) + CODEX_INPUT + E + b"[1m" + "›".encode() + E + b"[22m " + E + b"[2mAsk" + E + b"[22m",
+     ON_SCREEN + row_at(3) + CODEX_INPUT + E + b"[1m" + "›".encode() + E + b"[22m" + SLANT + b" " + E + b"[2m" + UPRIGHT + b"Ask" + E + b"[22m"),
+    ("Codex: a menu on the same ground stays upright", False,
+     ON_SCREEN + row_at(2) + E + b"[1m" + E + b"[48;2;99;168;248m" + "› 1. Update".encode() + row_at(3) + E + b"[22m" + CODEX_INPUT + b"  2. Skip",
+     ON_SCREEN + row_at(2) + E + b"[1m" + E + b"[48;2;99;168;248m" + "› 1. Update".encode() + row_at(3) + E + b"[22m" + CODEX_INPUT + b"  2. Skip"),
+    ("under Claude Code Codex's ground does nothing", True,
+     ON_SCREEN + row_at(3) + CODEX_INPUT + "› ab".encode(), ON_SCREEN + row_at(3) + CODEX_INPUT + "› ab".encode()),
+    # The Antigravity CLI (Gemini; 1.5.30, measured 2026-12-13) draws on the normal screen.
+    ("Antigravity: a typed character alone at the start of an update is slanted", False,
+     E + b"[?2026ha" + E + b"[?2026l" + E + b"[?2026h\r\nx", E + b"[?2026h" + SLANT + b"a" + E + b"[?2026l" + E + b"[?2026h\r\n" + UPRIGHT + b"x"),
+    ("Antigravity: a sent message is slanted on each row, the mark upright", False,
+     E + b"[?2026h\r\n" + E + b"[34;1m> ab" + E + b"[m\r\n" + E + b"[34;1m  cd" + E + b"[m\r\nx",
+     E + b"[?2026h\r\n" + E + b"[34;1m>" + SLANT + b" ab" + E + b"[m\r\n" + E + b"[34;1m" + SLANT + b"  cd" + E + b"[m\r\nx"),
+    ("Antigravity: the input row drawn again is slanted after its mark", False,
+     E + b"[?2026h\r\n" + E + b"[94m>" + E + b"[m ab\r\nx", E + b"[?2026h\r\n" + E + b"[94m>" + E + b"[m" + SLANT + b" ab\r\n" + UPRIGHT + b"x"),
+    ("Antigravity: a menu's rows stay upright", False,
+     E + b"[?2026h/\r\n" + E + b"[94m> /add" + E + b"[m\r\n  /agents", E + b"[?2026h" + SLANT + b"/\r\n" + E + b"[94m" + UPRIGHT + b"> /add" + E + b"[m\r\n  /agents"),
+    ("plain text outside an update stays upright", False, b"\r\nab", b"\r\nab"),
+    # Qwen Code (0.29.10, Ink, measured 2026-12-13 with berkeDark's theme) draws line by line.
+    ("Qwen Code: the input row's words are slanted after its mark, the next row too, the rule after them not", False,
+     b"\r\n  " + QWEN_INPUT + b"> " + BODY + b"ab" + E + b"[39m\r\n    " + BODY + b"cd" + E + b"[39m\r\n  " + QWEN_INPUT + b"--",
+     b"\r\n  " + QWEN_INPUT + b"> " + BODY + SLANT + b"ab" + E + b"[39m\r\n" + UPRIGHT + b"    " + BODY + SLANT + b"cd" + E + b"[39m\r\n"
+     + UPRIGHT + b"  " + QWEN_INPUT + b"--"),
+    ("Qwen Code: a sent message is slanted, the reply under the blank line not", False,
+     b"\r\n  " + QWEN_SENT + b">" + E + b"[39m " + BODY + b"ab" + E + b"[39m\r\n\r\n    " + BODY + b"cd",
+     b"\r\n  " + QWEN_SENT + b">" + E + b"[39m " + BODY + SLANT + b"ab" + E + b"[39m\r\n\r\n" + UPRIGHT + b"    " + BODY + b"cd"),
+    ("Qwen Code: a reply's rows stay upright", False,
+     b"\r\n  " + QWEN_SENT + "◆".encode() + E + b"[39m " + BODY + b"ab" + E + b"[39m\r\n    " + BODY + b"cd",
+     b"\r\n  " + QWEN_SENT + "◆".encode() + E + b"[39m " + BODY + b"ab" + E + b"[39m\r\n    " + BODY + b"cd"),
 ]
 
 
@@ -685,8 +725,8 @@ def run_other_cases():
 # Grok 1.0.89 in its terminal theme (2026-11-18): "--filter CHUNK 6 40 grok" takes the stream as Grok's.
 GROK_FRAME = ON_SCREEN + E + b"[?2026h"
 WINE = b"48;2;38;3;7"
-BAND_TEXT = E + b"[0;1;38;2;111;220;240;" + WINE + b"m"   # the words of a sent message: the pool's turquoise, on the band
-TYPED = E + b"[0;38;2;63;255;127m"                          # what the user types: the pool's spring green
+BAND_TEXT = E + b"[0;1;3;38;2;111;220;240;" + WINE + b"m"   # the words of a sent message: the pool's turquoise, on the band
+TYPED = E + b"[0;3;38;2;63;255;127m"                        # what the user types: the pool's spring green
 SENT_MARK_ON_BAND = E + b"[0;1;38;2;250;252;255;" + WINE + b"m" + "▶".encode()  # Grok's ❯ on the band, as under Claude Code
 INPUT_MARK_WHITE = E + b"[0;38;2;250;252;255m" + "❯".encode()               # Grok's ❯ in its input box, white
 FAINT = E + b"[0;38;2;110;115;128m"            # Grok's dim secondary text: the pool's faint grey
@@ -806,7 +846,7 @@ def run_grok_cases():
             got = subprocess.run([BINARY, "--filter", chunk, "8", "40", "grok"], input=given, capture_output=True).stdout
             ok = got.startswith(given) and (added is None or got[len(given):] == added)
             if name.startswith("a number on the band"):
-                ok = got.endswith(BAND_TEXT + b"pil" + E + b"[0;" + WINE + b"m " + E + b"[0;1;38;2;255;0;255;48;2;38;3;7m42" + E
+                ok = got.endswith(BAND_TEXT + b"pil" + E + b"[0;" + WINE + b"m " + E + b"[0;1;3;38;2;255;0;255;48;2;38;3;7m42" + E
                                   + b"[0;48;2;38;3;7m" + b" " * 24 + SIDE + "▕".encode() + grok_box_row(4, GROK_EMPTY_BAND)
                                   + row_at(5, 3) + LINE + "▔".encode() * 36 + E + b"8" + E + b"[?2026l")
             if not ok:

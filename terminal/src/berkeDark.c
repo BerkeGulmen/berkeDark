@@ -150,6 +150,9 @@ struct style {
     int foreground;      /* the program's colour mark: 30-37, 90-97, 38 (extended), 0 none */
     char extended[40];   /* the arguments after 38, to write the mark again */
     const char *syntax;  /* the syntax colour berkeDark has on the terminal, if any */
+    bool user_italic;    /* berkeDark has italic on the terminal: the user's own words, typed or sent */
+    bool other_band;     /* outside Claude Code: the background is Codex's band, of its input box or a sent message */
+    bool other_italic;   /* berkeDark has italic on the terminal for the words on that band */
     int ground;            /* the program's background when it is one of a diff's greys (235, 237, 238), else 0 */
     const char *ground_on; /* the ground berkeDark has on the terminal in its place, if any */
     bool is_apostrophe;    /* the character being printed belongs to a "string" that an apostrophe began */
@@ -165,6 +168,7 @@ struct screen {
     bool is_alternate;
     bool is_claude;  /* the full-screen program is Claude Code: its marks and diff colours apply */
     bool is_grok;    /* the full-screen program is Grok: its user band and code colours apply */
+    bool is_codex;   /* the full-screen program is Codex: the words on its bands are slanted */
     bool has_saved_cursor, is_insert, is_origin; /* the program's states in which numbers are left alone */
     bool is_no_wrap; /* the program turned automatic wrapping off; a terminal mode, so a new map keeps it */
     bool is_cursor_hidden; /* the program hid the terminal's cursor; a terminal mode, so a new map keeps it */
@@ -187,6 +191,7 @@ struct screen {
     unsigned char text[MAX_ROWS][MAX_COLUMNS]; /* 0: blank or a separator; 0x80: any non-ASCII character */
     unsigned glyphs[MAX_ROWS][MAX_COLUMNS];    /* the second map: GLYPH_CODE, GLYPH_PAINT and the marks */
     unsigned char looks[MAX_ROWS][MAX_COLUMNS]; /* the third map: how the program drew the cell */
+    unsigned char user_marks[MAX_ROWS];         /* 1: Codex drew its "›" on its band in the row's first cell */
 };
 
 struct interpreter {
@@ -199,6 +204,14 @@ struct interpreter {
     char parameters[256];
     struct style style, saved_style;
     struct screen screen;
+    bool is_agy_frame;    /* a synchronized update of the Antigravity CLI on the normal screen is being read */
+    bool agy_typed;       /* nothing but plain characters since that update began: what the user typed */
+    bool agy_line_start;  /* a line end came last: the next character starts a row */
+    bool agy_input_line;  /* the row began with the input mark: the plain text after it is the user's */
+    bool qwen_block;      /* Qwen Code: the rows being drawn belong to the user's message, typed or sent */
+    bool qwen_line;       /* the line being drawn is one of them */
+    bool line_has_text;   /* a character other than a blank was printed since the last line feed */
+    int line_indent;      /* the blanks printed before it */
 };
 
 static struct interpreter interpreter;
@@ -215,6 +228,7 @@ static bool has_map(const struct screen *sc);
 static void put_text(const char *text);
 static int read_parameter(const char *p);
 static bool foreground_is_claude(void);
+static bool foreground_is(const char *wanted);
 
 /*
  * Whether the program is Claude Code, which never draws in berkeDark's text colour by value nor asks for a block
@@ -343,6 +357,12 @@ static bool is_colour_value(const char *from, const char *to, const char *wanted
  * toward its foreground: with berkeDark's foot colours this ground (measured on Grok 1.0.89, 2026-11-18).
  */
 #define GROK_BAND_GROUND "48;2;33;33;39"
+/*
+ * Codex (0.177, measured 2026-12-13) blends its two bands from the terminal's background: on berkeDark's #070f1f
+ * the input box is #242b39 and a sent message #2e3542.
+ */
+#define CODEX_INPUT_GROUND "48;2;36;43;57"
+#define CODEX_SENT_GROUND "48;2;46;53;66"
 
 static void apply_style_sequence(struct interpreter *in)
 {
@@ -376,7 +396,7 @@ static void apply_style_sequence(struct interpreter *in)
         case 9: s->strike = true; break;
         case 21: s->underline = true; break;
         case 22: end_gutter_run(&in->screen); s->bold = s->dim = false; break;
-        case 23: s->italic = false; break;
+        case 23: s->italic = s->user_italic = s->other_italic = false; break;
         case 24: s->underline = false; break;
         case 27: s->reverse = false; break;
         case 29: s->strike = false; break;
@@ -422,7 +442,7 @@ static void apply_style_sequence(struct interpreter *in)
         case 40 ... 47:
         case 100 ... 107:
             s->background = true;
-            s->band = false;
+            s->band = s->other_band = false;
             s->ground = 0;
             s->ground_on = NULL;
             s->is_soft_cursor = s->is_selection = false;
@@ -443,9 +463,11 @@ static void apply_style_sequence(struct interpreter *in)
                               !is_claude_now(&in->screen);
             takes_selection = s->is_selection;
             takes_band = !in->screen.is_claude && is_colour_value(start, p, GROK_BAND_GROUND) && !is_claude_now(&in->screen);
+            s->other_band = in->screen.is_codex &&
+                            (is_colour_value(start, p, CODEX_INPUT_GROUND) || is_colour_value(start, p, CODEX_SENT_GROUND));
             break;
         case 49:
-            s->background = s->band = false;
+            s->background = s->band = s->other_band = false;
             s->ground = 0;
             s->ground_on = NULL;
             s->is_soft_cursor = s->is_selection = false;
@@ -484,6 +506,11 @@ static void apply_style_sequence(struct interpreter *in)
         put_text("\033[38" BODY_FOREGROUND "m");
     if (takes_band && s->background)
         put_text("\033[" BAND_BACKGROUND "m");
+    /* Claude Code: the user's sent words, on the band, are slanted; settle_syntax takes the slant away again. */
+    if (s->band && !s->user_italic && has_map(&in->screen) && in->screen.is_claude) {
+        put("\033[3m", 4);
+        s->user_italic = true;
+    }
 }
 
 /* The map of the screen. A write only ever changes the map, never the program's bytes. */
@@ -499,6 +526,7 @@ static void clear_map(struct screen *sc)
     memset(sc->text, 0, sizeof sc->text);
     memset(sc->glyphs, 0, sizeof sc->glyphs);
     memset(sc->looks, 0, sizeof sc->looks);
+    memset(sc->user_marks, 0, sizeof sc->user_marks);
     sc->is_dirty = false;
     memset(sc->edges, NO_EDGE, sizeof sc->edges);
     memset(sc->code_from, 0xff, sizeof sc->code_from);
@@ -586,12 +614,14 @@ static void scroll_rows(struct screen *sc, int top, int bottom, int count)
         memmove(sc->glyphs[top], sc->glyphs[top + amount], kept * sizeof sc->glyphs[0]);
         memmove(sc->looks[top], sc->looks[top + amount], kept * sizeof sc->looks[0]);
         memmove(&sc->edges[top], &sc->edges[top + amount], kept);
+        memmove(&sc->user_marks[top], &sc->user_marks[top + amount], kept);
         memmove(&sc->code_from[top], &sc->code_from[top + amount], kept * sizeof sc->code_from[0]);
         memset(sc->cells[bottom - amount + 1], 0, (size_t)amount * sizeof sc->cells[0]);
         memset(sc->text[bottom - amount + 1], 0, (size_t)amount * sizeof sc->text[0]);
         memset(sc->glyphs[bottom - amount + 1], 0, (size_t)amount * sizeof sc->glyphs[0]);
         memset(sc->looks[bottom - amount + 1], 0, (size_t)amount * sizeof sc->looks[0]);
         memset(&sc->edges[bottom - amount + 1], NO_EDGE, (size_t)amount);
+        memset(&sc->user_marks[bottom - amount + 1], 0, (size_t)amount);
         memset(&sc->code_from[bottom - amount + 1], 0xff, (size_t)amount * sizeof sc->code_from[0]);
     } else {
         memmove(sc->cells[top + amount], sc->cells[top], kept * sizeof sc->cells[0]);
@@ -599,12 +629,14 @@ static void scroll_rows(struct screen *sc, int top, int bottom, int count)
         memmove(sc->glyphs[top + amount], sc->glyphs[top], kept * sizeof sc->glyphs[0]);
         memmove(sc->looks[top + amount], sc->looks[top], kept * sizeof sc->looks[0]);
         memmove(&sc->edges[top + amount], &sc->edges[top], kept);
+        memmove(&sc->user_marks[top + amount], &sc->user_marks[top], kept);
         memmove(&sc->code_from[top + amount], &sc->code_from[top], kept * sizeof sc->code_from[0]);
         memset(sc->cells[top], 0, (size_t)amount * sizeof sc->cells[0]);
         memset(sc->text[top], 0, (size_t)amount * sizeof sc->text[0]);
         memset(sc->glyphs[top], 0, (size_t)amount * sizeof sc->glyphs[0]);
         memset(sc->looks[top], 0, (size_t)amount * sizeof sc->looks[0]);
         memset(&sc->edges[top], NO_EDGE, (size_t)amount);
+        memset(&sc->user_marks[top], 0, (size_t)amount);
         memset(&sc->code_from[top], 0xff, (size_t)amount * sizeof sc->code_from[0]);
     }
     sc->run_kind = 0;
@@ -946,13 +978,15 @@ static void print_code_point(struct interpreter *in, unsigned code_point)
             look |= (unsigned char)(LOOK_COLOUR | (s->foreground < 90 ? s->foreground - 30 : s->foreground - 82));
         if (s->dim)
             look |= LOOK_DIM;
-        if (s->italic)
+        if (s->italic || s->other_italic) /* berkeDark's own slant too: a number written again keeps it */
             look |= LOOK_ITALIC;
     }
     if (s->is_soft_cursor) {
         sc->soft_row = sc->row;
         sc->soft_column = sc->column;
     }
+    if (sc->column == 0)
+        sc->user_marks[sc->row] = code_point == 0x203a && s->other_band;
     for (int i = 0; i < width; ++i) {
         set_cell(sc, sc->row, sc->column, flags);
         sc->looks[sc->row][sc->column] = look;
@@ -2357,6 +2391,9 @@ static unsigned paint_style(const struct screen *sc, int row, int column, int ki
             style |= STYLE_BOLD | STYLE_ITALIC | STYLE_UNDERLINE;
         if (kind == PAINT_QUOTE_TEXT)
             style |= STYLE_ITALIC;
+        /* The user's own words are slanted, under Grok as under Claude Code: typed into the box, sent on the band. */
+        if (kind == PAINT_BAND_TEXT || kind == PAINT_INPUT_TEXT || kind == PAINT_BAND_NUMBER || kind == PAINT_BAND_DATE)
+            style |= STYLE_ITALIC;
         if (kind == PAINT_CODE_COMMENT || kind == PAINT_CODE_DECORATOR || kind == PAINT_COMMAND_OPTION ||
             kind == PAINT_CODE_PARAMETER)
             style |= STYLE_ITALIC;
@@ -3075,6 +3112,21 @@ static bool foreground_is_grok(void)
     return strcmp(name, "grok\n") == 0 || strncmp(name, "grok-", 5) == 0 || strcmp(name, "berkeDark-grok\n") == 0;
 }
 
+/*
+ * Whether that program has this process name (with its line end), as Codex and the Antigravity CLI are told; under
+ * --filter every stream that is another program's counts.
+ */
+static bool foreground_is(const char *wanted)
+{
+    if (program_master < 0)
+        return !filter_is_claude && !filter_is_grok;
+
+    char name[32];
+
+    foreground_name(name, sizeof name);
+    return strcmp(name, wanted) == 0;
+}
+
 /* Whether the program in the foreground of the pseudo-terminal is Claude Code, by its process name (Linux). */
 static bool foreground_is_claude(void)
 {
@@ -3145,6 +3197,7 @@ static void apply_private_modes(struct interpreter *in, bool is_on)
             sc->is_alternate = is_on;
             sc->is_claude = is_on && foreground_is_claude();
             sc->is_grok = is_on && !sc->is_claude && foreground_is_grok();
+            sc->is_codex = is_on && !sc->is_claude && !sc->is_grok && foreground_is("codex\n");
             clear_map(sc);
         } else if (mode == 6) {
             sc->is_origin = is_on;
@@ -3154,6 +3207,10 @@ static void apply_private_modes(struct interpreter *in, bool is_on)
             sc->is_no_wrap = !is_on;
         } else if (mode == 25) {
             sc->is_cursor_hidden = !is_on;
+        } else if (mode == 2026 && is_on) {
+            in->is_agy_frame = !sc->is_alternate && !sc->is_claude && foreground_is("agy\n");
+            in->agy_typed = in->is_agy_frame;
+            in->agy_line_start = in->agy_input_line = false;
         } else if (mode == 2026 && !is_on && has_map(sc)) {
             draw_box(in);
             settle_reply(in);
@@ -3419,6 +3476,7 @@ static void settle_ground(struct interpreter *in)
 }
 
 static const char punctuation_colour[] = SYNTAX_PUNCTUATION_COLOUR;
+static const char input_text_colour[] = INPUT_TEXT_COLOUR;
 
 static const char *wanted_syntax(const struct interpreter *in, unsigned char c)
 {
@@ -3430,7 +3488,7 @@ static const char *wanted_syntax(const struct interpreter *in, unsigned char c)
     /* Text typed into the input box: after the mark and its blank, where the program chose no colour. */
     if (s->foreground == 0 && !s->background && !s->reverse && s->tint == NULL && sc->column >= 2 &&
         sc->code_from[sc->row] < 0 && is_input_row(sc, sc->row))
-        return INPUT_TEXT_COLOUR;
+        return input_text_colour;
     /* Quoted text: the italic text beside a quote bar, bold or not; a top heading keeps its own colour. */
     if (s->italic && s->tint != NULL && !(s->bold && s->underline) && !s->background && !s->reverse &&
         is_after_quote_bar(sc))
@@ -3450,6 +3508,85 @@ static const char *wanted_syntax(const struct interpreter *in, unsigned char c)
     }
 }
 
+/*
+ * Whether the cursor's row belongs to a message of the user under Codex: the row that begins with Codex's "›" drawn
+ * on its band, or a row under it whose first cell is a blank on a background (a long message's next rows).
+ */
+static bool is_codex_user_row(const struct screen *sc)
+{
+    if (!has_map(sc) || sc->row >= sc->rows)
+        return false;
+    /* The row's first cell is being written now: what stood there before says nothing, the rows above do. */
+    for (int row = sc->column == 0 ? sc->row - 1 : sc->row; row >= 0 && row > sc->row - 40; --row) {
+        unsigned glyph = glyph_at(sc, row, 0);
+
+        if (glyph == 0x203a)
+            return sc->user_marks[row] != 0;
+        if (glyph > ' ' || (sc->cells[row][0] & CELL_USED) == 0)
+            return false;
+    }
+    return false;
+}
+
+/*
+ * The Antigravity CLI (Gemini; 1.5.30, measured 2026-12-13) leaves the full screen after its first picture and
+ * draws on the normal screen with relative moves, so no map tells where its rows are. The stream itself does:
+ * every character the user types arrives alone at the start of a synchronized update, as plain text; a sent
+ * message is bold in palette colour 4 from its ">" on, each row of it; and when the input row is drawn again, it is
+ * plain text after a ">" in palette colour 12 at the start of a line. Those are slanted; the marks stay upright.
+ */
+static bool is_agy_user_character(struct interpreter *in, unsigned char c)
+{
+    const struct style *s = &in->style;
+    bool is_at_line_start = in->agy_line_start;
+
+    if (!in->is_agy_frame)
+        return false;
+    in->agy_line_start = false;
+    if (in->screen.is_alternate || s->background || s->reverse || s->dim || s->underline || s->strike)
+        return false;
+    if (s->foreground == 34 && s->bold)
+        return !(is_at_line_start && c == '>');
+    if (c == '>' && is_at_line_start && s->foreground == 94 && !s->bold)
+        in->agy_input_line = true;
+    if (s->foreground == 0 && !s->bold)
+        return in->agy_typed || in->agy_input_line;
+    return false;
+}
+
+/*
+ * Qwen Code (0.29.10, its Ink interface, measured 2026-12-13 with berkeDark's theme) draws every row again, line by
+ * line, on the normal screen. The user's message begins with ">" as the first character of a line, in the theme's
+ * AccentBlue in the input box and in its AccentPurple once sent; the words follow in berkeDark's text colour, and a
+ * long message goes on in lines indented by four blanks or more. A blank line or any other line ends it. The words
+ * are slanted; the mark, and the cell Qwen Code draws as its cursor, stay as they are.
+ */
+#define QWEN_INPUT_MARK ";2;87;191;255"
+#define QWEN_SENT_MARK ";2;255;158;96"
+
+static bool is_qwen_user_character(struct interpreter *in, unsigned char c)
+{
+    const struct style *s = &in->style;
+
+    if (in->screen.is_claude || in->screen.is_grok || in->screen.is_codex)
+        return false;
+    if (!in->line_has_text) {
+        if (c == ' ') {
+            ++in->line_indent;
+            return false;
+        }
+        in->line_has_text = true;
+        if (c == '>' && s->foreground == 38 && !s->background &&
+            (strcmp(s->extended, QWEN_INPUT_MARK) == 0 || strcmp(s->extended, QWEN_SENT_MARK) == 0)) {
+            in->qwen_block = in->qwen_line = true;
+            return false;
+        }
+        in->qwen_line = in->qwen_block && s->is_body && in->line_indent >= 4;
+        in->qwen_block = in->qwen_line;
+    }
+    return in->qwen_line && s->is_body && !s->background && !s->dim && !s->reverse;
+}
+
 static void settle_syntax(struct interpreter *in, unsigned char c)
 {
     struct style *s = &in->style;
@@ -3459,6 +3596,30 @@ static void settle_syntax(struct interpreter *in, unsigned char c)
 
     const char *wanted = wanted_syntax(in, c);
 
+    /*
+     * Codex: the user's own words are slanted on its two bands, typed or sent. The mark is bold and the hint of an
+     * empty box dim: both stay upright, and so does a menu Codex draws on the same ground.
+     */
+    bool wants_other_italic = (s->other_band && !s->bold && !s->dim && is_codex_user_row(&in->screen)) ||
+                              is_agy_user_character(in, c) || is_qwen_user_character(in, c);
+
+    if (wants_other_italic && !s->other_italic) {
+        put("\033[3m", 4);
+        s->other_italic = true;
+    } else if (!wants_other_italic && s->other_italic) {
+        if (!s->italic)
+            put("\033[23m", 5);
+        s->other_italic = false;
+    }
+    /* The user's own words are slanted: typed into the input box here, sent on the band in apply_style_sequence. */
+    if (wanted == input_text_colour && !s->user_italic) {
+        put("\033[3m", 4);
+        s->user_italic = true;
+    } else if (wanted != input_text_colour && s->user_italic && !s->band) {
+        if (!s->italic)
+            put("\033[23m", 5);
+        s->user_italic = false;
+    }
     if (wanted == s->syntax)
         return;
     if (wanted != NULL) {
@@ -3481,6 +3642,19 @@ static void interpret(struct interpreter *in, const unsigned char *data, size_t 
         unsigned char c = data[i];
         if (in->state == GROUND && (c < 0x20 || c == 0x7f) && in->screen.word_length > 0)
             end_word(&in->screen);
+        if (in->state == GROUND && c == '\n') {
+            if (!in->line_has_text)
+                in->qwen_block = false; /* a blank line ends the user's message */
+            in->line_has_text = in->qwen_line = false;
+            in->line_indent = 0;
+        }
+        if (in->state == GROUND && in->is_agy_frame && (c < 0x20 || c == 0x7f)) {
+            in->agy_typed = false; /* a sequence or a control character: what follows is the program's own drawing */
+            if (c != 0x1b)
+                in->agy_line_start = c == '\r' || c == '\n';
+            if (c == '\n')
+                in->agy_input_line = false;
+        }
         if (in->state == GROUND && c >= 0x20 && c != 0x7f && (c < 0x80 || c >= 0xc0)) {
             settle_syntax(in, c);
             settle_ground(in);
