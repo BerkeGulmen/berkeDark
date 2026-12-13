@@ -3563,6 +3563,10 @@ static bool is_agy_user_character(struct interpreter *in, unsigned char c)
  */
 #define QWEN_INPUT_MARK ";2;87;191;255"
 #define QWEN_SENT_MARK ";2;255;158;96"
+/* The input row's mark in the other approval modes (measured 2026-12-13, 0.29.10): "> " in AccentYellowDim under
+ * auto-edit, "* " in AccentRedDim under YOLO; "> " in AccentPurple under default and plan, as a sent message. */
+#define QWEN_AUTO_EDIT_MARK ";2;255;210;92"
+#define QWEN_YOLO_MARK ";2;255;68;85"
 
 static bool is_qwen_user_character(struct interpreter *in, unsigned char c)
 {
@@ -3576,8 +3580,10 @@ static bool is_qwen_user_character(struct interpreter *in, unsigned char c)
             return false;
         }
         in->line_has_text = true;
-        if (c == '>' && s->foreground == 38 && !s->background &&
-            (strcmp(s->extended, QWEN_INPUT_MARK) == 0 || strcmp(s->extended, QWEN_SENT_MARK) == 0)) {
+        if (((c == '>' && (strcmp(s->extended, QWEN_INPUT_MARK) == 0 || strcmp(s->extended, QWEN_SENT_MARK) == 0 ||
+                           strcmp(s->extended, QWEN_AUTO_EDIT_MARK) == 0)) ||
+             (c == '*' && strcmp(s->extended, QWEN_YOLO_MARK) == 0)) &&
+            s->foreground == 38 && !s->background) {
             in->qwen_block = in->qwen_line = true;
             return false;
         }
