@@ -112,4 +112,11 @@ heading line, so it cannot be told apart and gets no band there. A file Grok rea
 "Read <file>"; there is no code to colour. Measured with Grok 1.0.89; a later Grok that draws these
 differently keeps its own colours until berkeDark follows it.
 
+## Your words in italic
+
+Run inside berkeDark's colour interpreter, every tool here, and the Antigravity CLI, sets what you write in
+italic: the text you type and the message you sent; the replies stay upright. Under Qwen Code your words also
+take the pool's colours, spring green while you type and turquoise once sent, so they stand apart from the
+reply's cream. Nothing needs setting; how each tool is recognised, and the limits, are in `../terminal/README.md`.
+
 Tested with Qwen Code 0.27.1 and 0.28.0 (its Ink interface under Node and its OpenTUI interface under Bun), Codex 0.167.0 and Grok 1.0.89 (answered by a local stand-in endpoint, no account) on Void Linux in foot.

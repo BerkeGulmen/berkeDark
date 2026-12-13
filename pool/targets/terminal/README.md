@@ -124,6 +124,30 @@ When the program is named `grok` (Grok itself, or the berkeDark-grok wrapper), o
   `@{code.constant.language}`, signs `@{code.punctuation}`, comments `@{code.comment}`; in a `diff` block the `+`
   `@{diff.added.mark}`, the added text `@{ansi.green}`, the `-` `@{diff.removed.mark}`.
 
+Your own words in italic, in every AI tool the interpreter knows: the text you type and the message you sent
+are slanted; marks, hints, menus and replies stay upright, and colours stay as they were (except under Qwen
+Code, below).
+
+- Claude Code and Grok: the input box and the band, known as above.
+- Codex (the full-screen program named `codex`): rows that begin with Codex's `›` on its two band grounds
+  (`#242b39`, `#2e3542` on berkeDark's background), and the rows that continue them. Menus drawn on the same
+  ground stay upright.
+- The Antigravity CLI (named `agy`, run as `berkeDark agy` or from a berkeDark window): it draws on the normal
+  screen, so the stream itself is read; a character alone at the start of a synchronized update is typed text,
+  and a sent message is bold palette colour 4 after `>`. When it draws a message of several rows again in the
+  input box, only the first row is slanted.
+- Qwen Code: the words after the mark of its input row, by the mark's colour in each approval mode (Auto: `>` in
+  `#57bfff`; default and plan: `>` in `#ff9e60`; auto-edit: `>` in `#ffd25c`; YOLO: `*` in `#ff4455`), and after
+  the orange `>` of a sent message; their next rows are indented by four blanks. Here the words also take the
+  pool's colours: what you type `@{chat.user.input.text}`, a sent message `@{chat.user.message.text}`, so they stand
+  apart from the reply's cream. A sent message's mark ends its colour before the blank, the input row's mark keeps
+  it, which tells the two apart in default and plan mode. A number inside your text keeps the number colour and
+  stands upright.
+
+Codex and Qwen Code are recognised by colours that follow from berkeDark's background and theme; with another
+theme nothing is slanted. Measured with Claude Code 2.1.346, Codex 0.177.4, the Antigravity CLI 1.5.30 and
+Qwen Code 0.29.10 (its Ink interface; the OpenTUI interface was not measured).
+
 Tested on Void Linux with foot 1.28 and Claude Code 2.1.322. Not tested: other distributions,
 other terminals and other ways of installing Claude Code. macOS and Windows are not supported.
 

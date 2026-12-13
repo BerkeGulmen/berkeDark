@@ -2,6 +2,16 @@
 
 All notable changes to the "berkeDark" extension will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Your own words in italic in every AI tool, through the colour interpreter: the text you type and the message you sent are slanted in Claude Code, Codex, Grok, Qwen Code (in each of its approval modes: Auto, default, plan, auto-edit, YOLO) and the Antigravity CLI; marks, hints, menus and replies stay upright
+- Qwen Code: your sent message takes turquoise (`#6fdcf0`) and what you type spring green (`#3fff7f`), as in Claude Code and Grok, so your words stand apart from the reply's cream
+- README: a contents list, a design section, before-and-after pictures of the italic for all five tools, one table of what each AI tool gets, and a table of what was tested
+
+### Fixed
+- Claude Code 2.1.345 and later: the input box is found again when its upper rule carries the session's name, so typed text is spring green again
+
 ## [1.4.1] - 2026-11-23
 
 ### Added

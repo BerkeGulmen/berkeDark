@@ -1,38 +1,86 @@
 # berkeDark
 
-A complete dark environment built around the deep blue of the ocean. One look for your editor, your web browser, your terminal and the AI tools you run in it.
+A complete dark environment built around the deep blue of the ocean: one look for your editor, your web browser, your terminal and the AI tools you run in it.
+
+Most themes stop at the editor. berkeDark carries the same colours, with the same meanings, to every place you read text during a working day, and where a tool gives a theme no say it brings a remedy of its own.
 
 | Where | What you get |
 |---|---|
-| **VS Code** | A full colour theme: editor, syntax, sidebar, tabs and integrated terminal |
+| **VS Code** | A full colour theme: editor, syntax, semantic tokens, sidebar, tabs and the integrated terminal |
 | **Web browser** | A Chrome theme: deep blue frame, turquoise tabs and icons, amber bookmarks |
-| **Terminal** | A colour interpreter, colour files and an oh-my-zsh theme: italic, strikethrough and headings each get their own colour, in any program |
-| **AI tools** | Claude Code, Qwen Code, Codex and Grok in the same colours: replies, code, diffs and command lines |
+| **Terminal** | A colour interpreter, a palette for foot and an oh-my-zsh prompt: italic, strikethrough, headings, numbers and dates each get their own colour, in any program |
+| **AI tools** | Claude Code, Codex, Grok, Qwen Code and the Antigravity CLI in the same colours: replies, code, diffs, command lines, and your own words set apart from the answers |
 
 ![README Preview](./preview-readme.png)
 ![Python Preview](./preview-python.png)
 ![C/C++ Preview](./preview-c.png)
 
-## Features
-- Easy on the eyes - Carefully balanced contrast for long coding sessions
-- Rich syntax highlighting - Support for many programming languages
-- Semantic highlighting - Intelligent coloring based on code context
-- Complete UI theming - Sidebar, tabs, terminal, and more
+## Contents
 
-## Color Palette
-| Element | Hex |
-|---|---|
-| Background    | `#070f1f` |
-| Foreground    | `#ffe8c2` |
-| Keywords      | `#57bfff` |
-| Strings       | `#ffff00` |
-| Functions     | `#3f7fff` |
-| Classes/Types | `#57ab64` |
-| Numbers       | `#ff00ff` |
-| Parameters    | `#ff9e60` |
-| Comments      | `#707070` |
+- [Design](#design)
+- [Colour palette](#colour-palette)
+- [New: your own words stand apart](#new-your-own-words-stand-apart)
+- [Before and after](#before-and-after)
+- [Quick start](#quick-start)
+- [VS Code](#vs-code)
+- [Web browser](#web-browser)
+- [Terminal](#terminal)
+- [AI tools](#ai-tools)
+- [Your own colours](#your-own-colours)
+- [What the installer guarantees](#what-the-installer-guarantees)
+- [What was tested](#what-was-tested)
+- [One source](#one-source)
+- [Contributing](#contributing)
+- [Licensing](#licensing)
+
+## Design
+
+- **Different things look different.** A keyword, a number, a path, a heading and your own message each have a colour of their own, and that colour means the same thing in the editor, in the terminal and in an AI tool's reply.
+- **Colours that stay in harmony.** Warm cream text on a deep navy ground, with contrast balanced for long sessions.
+- **One source.** Every colour is decided once, in one file, and every theme file is written from it (see [One source](#one-source)).
+- **Nothing is taken from you.** berkeDark changes only its own keys in your settings, keeps what it replaces, and can be removed again without a trace (see [What the installer guarantees](#what-the-installer-guarantees)).
+
+## Colour palette
+
+| Element | Hex | Element | Hex |
+|---|---|---|---|
+| Background    | `#070f1f` | Numbers             | `#ff00ff` |
+| Foreground    | `#ffe8c2` | Parameters          | `#ff9e60` |
+| Keywords      | `#57bfff` | Comments            | `#707070` |
+| Strings       | `#ffff00` | Cursor              | `#ff9e60` |
+| Functions     | `#3f7fff` | Your message        | `#6fdcf0` on `#260307` |
+| Classes/Types | `#57ab64` | What you are typing | `#3fff7f` |
+
+## New: your own words stand apart
+
+In a long conversation the hard thing to find is your own question. berkeDark now sets everything you write in *italic*, both while you type it and after you send it, in all five AI tools. Marks, hints, menus and the tool's replies stay upright, and the colours stay as they were.
+
+With JetBrains Mono the italic has the single-storey "a" of handwriting, so your words are recognised at a glance. The shape comes from your terminal's italic font; berkeDark only asks for italic.
+
+**Claude Code**: your message in its box and the text in the input row.
+
+![Claude Code: your words before and after](./user-words-claude.png)
+
+**Codex**: the message you sent and the text in the composer; the reply between them stays upright.
+
+![Codex: your words before and after](./user-words-codex.png)
+
+**Grok**: your message on its band and the text in the input box.
+
+![Grok: your words before and after](./user-words-grok.png)
+
+**Antigravity CLI**: your message, on every one of its rows, and the text you type.
+
+![Antigravity CLI: your words before and after](./user-words-antigravity.png)
+
+**Qwen Code**: here your message and the reply shared one colour. Your sent message now takes turquoise (`#6fdcf0`) and what you type takes spring green (`#3fff7f`), as in Claude Code and Grok.
+
+![Qwen Code: your words before and after](./user-words-qwen.png)
+
+This needs nothing new from you: it is part of the colour interpreter (see [Terminal](#terminal)). A window that is already open keeps the look it had; open a new one.
 
 ## Before and after
+
 berkeDark brings its remedies where a tool's own theme cannot reach.
 
 **Claude Code**: a reply in berkeDark: headings by level, numbers, links, list marks, the table header and code each in their own colour, and your message in turquoise inside its box.
@@ -67,14 +115,13 @@ berkeDark brings its remedies where a tool's own theme cannot reach.
 
 ![Grok secondary text before and after](./grok-secondary-grey.png)
 
-## Installation
+## Quick start
 
-berkeDark is a thing that fixes every surface on its own: where a tool gives a theme no role, berkeDark
-supplies the remedy (its colour interpreter in the terminal, a theme file, a setting).
-
-### One command
-
-On Linux, from this folder (needs Python 3.11 or later; the terminal part also needs clang and runs on Linux only):
+| You want | Do this |
+|---|---|
+| The editor theme | Install **berkeDark** from the Extensions sidebar of VS Code |
+| The browser theme | Load the `browser` folder as an unpacked extension in Chrome |
+| The terminal and the AI tools, on Linux | Run `./berkedark install` in this folder |
 
 ```sh
 ./berkedark install                 # everything: terminal (foot and the colour interpreter), claude, qwen, codex, grok, ohmyzsh
@@ -84,97 +131,28 @@ On Linux, from this folder (needs Python 3.11 or later; the terminal part also n
 ./berkedark uninstall               # put every file back as it was
 ```
 
-It keeps each file it touches as it was, once, in `~/.local/state/berkeDark`, the first time it changes it.
-In a tool's settings file it changes only berkeDark's own keys (Claude Code's `theme` and `tui`, Qwen Code's
-`ui.theme`, Codex's `[tui] theme`, Grok's `[ui] theme` and `[features] terminal_theme`, oh-my-zsh's
-`ZSH_THEME`, the include line in foot's `foot.ini`) and leaves every other line, its line ends (CRLF stays
-CRLF) and its mode; JSON keeps the file's indentation, though an object written on one line inside a
-spread-out file comes out spread out. A file it cannot edit safely (JSON with comments, a key written another
-way, a file that is not UTF-8 or is read-only) it leaves alone and says what to set. A file reached through a
-symbolic link (stow, chezmoi) is written where the link points, and the link stays; a file with hard links is
-written in place. It checks what it wrote (valid JSON and TOML, no empty colour in Qwen Code's theme, the
-theme inside your home folder where Qwen Code requires it, foot's `--check-config`). Running it again changes
-nothing.
+The installer needs Python 3.11 or later. The terminal part also needs clang and runs on Linux only.
 
-`uninstall` takes berkeDark out again. A file berkeDark placed goes, and a file it replaced comes back. In a
-settings file only berkeDark's keys go back to what they were, so what you or the tool wrote there since
-(Codex's project trust, a sign-in, a model) stays; a key you changed yourself after the install stays as you
-set it. A settings file berkeDark made goes only when nothing else is left in it. When a file was untouched
-since the install, it comes back byte for byte. Before it changes a file that changed after the install, it
-saves the file beside it as `<file>.berkeDark-before-uninstall-<date>-<time>`. A file it cannot put back is
-named, the others are still done, and running `uninstall` again finishes the job.
+## VS Code
 
-For foot, berkeDark's include (`~/.config/foot/berkeDark.ini`) carries only its colours, its cursor and the
-line that starts your shell inside the colour interpreter: the `shell=` of your `foot.ini` (or of a file it
-includes), else `$SHELL`, else `/bin/sh`, started plainly when the interpreter is missing. Your font,
-padding, scrollback and the rest stay yours. The shell is fixed when you install, so run `install` again after
-you change it; a comment above the include in `foot.ini` says so. A shell command with characters `sh` would
-read (`$ ; | & `` ` `` quotes and the like) is left alone: then run programs as `berkeDark PROGRAM`. A `foot.ini` that berkeDark has to
-create starts with an include of the system's (`/etc/xdg/foot/foot.ini`), so that it hides nothing.
+A dark theme for the whole window, not only for the code.
 
-The patch for Qwen Code's ```diff blocks changes Qwen Code's own files, so it is never part of `install`: it
-is a step of its own, `./berkedark qwen-diff-patch` (see `cli/README.md`).
+- **Syntax**: 48 colour rules for program text, tuned for JavaScript and TypeScript, Python, C and C++, HTML, CSS and SCSS, JSON, YAML and Markdown; every other language takes the same classes.
+- **Semantic highlighting**: turned on, with 21 rules of its own, so a parameter, a class or a function keeps its colour wherever the language server recognises it, not only where a pattern matches.
+- **The workbench**: 155 colours for the sidebar, tabs, lists, the status bar, panels, menus and notifications. The current line stands on the wine band (`#260307`), the selection on indigo (`#252261`), and the cursor is orange (`#ff9e60`).
+- **The integrated terminal**: its sixteen colours are berkeDark's, the same palette the terminal part gives foot.
 
-### Your own colours
+### Install
 
-```sh
-./berkedark settings                # creates ~/.config/berkeDark/berkeDark.toml with commented examples
-```
-
-In that file you can change a colour of berkeDark's palette, or the colour of one class (what a colour is
-used for, from `pool/pool.json`):
-
-```toml
-[palette]
-cream = "#fff0d6"                              # the text colour, everywhere
-
-[roles]
-"prose.number" = { fg = "pink" }               # numbers standing alone in a reply
-"chat.user.input.text" = { fg = "#00ff00" }    # what you type in Claude Code
-```
-
-`./berkedark install` then writes every berkeDark file from the pool with your changes and installs them.
-Remove a line to go back to berkeDark's own colour.
-
-### VS Code
-1. Open **Extensions** sidebar (`Ctrl+Shift+X`)
+1. Open the **Extensions** sidebar (`Ctrl+Shift+X`)
 2. Search for `berkeDark`
 3. Click **Install**
-4. Open Command Palette (`Ctrl+Shift+P`) and select **Preferences: Color Theme**
-5. Select **berkeDark**
+4. Open the Command Palette (`Ctrl+Shift+P`) and choose **Preferences: Color Theme**
+5. Choose **berkeDark**
 
-From a VSIX file:
-1. Download the `.vsix` file
-2. Open VS Code
-3. Press `Ctrl+Shift+P` and type "Install from VSIX"
-4. Select the downloaded file
+From a VSIX file: download the `.vsix` file, press `Ctrl+Shift+P`, type "Install from VSIX" and choose the file. berkeDark needs VS Code 1.74 or later.
 
-### Web browser
-1. Open `chrome://extensions` and turn on **Developer mode**
-2. Click **Load unpacked**
-3. Select the `browser` folder of this repository
-
-### Terminal
-The `terminal` folder holds the colour interpreter and the colour files. It is plain C and needs only clang:
-
-```sh
-cd terminal
-sh build.sh install
-berkeDark
-```
-
-Every program started from that shell then shows its styles in berkeDark's colours. See `terminal/README.md` for running it in every new window.
-
-### Claude Code
-On Linux, `sh terminal/install.sh` gives Claude Code's full-screen interface the berkeDark look. It changes Claude Code's theme and display settings and keeps a backup of what it replaces; `terminal/README.md` says what it does, what was tested and how to remove it.
-
-### Qwen Code, Codex, Grok
-The `cli` folder holds berkeDark's theme for Qwen Code and for Codex, and the one setting that gives Grok the terminal's colours. `cli/README.md` says where each file goes and what each tool can show.
-
-### oh-my-zsh
-Copy `terminal/oh-my-zsh/berkeDark.zsh-theme` to `~/.oh-my-zsh/custom/themes/` and set `ZSH_THEME="berkeDark"` in `~/.zshrc`. Before each command it shows who you are, the machine, the folder, the git branch and the date and time. The line starts with `#`, so it does nothing if you copy and run it.
-
-## Recommended Settings
+### Recommended settings
 
 ```json
 {
@@ -187,27 +165,135 @@ Copy `terminal/oh-my-zsh/berkeDark.zsh-theme` to `~/.oh-my-zsh/custom/themes/` a
 }
 ```
 
-These are VS Code settings (`settings.json`). The two cursor settings change only the cursor of VS Code's
-editor. A terminal's cursor is set in the terminal (foot: `[cursor]` in `foot.ini`); the cursor Qwen Code draws
-is made to give way to it by the terminal's colour interpreter (see `terminal/README.md`).
+These go in VS Code's `settings.json`. VS Code skips a font that is not installed and takes the next one, so the lists work on every system: the editor prefers JetBrainsMono Nerd Font, then plain JetBrains Mono, and falls back to what the system has (Cascadia Mono or Consolas on Windows, Menlo on macOS, DejaVu Sans Mono on most Linux systems). JetBrainsMono and Terminess Nerd Font are free from [Nerd Fonts](https://www.nerdfonts.com/font-downloads).
 
-VS Code skips a font that is not installed and takes the next one, so these lists work on every system. The editor prefers JetBrainsMono Nerd Font, then plain JetBrains Mono; on macOS it then has Menlo. The terminal prefers Monaco on macOS, then Terminess Nerd Font. Without those, both use what the system already has: Cascadia Mono or Consolas on Windows and DejaVu Sans Mono on most Linux systems. JetBrainsMono and Terminess Nerd Font are free from [Nerd Fonts](https://www.nerdfonts.com/font-downloads).
+The two cursor settings change only the cursor of VS Code's editor. A terminal's cursor is set in the terminal (foot: `[cursor]` in `foot.ini`).
 
-## Language Support
+## Web browser
 
-Optimized syntax highlighting for:
-- JavaScript / TypeScript
-- Python
-- C / C++
-- HTML / CSS / SCSS
-- JSON / YAML
-- Markdown
-- And many more...
+A theme for Chrome and the browsers built on it: a deep blue frame and toolbar, turquoise tab titles and icons, amber bookmarks.
+
+1. Open `chrome://extensions` and turn on **Developer mode**
+2. Click **Load unpacked**
+3. Choose the `browser` folder of this repository
+
+## Terminal
+
+A terminal theme alone can only set the window's sixteen colours. When a program says "italic" or "strikethrough", it sends a style mark that carries no colour, and neither the terminal nor the program has a setting for it. berkeDark closes that gap with three parts:
+
+| Part | What it does |
+|---|---|
+| **The colour interpreter** (`berkeDark`) | Runs a program in a pseudo-terminal of its own, reads what the program prints and adds berkeDark's colour where the program gave none. Everything else passes through byte for byte. Plain C, the C library only. |
+| **The palette for foot** | berkeDark's sixteen colours and its orange cursor, as an include that leaves your font, padding and scrollback alone. |
+| **The oh-my-zsh prompt** | Before each command: who you are, the machine, the folder, the git branch, the date and the time. The line starts with `#`, so nothing happens if you copy and run it. |
+
+What the interpreter gives every program:
+
+- Italic, bold italic, strikethrough and top-level headings each in a colour of their own.
+- In the plain text of full-screen programs (`less`, `htop` and the like): numbers standing alone in `#ff00ff`, dates and times in `#e87fe0`.
+- The terminal's own cursor in place of a block a program asks for.
+- Text a program coloured itself keeps its colour, and so does dim text.
+
+For the AI tools it does more; see the next section.
+
+### Build and run
+
+```sh
+cd terminal
+sh build.sh install     # builds with clang and places ~/.local/bin/berkeDark
+```
+
+```sh
+berkeDark               # your shell inside the interpreter
+berkeDark vim notes     # any one program
+berkeDark --filter      # standard input to standard output
+```
+
+`./berkedark install terminal` does the same and also starts your shell inside the interpreter in every new foot window; without the interpreter the shell simply starts plainly. In another terminal, start programs as `berkeDark PROGRAM`, or start your shell with `berkeDark`.
+
+For the prompt alone: copy `terminal/oh-my-zsh/berkeDark.zsh-theme` to `~/.oh-my-zsh/custom/themes/` and set `ZSH_THEME="berkeDark"` in `~/.zshrc`.
+
+`terminal/README.md` lists every colour the interpreter adds, what it recognises and where its limits are.
+
+## AI tools
+
+Each tool takes from berkeDark what it can show through its own theme. What it cannot show, the colour interpreter adds when the tool runs inside it; that needs no change in how you start the tool once the interpreter runs in your terminal window.
+
+| Tool | Through the tool's own settings | Added by the colour interpreter |
+|---|---|---|
+| **Claude Code** | A theme file and the full-screen interface | Your message in a box on the wine band; reply text by kind (heading lines, labels, list and task marks, links, tables, quotes); code and diffs in berkeDark's classes; the parts of a command line; your words in italic |
+| **Codex** | A syntax theme (`.tmTheme`) for replies and code | Numbers and dates; your words in italic |
+| **Grok** | The terminal's sixteen colours (`theme = "terminal"`) | The band and box behind your message; code, diffs and reply text in berkeDark's classes; faint grey for notices; your words in italic |
+| **Qwen Code** | A theme file | A readable cursor and selection; numbers and dates; your words in italic, in turquoise and spring green |
+| **Antigravity CLI** | Nothing to set | Your words in italic |
+
+`./berkedark install` sets up Claude Code, Qwen Code, Codex and Grok. The Antigravity CLI needs only the interpreter around it: start it from a berkeDark terminal window, or as `berkeDark agy` where a launcher or tmux starts it for you.
+
+Where to read more: `terminal/README.md` for Claude Code and the interpreter, `cli/README.md` for Qwen Code, Codex and Grok (where each file goes by hand, and what each tool can and cannot show).
+
+Qwen Code has one more remedy that is never part of `install`, because it changes Qwen Code's own files: `./berkedark qwen-diff-patch` makes its ```diff blocks readable with a custom theme (see `cli/README.md`).
+
+### How your words are recognised, and the limits
+
+The interpreter recognises what each tool draws; it does not change the tool. A later version of a tool that draws these things differently keeps its own look until berkeDark follows it.
+
+- **Claude Code and Grok**: the input box and the band are known from their marks and grounds.
+- **Codex**: the rows that begin with Codex's `›` on its two band grounds, and the rows that continue them. Menus drawn on the same ground stay upright.
+- **Antigravity CLI**: it draws on the normal screen, so the stream itself is read. When it draws a message of several rows again in the input box (not while you type), only the first row is italic.
+- **Qwen Code**: the mark before your words, in each of its approval modes (Auto, default, plan, auto-edit and YOLO). A number inside your text keeps the number colour and stands upright.
+- Codex and Qwen Code are recognised by colours that follow from berkeDark's background and theme. With another theme, your words stay as the tool draws them.
+
+## Your own colours
+
+```sh
+./berkedark settings                # creates ~/.config/berkeDark/berkeDark.toml with commented examples
+```
+
+In that file you can change a colour of berkeDark's palette, or the colour of one class (what a colour is used for, from `pool/pool.json`):
+
+```toml
+[palette]
+cream = "#fff0d6"                              # the text colour, everywhere
+
+[roles]
+"prose.number" = { fg = "pink" }               # numbers standing alone in a reply
+"chat.user.input.text" = { fg = "#00ff00" }    # what you type in Claude Code
+```
+
+`./berkedark install` then writes every berkeDark file from the pool with your changes and installs them. Remove a line to go back to berkeDark's own colour.
+
+## What the installer guarantees
+
+**It keeps what it touches.** Each file is kept as it was, once, in `~/.local/state/berkeDark`, the first time berkeDark changes it. Running `install` again changes nothing.
+
+**It changes only its own keys.** In a tool's settings file these are Claude Code's `theme` and `tui`, Qwen Code's `ui.theme`, Codex's `[tui] theme`, Grok's `[ui] theme` and `[features] terminal_theme`, oh-my-zsh's `ZSH_THEME`, and the include line in foot's `foot.ini`. Every other line stays, with its line ends (CRLF stays CRLF) and the file's mode; JSON keeps the file's indentation, though an object written on one line inside a spread-out file comes out spread out.
+
+**It leaves alone what it cannot edit safely.** JSON with comments, a key written another way, a file that is not UTF-8 or is read-only: berkeDark says what to set and changes nothing. A file reached through a symbolic link (stow, chezmoi) is written where the link points, and the link stays; a file with hard links is written in place.
+
+**It checks what it wrote.** Valid JSON and TOML, no empty colour in Qwen Code's theme, the theme inside your home folder where Qwen Code requires it, and foot's `--check-config`.
+
+**`uninstall` takes berkeDark out again.** A file berkeDark placed goes, and a file it replaced comes back; a file untouched since the install comes back byte for byte. In a settings file only berkeDark's keys go back to what they were, so what you or the tool wrote there since (Codex's project trust, a sign-in, a model) stays, and a key you changed yourself after the install stays as you set it. A settings file berkeDark made goes only when nothing else is left in it. Before it changes a file that changed after the install, it saves that file beside it as `<file>.berkeDark-before-uninstall-<date>-<time>`. A file it cannot put back is named, the others are still done, and running `uninstall` again finishes the job.
+
+**For foot**, berkeDark's include (`~/.config/foot/berkeDark.ini`) carries only its colours, its cursor and the line that starts your shell inside the colour interpreter: the `shell=` of your `foot.ini` (or of a file it includes), else `$SHELL`, else `/bin/sh`, started plainly when the interpreter is missing. The shell is fixed when you install, so run `install` again after you change it; a comment above the include in `foot.ini` says so. A shell command with characters `sh` would read (`$ ; | & `` ` `` quotes and the like) is left alone: then run programs as `berkeDark PROGRAM`. A `foot.ini` that berkeDark has to create starts with an include of the system's (`/etc/xdg/foot/foot.ini`), so that it hides nothing.
+
+## What was tested
+
+| Part | Tested with |
+|---|---|
+| Terminal and installer | Void Linux, foot 1.28 |
+| Your words in italic | Claude Code 2.1.346, Codex 0.177.4, Grok, Antigravity CLI 1.5.30 and Qwen Code 0.29.10 (its Ink interface), each in a real window |
+| Themes for the AI tools | The versions named in `terminal/README.md` and `cli/README.md` |
+
+Not tested: other distributions and other terminals. The terminal part does not support macOS or Windows; the VS Code theme and the browser theme work wherever VS Code and Chrome do. Qwen Code's OpenTUI interface (under Bun) has not been measured for the italic.
+
+The interpreter has its own tests, run against every change: `python3 terminal/tests/run_tests.py`.
 
 ## One source
-Every colour here comes from one file, `pool/pool.json`: the colours by name and the things that use them. The theme, the browser theme, the terminal's files, the AI tools' themes and the colour codes in this text are written from it by `pool/tools/generate.py`, so a colour is decided once and looks the same everywhere. `pool/README.md` explains it.
+
+Every colour here comes from one file, `pool/pool.json`: the colours by name and the things that use them. The VS Code theme, the browser theme, the terminal's files, the AI tools' themes and the colour codes in this text are written from it by `pool/tools/generate.py`, so a colour is decided once and looks the same everywhere. `pool/README.md` explains it.
 
 ## Contributing
+
 Found an issue or want to suggest an improvement? Open an issue or pull request on [GitHub](https://github.com/BerkeGulmen/berkeDark).
 
 By sending a pull request you agree that your contribution may be distributed under all of berkeDark's licenses, including the commercial one.
