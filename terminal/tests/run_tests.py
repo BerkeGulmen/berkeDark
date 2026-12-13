@@ -598,6 +598,8 @@ WHITE = E + b"[38;2;255;255;255m"
 QWEN_SELECTION = E + b"[48;2;38;79;120m"
 SELECTION = E + b"[48;2;37;34;97m"           # the ground of berkeDark's selection class
 GROK_BAND = E + b"[48;2;33;33;39m"
+# Qwen Code: the user's words take the pool's colours and the slant (2026-12-13): typed green, sent turquoise.
+QWEN_TYPED_WORDS, QWEN_SENT_WORDS = E + b"[38;2;63;255;127m" + SLANT, E + b"[38;2;111;220;240m" + SLANT
 QWEN_INPUT, QWEN_SENT = E + b"[38;2;87;191;255m", E + b"[38;2;255;158;96m"   # the marks of Qwen Code's input row and sent message
 CODEX_INPUT, CODEX_SENT = E + b"[39;48;2;36;43;57m", E + b"[39;48;2;46;53;66m"   # Codex's bands on berkeDark's background
 
@@ -697,17 +699,17 @@ OTHER_CASES = [
     # Qwen Code (0.29.10, Ink, measured 2026-12-13 with berkeDark's theme) draws line by line.
     ("Qwen Code: the input row's words are slanted after its mark, the next row too, the rule after them not", False,
      b"\r\n  " + QWEN_INPUT + b"> " + BODY + b"ab" + E + b"[39m\r\n    " + BODY + b"cd" + E + b"[39m\r\n  " + QWEN_INPUT + b"--",
-     b"\r\n  " + QWEN_INPUT + b"> " + BODY + SLANT + b"ab" + E + b"[39m\r\n" + UPRIGHT + b"    " + BODY + SLANT + b"cd" + E + b"[39m\r\n"
+     b"\r\n  " + QWEN_INPUT + b"> " + BODY + QWEN_TYPED_WORDS + b"ab" + E + b"[39m\r\n" + UPRIGHT + b"    " + BODY + QWEN_TYPED_WORDS + b"cd" + E + b"[39m\r\n"
      + UPRIGHT + b"  " + QWEN_INPUT + b"--"),
     ("Qwen Code: a sent message is slanted, the reply under the blank line not", False,
      b"\r\n  " + QWEN_SENT + b">" + E + b"[39m " + BODY + b"ab" + E + b"[39m\r\n\r\n    " + BODY + b"cd",
-     b"\r\n  " + QWEN_SENT + b">" + E + b"[39m " + BODY + SLANT + b"ab" + E + b"[39m\r\n\r\n" + UPRIGHT + b"    " + BODY + b"cd"),
+     b"\r\n  " + QWEN_SENT + b">" + E + b"[39m " + BODY + QWEN_SENT_WORDS + b"ab" + E + b"[39m\r\n\r\n" + UPRIGHT + b"    " + BODY + b"cd"),
     ("Qwen Code: under YOLO the input row's mark is a red-dim star; the words are slanted", False,
      b"\r\n  " + E + b"[38;2;255;68;85m* " + BODY + b"ab" + E + b"[39m",
-     b"\r\n  " + E + b"[38;2;255;68;85m* " + BODY + SLANT + b"ab" + E + b"[39m"),
+     b"\r\n  " + E + b"[38;2;255;68;85m* " + BODY + QWEN_TYPED_WORDS + b"ab" + E + b"[39m"),
     ("Qwen Code: under auto-edit the input row's mark is yellow-dim; the words are slanted", False,
      b"\r\n  " + E + b"[38;2;255;210;92m> " + BODY + b"ab" + E + b"[39m",
-     b"\r\n  " + E + b"[38;2;255;210;92m> " + BODY + SLANT + b"ab" + E + b"[39m"),
+     b"\r\n  " + E + b"[38;2;255;210;92m> " + BODY + QWEN_TYPED_WORDS + b"ab" + E + b"[39m"),
     ("Qwen Code: a star in another colour marks nothing", False,
      b"\r\n  " + E + b"[38;2;255;92;124m* " + BODY + b"ab" + E + b"[39m",
      b"\r\n  " + E + b"[38;2;255;92;124m* " + BODY + b"ab" + E + b"[39m"),

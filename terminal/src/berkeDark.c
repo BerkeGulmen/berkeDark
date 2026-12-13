@@ -210,6 +210,9 @@ struct interpreter {
     bool agy_input_line;  /* the row began with the input mark: the plain text after it is the user's */
     bool qwen_block;      /* Qwen Code: the rows being drawn belong to the user's message, typed or sent */
     bool qwen_line;       /* the line being drawn is one of them */
+    bool qwen_after_mark; /* the mark was the last character printed: the blank after it tells typed from sent */
+    bool qwen_sent;       /* the message is a sent one: its words take the pool's colour of the user's sent text */
+    bool qwen_coloured;   /* berkeDark's colour for the user's words is on the terminal */
     bool line_has_text;   /* a character other than a blank was printed since the last line feed */
     int line_indent;      /* the blanks printed before it */
 };
@@ -484,8 +487,10 @@ static void apply_style_sequence(struct interpreter *in)
             break;
         ++p;
     }
-    if (colour_changed)
+    if (colour_changed) {
         s->syntax = NULL; /* the program's own mark reached the terminal after ours */
+        in->qwen_coloured = false;
+    }
     settle_tint(s, colour_changed);
     /*
      * Qwen Code draws its cursor itself, the character on a light grey ground, where the terminal's own cursor
@@ -3584,13 +3589,33 @@ static bool is_qwen_user_character(struct interpreter *in, unsigned char c)
                            strcmp(s->extended, QWEN_AUTO_EDIT_MARK) == 0)) ||
              (c == '*' && strcmp(s->extended, QWEN_YOLO_MARK) == 0)) &&
             s->foreground == 38 && !s->background) {
-            in->qwen_block = in->qwen_line = true;
+            in->qwen_block = in->qwen_line = in->qwen_after_mark = true;
+            in->qwen_sent = false;
             return false;
         }
         in->qwen_line = in->qwen_block && s->is_body && in->line_indent >= 4;
         in->qwen_block = in->qwen_line;
+    } else if (in->qwen_after_mark) {
+        /* A sent message's mark ends its colour before the blank; the input row's mark keeps it over the blank. */
+        in->qwen_after_mark = false;
+        in->qwen_sent = c == ' ' && s->foreground == 0;
     }
     return in->qwen_line && s->is_body && !s->background && !s->dim && !s->reverse;
+}
+
+/*
+ * Qwen Code draws the user's words and its own reply in the same text colour, so a question is lost among the
+ * answers. The user's words take the pool's colours as under Claude Code and Grok: what is being typed the input
+ * colour, a sent message the colour of the user's sent text. Qwen Code ends its colour itself at the line's end.
+ */
+static void settle_qwen_colour(struct interpreter *in, bool is_user_character)
+{
+    if (!is_user_character || in->qwen_coloured)
+        return;
+    put_text("\033[38;2;");
+    put_text(in->qwen_sent ? USER_TEXT_COLOUR : INPUT_TEXT_COLOUR);
+    put_text("m");
+    in->qwen_coloured = true;
 }
 
 static void settle_syntax(struct interpreter *in, unsigned char c)
@@ -3606,8 +3631,11 @@ static void settle_syntax(struct interpreter *in, unsigned char c)
      * Codex: the user's own words are slanted on its two bands, typed or sent. The mark is bold and the hint of an
      * empty box dim: both stay upright, and so does a menu Codex draws on the same ground.
      */
+    bool is_qwen_character = is_qwen_user_character(in, c);
     bool wants_other_italic = (s->other_band && !s->bold && !s->dim && is_codex_user_row(&in->screen)) ||
-                              is_agy_user_character(in, c) || is_qwen_user_character(in, c);
+                              is_agy_user_character(in, c) || is_qwen_character;
+
+    settle_qwen_colour(in, is_qwen_character);
 
     if (wants_other_italic && !s->other_italic) {
         put("\033[3m", 4);
