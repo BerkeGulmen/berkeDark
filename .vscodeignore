@@ -20,6 +20,7 @@ qwen-*.png
 grok-*.png
 claude-*.png
 codex-*.png
+user-words-*.png
 # the installer and its tests need the whole repository; not part of the extension
 berkedark
 tests/**

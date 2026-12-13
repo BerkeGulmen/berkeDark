@@ -2,7 +2,7 @@
 
 All notable changes to the "berkeDark" extension will be documented in this file.
 
-## [Unreleased]
+## [1.5.0] - 2026-12-13
 
 ### Added
 - Your own words in italic in every AI tool, through the colour interpreter: the text you type and the message you sent are slanted in Claude Code, Codex, Grok, Qwen Code (in each of its approval modes: Auto, default, plan, auto-edit, YOLO) and the Antigravity CLI; marks, hints, menus and replies stay upright
