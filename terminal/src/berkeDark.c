@@ -1208,8 +1208,25 @@ static void follow_cursor_sequence(struct interpreter *in, unsigned char final)
         break;
     case 'b': /* the last character again, amount times */
         keep_cursor_on_screen(sc);
-        for (int i = 0; i < amount && sc->column < sc->columns; ++i)
-            set_cell(sc, sc->row, sc->column++, blank_flags(&in->style) | CELL_USED);
+        /*
+         * The map takes what the last cell holds, so a rule drawn as one line character and a repeat (Claude Code
+         * 2.1.352 on a terminal that answers as foot) is still read as a rule. A wide character's cells are not
+         * copied: the map keeps the repeat's cells as used and unknown, as before.
+         */
+        for (int i = 0; i < amount && sc->column < sc->columns; ++i) {
+            int from = sc->column - 1;
+            bool is_copy = from >= 0 && (sc->cells[sc->row][from] & CELL_USED) != 0 &&
+                           (sc->glyphs[sc->row][from] & (unsigned)GLYPH_TAIL) == 0;
+            unsigned char text = is_copy ? sc->text[sc->row][from] : 0;
+            unsigned char look = is_copy ? sc->looks[sc->row][from] : 0;
+            unsigned glyph = is_copy ? sc->glyphs[sc->row][from] : 0;
+
+            set_cell(sc, sc->row, sc->column, blank_flags(&in->style) | CELL_USED);
+            sc->text[sc->row][sc->column] = text;
+            sc->looks[sc->row][sc->column] = look;
+            sc->glyphs[sc->row][sc->column] = glyph;
+            ++sc->column;
+        }
         break;
     case 'h':
     case 'l':

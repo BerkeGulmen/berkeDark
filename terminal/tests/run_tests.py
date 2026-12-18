@@ -298,6 +298,8 @@ RULE = E + b"[90m" + "─".encode() * 40 + E + b"[39m"
 MARK = "❯".encode() + WHITE_MARK + E + b"[39m"   # the mark as berkeDark leaves it
 BOX = ON_SCREEN + row_at(3) + RULE + row_at(4)    # the rule on row 3, the cursor at the start of row 4
 BOX_HIGHER = ON_SCREEN + row_at(2) + RULE + row_at(3)
+REPEATED_RULE = E + b"[90m" + "─".encode() + E + b"[38b" + "─".encode() + E + b"[39m"   # Claude Code 2.1.352 on foot
+REPEATED_NAMED_RULE = E + b"[90m" + "─".encode() + E + b"[27b" + b" my name " + "─".encode() * 3 + E + b"[39m"
 NAMED_RULE = E + b"[90m" + "─".encode() * 28 + b" my name " + "─".encode() * 3 + E + b"[39m"   # Claude Code 2.1.345
 RULE_ENDING_IN_TEXT = E + b"[90m" + "─".encode() * 31 + b" my name " + E + b"[39m"
 SHORT_RULE = E + b"[90m" + "─".encode() * 39 + E + b"[39m"
@@ -335,6 +337,12 @@ INPUT_CASES = [
     ("a rule that carries the session's name is still the box's rule",
      ON_SCREEN + row_at(3) + NAMED_RULE + row_at(4) + "❯ ab".encode(),
      ON_SCREEN + row_at(3) + NAMED_RULE + row_at(4) + MARK + b" " + INPUT + b"ab"),
+    ("under a rule drawn with a repeat (Claude Code 2.1.352), typed after the rows moved up",
+     ON_SCREEN + row_at(4) + REPEATED_RULE + row_at(5) + "❯ ".encode() + row_at(2) + E + b"[M" + row_at(4, 3) + b"ab",
+     ON_SCREEN + row_at(4) + REPEATED_RULE + row_at(5) + MARK + b" " + row_at(2) + E + b"[M" + row_at(4, 3) + INPUT + b"ab"),
+    ("under a rule with a repeat and the session's name",
+     ON_SCREEN + row_at(3) + REPEATED_NAMED_RULE + row_at(4) + "❯ ab".encode(),
+     ON_SCREEN + row_at(3) + REPEATED_NAMED_RULE + row_at(4) + MARK + b" " + INPUT + b"ab"),
     ("a rule that ends in text is no box",
      ON_SCREEN + row_at(3) + RULE_ENDING_IN_TEXT + row_at(4) + "❯ ab".encode(),
      ON_SCREEN + row_at(3) + RULE_ENDING_IN_TEXT + row_at(4) + MARK + b" ab"),

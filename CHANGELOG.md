@@ -2,6 +2,11 @@
 
 All notable changes to the "berkeDark" extension will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- Claude Code 2.1.352 on foot: typed text in the input box is spring green italic again. Claude Code now draws the box's rule as one line character and a repeat (`CSI b`), and the interpreter now copies the repeated cell, so the rule is found (#1)
+
 ## [1.5.0] - 2026-12-13
 
 ### Added
