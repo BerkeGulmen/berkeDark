@@ -120,7 +120,7 @@ berkeDark brings its remedies where a tool's own theme cannot reach.
 | You want | Do this |
 |---|---|
 | The editor theme | Install **berkeDark** from the Extensions sidebar of VS Code |
-| The browser theme | Load the `browser` folder as an unpacked extension in Chrome |
+| The browser theme | Add **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) |
 | The terminal and the AI tools, on Linux | Run `./berkedark install` in this folder |
 
 ```sh
@@ -173,9 +173,9 @@ The two cursor settings change only the cursor of VS Code's editor. A terminal's
 
 A theme for Chrome and the browsers built on it: a deep blue frame and toolbar, turquoise tab titles and icons, amber bookmarks.
 
-1. Open `chrome://extensions` and turn on **Developer mode**
-2. Click **Load unpacked**
-3. Choose the `browser` folder of this repository
+Open [berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) and click **Add to Chrome**.
+
+To load it from this repository instead, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `browser` folder.
 
 ## Terminal
 

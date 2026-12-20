@@ -37,34 +37,34 @@ def row(*cells):
     print(" " + "".join(cells))
 
 
-print(" \033[1;4mberkeDark renk paleti\033[0m")
+print(" \033[1;4mberkeDark colour palette\033[0m")
 
-heading("Terminal: zemin ve yazı")
-row(swatch("@{=navy}", "zemin"), swatch("@{=cream}", "yazı"), swatch("@{=orange}", "imleç"))
+heading("Terminal: ground and text")
+row(swatch("@{=navy}", "ground"), swatch("@{=cream}", "text"), swatch("@{=orange}", "cursor"))
 
-heading("Terminal: 16 renk paleti")
+heading("Terminal: the 16 colours")
 names = [
-    (0, "@{ansi.black}", "0 zeminle aynı"), (8, "@{ansi.bright-black}", "8 parlak siyah"),
-    (1, "@{ansi.red}", "1 kırmızı"), (9, "@{ansi.bright-red}", "9 parlak kırmızı"),
-    (2, "@{ansi.green}", "2 yeşil"), (10, "@{ansi.bright-green}", "10 parlak yeşil"),
-    (3, "@{ansi.yellow}", "3 sarı"), (11, "@{ansi.bright-yellow}", "11 parlak sarı"),
-    (4, "@{ansi.blue}", "4 mavi"), (12, "@{ansi.bright-blue}", "12 parlak mavi"),
-    (5, "@{ansi.magenta}", "5 eflatun"), (13, "@{ansi.bright-magenta}", "13 parlak eflatun"),
-    (6, "@{ansi.cyan}", "6 camgöbeği"), (14, "@{ansi.bright-cyan}", "14 parlak camgöbeği"),
-    (7, "@{ansi.white}", "7 krem"), (15, "@{ansi.bright-white}", "15 beyaz"),
+    (0, "@{ansi.black}", "0 as the ground"), (8, "@{ansi.bright-black}", "8 bright black"),
+    (1, "@{ansi.red}", "1 red"), (9, "@{ansi.bright-red}", "9 bright red"),
+    (2, "@{ansi.green}", "2 green"), (10, "@{ansi.bright-green}", "10 bright green"),
+    (3, "@{ansi.yellow}", "3 yellow"), (11, "@{ansi.bright-yellow}", "11 bright yellow"),
+    (4, "@{ansi.blue}", "4 blue"), (12, "@{ansi.bright-blue}", "12 bright blue"),
+    (5, "@{ansi.magenta}", "5 magenta"), (13, "@{ansi.bright-magenta}", "13 bright magenta"),
+    (6, "@{ansi.cyan}", "6 cyan"), (14, "@{ansi.bright-cyan}", "14 bright cyan"),
+    (7, "@{ansi.white}", "7 cream"), (15, "@{ansi.bright-white}", "15 white"),
 ]
 for first in range(0, len(names), 2):
     row(palette(*names[first]), palette(*names[first + 1]))
 
-heading("Terminal: yazı biçimleri")
-row(styled("0", "Düz yazı", "@{=cream}"), styled("1", "Kalın yazı", "@{=white}"), styled("3", "Eğik yazı", "@{=gold}"))
-row(styled("1;3", "Kalın ve eğik", "@{=lemon}"), styled("9", "Üstü çizili", "@{=parchment}"), styled("1;3;4", "En büyük başlık", "@{=yellow}"))
-row(styled("35", "Satır içi kod", "@{=lavender}"))
+heading("Terminal: text styles")
+row(styled("0", "Plain text", "@{=cream}"), styled("1", "Bold text", "@{=white}"), styled("3", "Italic text", "@{=gold}"))
+row(styled("1;3", "Bold and italic", "@{=lemon}"), styled("9", "Struck through", "@{=parchment}"), styled("1;3;4", "Top heading", "@{=yellow}"))
+row(styled("35", "Inline code", "@{=lavender}"))
 
-heading("VS Code: sözdizimi")
-row(swatch("@{=sky}", "anahtar kelime"), swatch("@{=yellow}", "dizge"), swatch("@{=blue}", "fonksiyon"))
-row(swatch("@{=moss}", "sınıf ve tür"), swatch("@{=magenta}", "sayı"), swatch("@{=orange}", "parametre"))
-row(swatch("@{=grey-comment}", "açıklama"), swatch("@{=sand}", "değişken"), swatch("@{=cream}", "yazı"))
+heading("VS Code: syntax")
+row(swatch("@{=sky}", "keyword"), swatch("@{=yellow}", "string"), swatch("@{=blue}", "function"))
+row(swatch("@{=moss}", "class and type"), swatch("@{=magenta}", "number"), swatch("@{=orange}", "parameter"))
+row(swatch("@{=grey-comment}", "comment"), swatch("@{=sand}", "variable"), swatch("@{=cream}", "text"))
 
-heading("Tarayıcı")
-row(swatch("@{=navy}", "çerçeve"), swatch("@{=turquoise}", "simgeler"), swatch("e8f4fc", "araç çubuğu yazısı"))
+heading("Browser")
+row(swatch("@{=navy}", "frame"), swatch("@{=turquoise}", "icons"), swatch("e8f4fc", "toolbar text"))

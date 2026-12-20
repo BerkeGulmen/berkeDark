@@ -37,34 +37,34 @@ def row(*cells):
     print(" " + "".join(cells))
 
 
-print(" \033[1;4mberkeDark renk paleti\033[0m")
+print(" \033[1;4mberkeDark colour palette\033[0m")
 
-heading("Terminal: zemin ve yazı")
-row(swatch("070f1f", "zemin"), swatch("ffe8c2", "yazı"), swatch("ff9e60", "imleç"))
+heading("Terminal: ground and text")
+row(swatch("070f1f", "ground"), swatch("ffe8c2", "text"), swatch("ff9e60", "cursor"))
 
-heading("Terminal: 16 renk paleti")
+heading("Terminal: the 16 colours")
 names = [
-    (0, "070f1f", "0 zeminle aynı"), (8, "6e7380", "8 parlak siyah"),
-    (1, "ff4455", "1 kırmızı"), (9, "ff5c7c", "9 parlak kırmızı"),
-    (2, "a9ec76", "2 yeşil"), (10, "3fff7f", "10 parlak yeşil"),
-    (3, "ffd25c", "3 sarı"), (11, "ffff00", "11 parlak sarı"),
-    (4, "3f7fff", "4 mavi"), (12, "57bfff", "12 parlak mavi"),
-    (5, "a3a5f5", "5 eflatun"), (13, "ff00ff", "13 parlak eflatun"),
-    (6, "12ab7f", "6 camgöbeği"), (14, "6fdcf0", "14 parlak camgöbeği"),
-    (7, "ffe8c2", "7 krem"), (15, "fafcff", "15 beyaz"),
+    (0, "070f1f", "0 as the ground"), (8, "6e7380", "8 bright black"),
+    (1, "ff4455", "1 red"), (9, "ff5c7c", "9 bright red"),
+    (2, "a9ec76", "2 green"), (10, "3fff7f", "10 bright green"),
+    (3, "ffd25c", "3 yellow"), (11, "ffff00", "11 bright yellow"),
+    (4, "3f7fff", "4 blue"), (12, "57bfff", "12 bright blue"),
+    (5, "a3a5f5", "5 magenta"), (13, "ff00ff", "13 bright magenta"),
+    (6, "12ab7f", "6 cyan"), (14, "6fdcf0", "14 bright cyan"),
+    (7, "ffe8c2", "7 cream"), (15, "fafcff", "15 white"),
 ]
 for first in range(0, len(names), 2):
     row(palette(*names[first]), palette(*names[first + 1]))
 
-heading("Terminal: yazı biçimleri")
-row(styled("0", "Düz yazı", "ffe8c2"), styled("1", "Kalın yazı", "fafcff"), styled("3", "Eğik yazı", "ffd25c"))
-row(styled("1;3", "Kalın ve eğik", "fff9c4"), styled("9", "Üstü çizili", "f5ebd0"), styled("1;3;4", "En büyük başlık", "ffff00"))
-row(styled("35", "Satır içi kod", "a3a5f5"))
+heading("Terminal: text styles")
+row(styled("0", "Plain text", "ffe8c2"), styled("1", "Bold text", "fafcff"), styled("3", "Italic text", "ffd25c"))
+row(styled("1;3", "Bold and italic", "fff9c4"), styled("9", "Struck through", "f5ebd0"), styled("1;3;4", "Top heading", "ffff00"))
+row(styled("35", "Inline code", "a3a5f5"))
 
-heading("VS Code: sözdizimi")
-row(swatch("57bfff", "anahtar kelime"), swatch("ffff00", "dizge"), swatch("3f7fff", "fonksiyon"))
-row(swatch("57ab64", "sınıf ve tür"), swatch("ff00ff", "sayı"), swatch("ff9e60", "parametre"))
-row(swatch("707070", "açıklama"), swatch("ffdf9f", "değişken"), swatch("ffe8c2", "yazı"))
+heading("VS Code: syntax")
+row(swatch("57bfff", "keyword"), swatch("ffff00", "string"), swatch("3f7fff", "function"))
+row(swatch("57ab64", "class and type"), swatch("ff00ff", "number"), swatch("ff9e60", "parameter"))
+row(swatch("707070", "comment"), swatch("ffdf9f", "variable"), swatch("ffe8c2", "text"))
 
-heading("Tarayıcı")
-row(swatch("070f1f", "çerçeve"), swatch("6fdcf0", "simgeler"), swatch("e8f4fc", "araç çubuğu yazısı"))
+heading("Browser")
+row(swatch("070f1f", "frame"), swatch("6fdcf0", "icons"), swatch("e8f4fc", "toolbar text"))

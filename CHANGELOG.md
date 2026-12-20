@@ -6,6 +6,11 @@ All notable changes to the "berkeDark" extension will be documented in this file
 
 ### Fixed
 - Claude Code 2.1.352 on foot: typed text in the input box is spring green italic again. Claude Code now draws the box's rule as one line character and a repeat (`CSI b`), and the interpreter now copies the repeated cell, so the rule is found (#1)
+- Claude Code's tables: lines and blanks no longer turn into rows of one digit (`8888888888`). Claude Code draws them as one character and a repeat (`CSI b`); when the interpreter had coloured a number in between, the terminal repeated that number's last digit. The interpreter now writes the program's own character
+
+### Changed
+- The terminal palette and the style sample (`terminal/tests/palette.py`, `sample.sh`) print English labels
+- Browser theme 1.3: the short description is in English, and the theme is in the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg)
 
 ## [1.5.0] - 2026-12-13
 
