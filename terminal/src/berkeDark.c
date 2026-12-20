@@ -215,6 +215,9 @@ struct interpreter {
     bool qwen_coloured;   /* berkeDark's colour for the user's words is on the terminal */
     bool line_has_text;   /* a character other than a blank was printed since the last line feed */
     int line_indent;      /* the blanks printed before it */
+    unsigned last_character; /* the program's last character, which CSI b repeats; 0: not known */
+    char held[16];           /* the start of a sequence that may be CSI b, kept back until that is known */
+    size_t held_length;
 };
 
 static struct interpreter interpreter;
@@ -244,6 +247,7 @@ static bool is_claude_now(const struct screen *sc)
 
 static unsigned char output[BLOCK_SIZE];
 static size_t output_length;
+static size_t own_output; /* bytes berkeDark itself wrote after the program's last character */
 static bool terminal_gone;
 
 static volatile sig_atomic_t child_exited, window_resized, quit_signal;
@@ -278,6 +282,7 @@ static void put(const void *data, size_t size)
             flush_output();
         output[output_length++] = bytes[i];
     }
+    own_output += size;
 }
 
 /*
@@ -920,6 +925,7 @@ static void print_code_point(struct interpreter *in, unsigned code_point)
     struct screen *sc = &in->screen;
     int width = code_point < 0x80 ? 1 : wcwidth((wchar_t)code_point);
 
+    in->last_character = 0;
     if (code_point >= 0x80 && join_character(sc, code_point, width))
         return;
     if (width == 0)
@@ -928,6 +934,9 @@ static void print_code_point(struct interpreter *in, unsigned code_point)
     /* Only a character the terminal surely draws as it was written is kept for writing again. */
     bool is_known = width > 0 && code_point <= 0x10ffff && (code_point < 0xd800 || code_point > 0xdfff);
 
+    if (is_known)
+        in->last_character = code_point;
+    own_output = 0;
     if (width < 0)
         width = 1;
     if (sc->column + width > sc->columns) {
@@ -3687,6 +3696,49 @@ static void settle_syntax(struct interpreter *in, unsigned char c)
     s->syntax = wanted;
 }
 
+static void release_held(struct interpreter *in)
+{
+    put(in->held, in->held_length);
+    own_output -= in->held_length; /* the program's bytes */
+    in->held_length = 0;
+}
+
+/*
+ * CSI b repeats the last character the terminal drew. When berkeDark has written a number again in its colour, that
+ * is the number's last digit and not the program's blank or line (Claude Code's tables, seen on 2026-12-20). So after
+ * output of berkeDark's own a sequence is kept back while it may be CSI b, and berkeDark then writes the program's
+ * character itself. Returns whether the byte was taken.
+ */
+static bool settle_repeat(struct interpreter *in, unsigned char c)
+{
+    struct screen *sc = &in->screen;
+    bool is_start = in->held_length == 0 && in->state == GROUND && c == 0x1b && own_output > 0 &&
+                    in->last_character != 0 && has_map(sc);
+    bool is_next = (in->held_length == 1 && c == '[') ||
+                   (in->held_length >= 2 && in->held_length + 1 < sizeof in->held && isdigit(c));
+
+    if (is_start || is_next) {
+        in->held[in->held_length++] = (char)c;
+        track(in, c);
+        return true;
+    }
+    if (in->held_length >= 2 && c == 'b') {
+        in->held[in->held_length] = '\0';
+        int amount = read_parameter(in->held + 2);
+        int most = sc->rows * sc->columns;
+
+        in->held_length = 0;
+        for (int i = 0; i < (amount < 1 ? 1 : amount) && i < most; ++i)
+            put_code_point(in->last_character);
+        own_output = 0;
+        track(in, c);
+        return true;
+    }
+    if (in->held_length > 0)
+        release_held(in);
+    return false;
+}
+
 static void interpret(struct interpreter *in, const unsigned char *data, size_t size)
 {
     for (size_t i = 0; i < size; ++i) {
@@ -3710,8 +3762,13 @@ static void interpret(struct interpreter *in, const unsigned char *data, size_t 
             settle_syntax(in, c);
             settle_ground(in);
         }
+        if (settle_repeat(in, c))
+            continue;
+        if (in->state == GROUND && c >= 0x20 && !has_map(&in->screen))
+            in->last_character = 0;
         put(&data[i], 1);
-        track(in, data[i]);
+        --own_output; /* the program's byte */
+        track(in, c);
     }
     flush_output();
 }
@@ -3919,6 +3976,8 @@ static int run_filter(size_t chunk, int rows, int columns)
     set_map_size(&interpreter.screen, rows, columns);
     while ((count = read(STDIN_FILENO, printed, chunk)) > 0)
         interpret(&interpreter, printed, (size_t)count);
+    release_held(&interpreter);
+    flush_output();
 
     return count < 0;
 }

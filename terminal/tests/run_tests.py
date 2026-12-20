@@ -218,6 +218,18 @@ def painted(row, column, text, bold=False, colour=b"255;0;255"):
     return E + b"7" + row_at(row, column) + E + (b"[0;1;38;2;" if bold else b"[0;38;2;") + colour + b"m" + text + E + b"8"
 
 NUMBER_CASES = [
+    ("a repeat after a number written again repeats the program's blank",
+     REPLY + b"%0 " + E + b"[6b|", REPLY + b"%0 " + painted(2, 3, b"%0") + b"      |"),
+    ("a repeat after a number on another row repeats the program's line",
+     REPLY + b"%18 " + row_at(3) + "─".encode() + E + b"[3b",
+     REPLY + b"%18 " + painted(2, 3, b"%18") + row_at(3) + "─".encode() + E + b"[3b"),
+    ("a line drawn over an old number repeats the line, not the number's last digit",
+     REPLY + b"x " + row_at(4, 3) + b"%18 " + row_at(4, 3) + "─".encode() + E + b"[9b|",
+     REPLY + b"x " + row_at(4, 3) + b"%18 " + painted(4, 3, b"%18") + row_at(4, 3) + "─".encode() + E + b"7" + row_at(4, 4) + E + b"[0m1" + row_at(4, 5) + E + b"[0m8" + E + b"8" +
+     ("─" * 9 + "|").encode()),
+    ("another sequence after a number passes whole",
+     REPLY + b"%0 " + E + b"[6C|" + E + b"[12;3H", REPLY + b"%0 " + painted(2, 3, b"%0") + E + b"[6C|" + E + b"[12;3H"),
+    ("a repeat with nothing written in between passes as it is", REPLY + b"ab " + E + b"[6b", REPLY + b"ab " + E + b"[6b"),
     ("a number in a reply", REPLY + b"pil 60 s", ON_SCREEN + row_at(2) + "● ".encode() + b"pil 60 " + painted(2, 7, b"60") + b"s"),
     ("words and names stay", REPLY + b"v10 W7 3D #3f7fff a_9.tex m/s ", REPLY + b"v10 W7 3D #3f7fff a_9.tex m/s "),
     ("date and time, then the row's end", REPLY + b"2026-11-08, 12:38 ", REPLY + b"2026-11-08, " + painted(2, 3, b"2026-11-08", colour=b"232;127;224") + b"12:38 " + painted(2, 15, b"12:38", colour=b"232;127;224")),
