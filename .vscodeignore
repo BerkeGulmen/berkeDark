@@ -15,6 +15,7 @@ browser/**
 !LICENSE-INTERNAL-USE.md
 pool/**
 cli/**
+web/**
 # before-and-after pictures: on GitHub only (the README's links reach them there)
 qwen-*.png
 grok-*.png
