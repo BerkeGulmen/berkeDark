@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>berkeDark</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="welcome.css">
+  <script src="welcome.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 data-text="name"></h1>
+    <p data-text="welcomeLook"></p>
+    <h2 data-text="welcomeQuestion"></h2>
+    <p class="sample" data-sample="welcomeSample"></p>
+    <p data-text="welcomeReads"></p>
+    <p data-text="welcomeKeeps"></p>
+    <div class="buttons">
+      <button type="button" id="yes" aria-pressed="false" data-text="welcomeYes"></button>
+      <button type="button" id="no" aria-pressed="false" data-text="welcomeNo"></button>
+    </div>
+    <p id="state" role="status"></p>
+    <p class="quiet" data-text="welcomeLater"></p>
+  </main>
+</body>
+</html>

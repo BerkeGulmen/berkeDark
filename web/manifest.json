@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "version": "2.0",
+  "description": "__MSG_summary__",
+  "default_locale": "en",
+  "minimum_chrome_version": "125",
+  "homepage_url": "https://github.com/BerkeGulmen/berkeDark",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "welcome.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "css": ["berkedark.css"],
+      "js": ["berkedark.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["fonts/*.woff2"], "matches": ["https://claude.ai/*"] }
+  ]
+}
