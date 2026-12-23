@@ -2,7 +2,7 @@
 
 All notable changes to the "berkeDark" extension will be documented in this file.
 
-## [Unreleased]
+## [1.6.0] - 2026-12-23
 
 ### Added
 - claude.ai in the browser (`web`): an extension that gives the web chat the look of Claude Code in a berkeDark terminal: navy background, one monospaced font, your words in turquoise italic on the wine-red band, replies and edits in berkeDark's colours. If you say yes to its one question, numbers, dates, labels, file paths, commands and code get their colours too; this happens on your computer only, nothing but your yes or no is saved and nothing is sent
