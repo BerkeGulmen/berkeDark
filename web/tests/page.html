@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- A made-up conversation. Its parts carry the names that claude.ai gives them; run_tests.mjs plays claude.ai with it. -->
+<html lang="en" data-mode="__MODE__" class="cds-root">
+<head>
+<meta charset="utf-8">
+<title>A conversation</title>
+<style>
+@layer base {
+  :root { --cds-text-primary: #ececec; --cds-surface-1: #262624; --cds-text-link-color: #7ab; }
+  :root[data-mode="light"] { --cds-text-primary: #141413; --cds-surface-1: #faf9f5; }
+  body { margin: 0; background: var(--cds-surface-1); color: var(--cds-text-primary); font: 15px/21px var(--cds-font-sans, serif); }
+  main { max-width: 1040px; margin: 20px auto; }
+  a { color: var(--cds-text-link-color); }
+  .cds-message-bubble { max-width: 80%; border-radius: 12px; background: #333; }
+  .cds-user-message-body p { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  [data-body] button { width: 28px; height: 28px; padding: 0; border: 0; }
+  button:focus-visible { outline: none; box-shadow: var(--cds-focus-shadow); }
+  [data-body] { position: relative; }
+  [data-field] { min-height: 28px; padding: 0 var(--trail) 0 36px; }
+  [data-cds="ChatComposerActions"] { display: contents; }
+  [data-cds="ChatComposerActions"] > * { position: absolute; bottom: 0; display: flex; }
+  [data-cds="ChatComposerActions"] > :first-child { left: 0; padding-right: 8px; }
+  [data-cds="ChatComposerActions"] > [data-cds-part] { right: 0; gap: 8px; padding-left: 8px; }
+  [data-stacked] > [data-field] { padding: 0 0 30px; }
+  .bg-white { background: #fff; color: #141413; }
+  .text-red-600 { color: #c00; }
+  .text-gray-900 { color: #111; }
+}
+/* Some rules of the site stand outside of its layers, and all of them are read after those of an extension. */
+:root[data-mode][lang] { --cds-gray-500: #123456; }
+pre.code-block__code { color: #eaecf0; }
+</style>
+</head>
+<body>
+<main class="epitaxy-transcript-typography">
+  <div data-cds="UserMessage"><div class="cds-message-bubble"><div class="cds-user-message-body"><p id="sent">Measure 77 times, on 2026-12-24, in src/sea.py.</p></div></div><div data-cds="MessageActions" id="actions"><button>copy</button></div></div>
+  <div data-cds="TurnStatus"><div data-cds-row><span class="cds-row-label" id="row">Ran 13 commands, read light.py</span></div></div>
+  <div data-cds="AssistantMessage"><div data-cds="Prose" class="prose" id="reply">
+    <h2>Light in the sea</h2>
+    <p id="first">Most of the light is gone by 200 metres.</p>
+    <table><tr><th>Zone</th><th>Depth</th></tr><tr><td>Twilight</td><td id="cell">1000 m</td></tr></table>
+    <ul><li id="item">a list of the reply</li></ul>
+    <pre class="code-block__code" id="plain">code without colours</pre>
+    <div class="cds-card"><ul id="inside"><li>a list in a card between the words</li></ul></div>
+  </div>
+  <div class="card"><ul id="choices"><li>a list in a card that Claude shows</li></ul></div></div>
+  <div data-cds="WorkingMark" id="star" style="position: relative; width: 20px; height: 20px"></div>
+  <div data-cds="ChatComposer"><div data-cds="ChatComposerEditor" contenteditable="true" id="input">typed 90 on 2026-12-23</div></div>
+  <div data-cds="ChatComposer"><div data-cds-part="composer-card"><div data-body="true" id="body">
+    <div data-field="true" id="field" style="--trail: 100px"><div><div data-cds="ChatComposerEditor">words</div></div></div>
+    <div data-cds="ChatComposerActions"><div><button id="plus">+</button></div><div data-cds-part="actions-trailing"><button id="voice">a</button><button>b</button><button>c</button></div></div>
+  </div></div></div>
+  <div data-cds="UserMessage"><button class="cds-message-bubble" id="bubble">a message that can be opened</button></div>
+  <div data-cds="UserMessage"><div class="cds-message-bubble"><div class="cds-user-message-body"><pre><span style="color: rgb(20, 24, 31)"><code style="color:#14181F"><span
+    id="ink-keyword" style="color: rgb(129, 0, 194)">from</span> <span id="ink-plain">sea</span> <span id="ink-string" style="color:#008000">"light"</span></code></span></pre></div></div></div>
+  <h2 id="title">a title</h2>
+  <div data-cds="Dialog"><h2 id="dialog-title">the title of a dialog</h2></div>
+  <div class="bg-white"><h2 id="paper-title">a title on white paper</h2></div>
+  <div class="bg-white dark:bg-gray-900"><h2 id="box-title">a title in a box that turns dark</h2></div>
+  <p class="text-red-600 dark:text-red-400" id="red">red words</p>
+  <p class="text-gray-900 dark:text-gray-100" id="ink">dark words</p>
+  <button class="cds-btn" data-cds-variant="primary"><span data-cds="Spinner" id="ring-filled"></span></button>
+  <button class="cds-btn" data-cds-variant="ghost"><span data-cds="Spinner" id="ring"></span></button>
+  <button class="cds-btn" aria-pressed="true" id="pressed"><span class="cds-btn-paint" id="paint"></span>bold</button>
+  <div data-cds="ChatComposerChin"><button data-action="mode" aria-label="Bypass permissions" id="mode">mode</button></div>
+</main>
+<script>
+  window.problems = [];
+  addEventListener('error', event => problems.push(event.message));
+  addEventListener('securitypolicyviolation', event => problems.push('policy: ' + event.violatedDirective));
+</script>
+</body>
+</html>
