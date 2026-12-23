@@ -4,7 +4,7 @@ What the Chrome Web Store and Microsoft Edge Add-ons ask for, ready to copy: eve
 
 | Field | Answer |
 | --- | --- |
-| Visibility | Chrome: Unlisted. Edge: Hidden. The store's search then shows one berkeDark, the theme; whoever has the link installs this one |
+| Visibility | Chrome: Unlisted, so that the store's search shows one berkeDark, the theme; whoever has the link installs this one. Edge: Public, because Edge takes no themes and this is the only berkeDark there |
 | Category | Chrome: Functionality & UI. Edge: Productivity |
 | Price and regions | Free, all regions |
 | Website | https://github.com/BerkeGulmen/berkeDark |
@@ -79,15 +79,24 @@ Bağımsız bir projedir. Anthropic tarafından yapılmamıştır; Anthropic'in 
 
 ## Search terms (Edge)
 
-One per line:
+One per line, for the English page:
 
 ```text
 dark theme
-claude
+claude.ai
 terminal look
 monospaced font
-syntax colours
-berkeDark
+code colours
+```
+
+For the Turkish page:
+
+```text
+koyu tema
+claude.ai
+terminal görünümü
+eş aralıklı yazı tipi
+kod renkleri
 ```
 
 ## Purpose and permissions
