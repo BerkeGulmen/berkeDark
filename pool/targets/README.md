@@ -123,7 +123,7 @@ berkeDark brings its remedies where a tool's own theme cannot reach.
 |---|---|
 | The editor theme | Install **berkeDark** from the Extensions sidebar of VS Code |
 | The browser theme | Add **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) |
-| The look for claude.ai | Load the `web` folder into Chrome (see [claude.ai](#claudeai)) |
+| The look for claude.ai | In Microsoft Edge, add **berkeDark** from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj). In Chrome, load the `web` folder (see [claude.ai](#claudeai)) |
 | The terminal and the AI tools, on Linux | Run `./berkedark install` in this folder |
 
 ```sh
@@ -178,6 +178,8 @@ A theme for Chrome and the browsers built on it: a deep blue frame and toolbar, 
 
 Open [berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) and click **Add to Chrome**.
 
+In Microsoft Edge, open that same page and add the theme from there; when Edge asks about extensions from other stores, choose **Allow**. Microsoft's own store does not accept such themes: the berkeDark you find there is the part for [claude.ai](#claudeai).
+
 To load it from this repository instead, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `browser` folder.
 
 ## claude.ai
@@ -192,7 +194,11 @@ This part makes the web chat look like Claude Code in a berkeDark terminal. A th
 - **Edits**: calm backgrounds under added and removed rows.
 - **Numbers, dates, labels, file paths, commands and program code**: a colour for each, if you say yes to the one question that opens after installation. To find them, berkeDark has to read the replies, their code and the tools' status lines on the page. It does so on your computer; it saves only your yes or no and sends nothing.
 
-To load it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `web` folder. It needs Chrome 125 or later, or another browser built on it, and brings its own font.
+**In Microsoft Edge**, open [berkeDark in Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj), click **Get** and then **Add extension**.
+
+**In Chrome**, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `web` folder.
+
+It needs Chrome or Edge 125 or later, or another browser built on Chrome, and brings its own font.
 
 `web/README.md` says exactly what is read, how the parts work and where the limits are; `web/PRIVACY.md` is the privacy statement. berkeDark is an independent project, not made or endorsed by Anthropic.
 
