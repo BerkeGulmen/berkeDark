@@ -1,0 +1,41 @@
+{
+  "language": {
+    "message": "tr"
+  },
+  "name": {
+    "message": "berkeDark"
+  },
+  "summary": {
+    "message": "claude.ai’ye berkeDark terminalinin görünümünü verir: derin mavi zemin, eş aralıklı yazı tipi, her türe kendi rengi."
+  },
+  "welcomeLook": {
+    "message": "claude.ai artık bir berkeDark terminali gibi görünüyor. Bu kısım hazır, ayar gerektirmiyor."
+  },
+  "welcomeQuestion": {
+    "message": "Sayılar, tarihler, dosya yolları ve kod da kendi renklerini alsın mı?"
+  },
+  "welcomeSample": {
+    "message": "[date 2026-12-23] günü saat [date 16:05]’te, [number 90] metrede ışığın [number %3,5]’i kalmıştı. Bkz. [path src/light.py:12]."
+  },
+  "welcomeReads": {
+    "message": "berkeDark bunları, ayrıca etiketleri ve web adreslerini bulmak için claude.ai’deki yanıtları, içlerindeki kodu ve araçların durum satırlarını ekrana geldiklerinde ya da yaklaştıklarında okur. Bu metni yalnızca bu renkler için kullanır. Yazı kutusunu ve sizin iletilerinizi okumaz."
+  },
+  "welcomeKeeps": {
+    "message": "Bu iş bilgisayarınızda yapılır. Bu soruya verdiğiniz yanıt dışında hiçbir şey saklanmaz, hiçbir yere bir şey gönderilmez."
+  },
+  "welcomeYes": {
+    "message": "Evet, renklendir"
+  },
+  "welcomeNo": {
+    "message": "Hayır, yalnız görünüm"
+  },
+  "welcomeIsOn": {
+    "message": "Renkler açık. Görmek için claude.ai’yi açın."
+  },
+  "welcomeIsOff": {
+    "message": "Görünüm açık, bu renkler kapalı."
+  },
+  "welcomeLater": {
+    "message": "Yanıtınızı istediğiniz zaman değiştirebilirsiniz: tarayıcının araç çubuğundaki berkeDark simgesine tıklayın."
+  }
+}
