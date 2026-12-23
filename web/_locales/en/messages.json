@@ -1,0 +1,41 @@
+{
+  "language": {
+    "message": "en"
+  },
+  "name": {
+    "message": "berkeDark"
+  },
+  "summary": {
+    "message": "Gives claude.ai the look of a berkeDark terminal: deep blue background, monospaced font, a colour for each kind of text."
+  },
+  "welcomeLook": {
+    "message": "claude.ai now looks like a berkeDark terminal. This part is ready; there is nothing to set up."
+  },
+  "welcomeQuestion": {
+    "message": "Shall numbers, dates, file paths and code get their own colours too?"
+  },
+  "welcomeSample": {
+    "message": "On [date 2026-12-23] at [date 16:05], [number 3.5%] of the light was left at [number 90] m. See [path src/light.py:12]."
+  },
+  "welcomeReads": {
+    "message": "To find them, and also labels and web addresses, berkeDark reads the replies, their code and the tools' status lines on claude.ai when they are on the screen or near it. It uses that text for these colours only. It does not read the input box or your own messages."
+  },
+  "welcomeKeeps": {
+    "message": "This happens on your computer. Nothing is saved except your answer to this question, and nothing is sent anywhere."
+  },
+  "welcomeYes": {
+    "message": "Yes, colour them"
+  },
+  "welcomeNo": {
+    "message": "No, only the look"
+  },
+  "welcomeIsOn": {
+    "message": "The colours are on. Open claude.ai to see them."
+  },
+  "welcomeIsOff": {
+    "message": "The look is on; these colours are off."
+  },
+  "welcomeLater": {
+    "message": "You can change your answer at any time: click the berkeDark icon in the browser's toolbar."
+  }
+}

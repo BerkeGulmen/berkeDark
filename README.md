@@ -8,6 +8,7 @@ Most themes stop at the editor. berkeDark carries the same colours, with the sam
 |---|---|
 | **VS Code** | A full colour theme: editor, syntax, semantic tokens, sidebar, tabs and the integrated terminal |
 | **Web browser** | A Chrome theme: deep blue frame, turquoise tabs and icons, amber bookmarks |
+| **claude.ai** | The web chat with the look of berkeDark's terminal: one navy background, one monospaced font, your words in turquoise italic on the wine-red band, replies and code in berkeDark's colours |
 | **Terminal** | A colour interpreter, a palette for foot and an oh-my-zsh prompt: italic, strikethrough, headings, numbers and dates each get their own colour, in any program |
 | **AI tools** | Claude Code, Codex, Grok, Qwen Code and the Antigravity CLI in the same colours: replies, code, diffs, command lines, and your own words set apart from the answers |
 
@@ -24,6 +25,7 @@ Most themes stop at the editor. berkeDark carries the same colours, with the sam
 - [Quick start](#quick-start)
 - [VS Code](#vs-code)
 - [Web browser](#web-browser)
+- [claude.ai](#claudeai)
 - [Terminal](#terminal)
 - [AI tools](#ai-tools)
 - [Your own colours](#your-own-colours)
@@ -121,6 +123,7 @@ berkeDark brings its remedies where a tool's own theme cannot reach.
 |---|---|
 | The editor theme | Install **berkeDark** from the Extensions sidebar of VS Code |
 | The browser theme | Add **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) |
+| The look for claude.ai | Load the `web` folder into Chrome (see [claude.ai](#claudeai)) |
 | The terminal and the AI tools, on Linux | Run `./berkedark install` in this folder |
 
 ```sh
@@ -176,6 +179,22 @@ A theme for Chrome and the browsers built on it: a deep blue frame and toolbar, 
 Open [berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) and click **Add to Chrome**.
 
 To load it from this repository instead, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `browser` folder.
+
+## claude.ai
+
+This part makes the web chat look like Claude Code in a berkeDark terminal. A theme can colour the browser's frame but not a page inside it, so it is a small extension of its own, in the `web` folder.
+
+![A claude.ai reply before and after](./claude-ai-reply.png)
+
+- **The page**: one flat navy background, one monospaced font, thin blue lines instead of boxes. It is the same whether the site is set to Dark or to Light.
+- **Your words**: turquoise italic on the wine-red band once they are sent, spring green italic while you type.
+- **Replies**: headings by level, lists, tasks, links, quotes, tables and inline code in the colours they have under Claude Code; one empty line between blocks.
+- **Edits**: calm backgrounds under added and removed rows.
+- **Numbers, dates, labels, file paths, commands and program code**: a colour for each, if you say yes to the one question that opens after installation. To find them, berkeDark has to read the replies, their code and the tools' status lines on the page. It does so on your computer; it saves only your yes or no and sends nothing.
+
+To load it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `web` folder. It needs Chrome 125 or later, or another browser built on it, and brings its own font.
+
+`web/README.md` says exactly what is read, how the parts work and where the limits are; `web/PRIVACY.md` is the privacy statement. berkeDark is an independent project, not made or endorsed by Anthropic.
 
 ## Terminal
 
@@ -283,6 +302,7 @@ cream = "#fff0d6"                              # the text colour, everywhere
 | Terminal and installer | Void Linux, foot 1.28 |
 | Your words in italic | Claude Code 2.1.346, Codex 0.177.4, Grok, Antigravity CLI 1.5.30 and Qwen Code 0.29.10 (its Ink interface), each in a real window |
 | Themes for the AI tools | The versions named in `terminal/README.md` and `cli/README.md` |
+| claude.ai | Chromium 159 on Linux, in December 2026: chats and Code sessions, the site set to Dark and to Light |
 
 Not tested: other distributions and other terminals. The terminal part does not support macOS or Windows; the VS Code theme and the browser theme work wherever VS Code and Chrome do. Qwen Code's OpenTUI interface (under Bun) has not been measured for the italic.
 

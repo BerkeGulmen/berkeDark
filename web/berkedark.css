@@ -1,0 +1,815 @@
+/*
+ * berkeDark 2.0
+ *
+ * claude.ai as berkeDark looks in the terminal: one flat ground, one monospace type, thin blue lines instead of
+ * boxes, and the same colour for the same kind of thing. The site's own colour variables and its data-cds names are
+ * used wherever they exist. If the site renames one, that part goes back to the site's own look.
+ *
+ *   1  Size and colours: what you may want to change
+ *   2  Measures and type
+ *   3  The site's colour scales
+ *   4  The site's other variables: surfaces, lines, text, buttons, states
+ *   5  Around the conversation: frame, sidebar, title bar, side panel
+ *   6  The conversation: marks, your messages, tool rows, activity
+ *   7  Reading: headings, lists, tables, quotes, code words, links
+ *   8  Code and diffs
+ *   9  The input
+ *  10  Buttons, menus, dialogs, notices
+ *  11  Cursor, selection, scrollbars
+ *  12  What the script finds: numbers, dates, paths, commands
+ *  13  When claude.ai itself is set to Light
+ *
+ * Printing is left alone (everything is inside "screen"), so a printed chat stays black on white.
+ */
+
+/* The type comes with the package: JetBrains Mono, cut down to its letters and signs (see fonts/OFL.txt). */
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: normal; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: italic; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 700; font-style: normal; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 700; font-style: italic; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700-italic.woff2") format("woff2"); }
+
+/* Rules in this layer only fill in where the site gives no colour of its own. */
+@layer berkedark;
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  Size and colours */
+
+/* The size of the conversation and the input. Lines, marks and the width of the column follow from it. */
+:root { --bd-size: .9375rem; }                                    /* 15 px */
+@media (min-width: 1100px) { :root { --bd-size: 1rem; } }         /* 16 px */
+@media (min-width: 1500px) { :root { --bd-size: 1.125rem; } }     /* 18 px */
+
+/* Every colour of this file stands here, once. The names are the classes of berkeDark's pool, the list from which all
+   berkeDark themes are written: prose.number is --bd-prose-number, and a ground begins with --bd-bg-. */
+:root {
+  /* the page */
+  --bd-bg-base-background: #070f1f;  --bd-base-text: #ffe8c2;          --bd-base-bright: #fafcff;
+  --bd-base-muted: #8f95a0;          --bd-base-faint: #6e7380;         --bd-base-disabled: #585c66;
+  --bd-base-cursor: #ff9e60;         --bd-bg-base-selection: #252261;  --bd-base-border-focus: #57bfff;
+  --bd-blue: #3f7fff;   /* no class but a colour of the palette: the window's frame, and what has the focus */
+
+  /* Claude's words */
+  --bd-prose-text: #ffe8c2;          --bd-prose-strong: #fafcff;        --bd-prose-emphasis: #ffd25c;
+  --bd-prose-heading-1: #ffff00;     --bd-prose-heading-2: #ffbf1f;     --bd-prose-heading-3: #ff9e60;
+  --bd-prose-heading-4: #ff8800;     --bd-prose-heading-5: #ff8800;     --bd-prose-heading-6: #8f95a0;
+  --bd-prose-heading-line: #ff5f07;  --bd-prose-label: #f38ba8;         --bd-prose-strong-emphasis: #fff9c4;
+  --bd-prose-strike: #f5ebd0;        --bd-prose-code-inline: #a3a5f5;   --bd-prose-path: #ffd25c;
+  --bd-prose-number: #ff00ff;        --bd-prose-date: #e87fe0;          --bd-prose-rule: #6e7380;
+  --bd-prose-link-text: #57bfff;     --bd-prose-link-bare: #6fdcf0;     --bd-prose-list-bullet: #ff0000;
+  --bd-prose-list-number: #ff0000;   --bd-prose-task-open: #ff9e60;     --bd-prose-task-done: #a9ec76;
+  --bd-prose-table-header: #b2d9ff;  --bd-prose-table-border: #6e7380;  --bd-prose-quote-text: #f5c2e7;
+  --bd-prose-quote-bar: #6e7380;     --bd-prose-key: #fafcff;           --bd-bg-prose-key: #292d37;
+  --bd-prose-code-block-border: #6e7380;
+
+  /* your words */
+  --bd-bg-chat-user-message: #260307;      --bd-chat-user-message-text: #6fdcf0;  --bd-chat-user-message-mark: #fafcff;
+  --bd-chat-user-message-border: #000000;  --bd-chat-user-input-text: #3fff7f;    --bd-chat-user-input-mark: #fafcff;
+  --bd-chat-user-input-mark-busy: #6e7380;
+
+  /* Claude at work */
+  --bd-chat-assistant-mark: #6fdcf0;  --bd-chat-tool-name: #fafcff;     --bd-chat-tool-argument: #ffe8c2;
+  --bd-chat-tool-summary: #6e7380;    --bd-chat-brand: #57bfff;         --bd-chat-emblem: #ff9e60;
+  --bd-chat-suggestion: #6fdcf0;      --bd-chat-mode-auto: #ffd25c;     --bd-chat-mode-plan: #12ab7f;
+  --bd-chat-mode-accept: #ff00ff;     --bd-chat-dialog-title: #fafcff;  --bd-chat-dialog-option-selected: #a3a5f5;
+  --bd-chat-usage-used: #57bfff;      --bd-status-error: #ff5c7c;       --bd-status-success: #a9ec76;
+  --bd-status-running: #ff5c7c;       --bd-status-info: #6fdcf0;        --bd-chat-agent-6: #ff9e60;
+  --bd-chat-agent-7: #f38ba8;
+
+  /* commands of the shell */
+  --bd-command-name: #3fff7f;      --bd-command-option: #ff9e60;  --bd-command-string: #ffff00;
+  --bd-command-variable: #ffdf9f;  --bd-command-path: #ffd25c;    --bd-command-operator: #ffffff;
+  --bd-command-number: #ff00ff;    --bd-command-comment: #707070;
+
+  /* code */
+  --bd-code-text: #ffe8c2;               --bd-code-comment: #707070;              --bd-code-keyword: #57bfff;
+  --bd-code-string: #ffff00;             --bd-code-string-escape: #ff00ff;        --bd-code-number: #ff00ff;
+  --bd-code-constant-language: #b2d9ff;  --bd-code-function-definition: #3f7fff;  --bd-code-function-call: #ffaf1f;
+  --bd-code-parameter: #ff9e60;          --bd-code-decorator: #12ab7f;            --bd-code-class: #57ab64;
+  --bd-code-type: #3fff7f;               --bd-code-variable: #ffdf9f;             --bd-code-property-key: #ffbf1f;
+  --bd-code-punctuation: #b2d9ff;        --bd-code-tag: #1f1fff;
+
+  /* changes in files */
+  --bd-bg-diff-added: #1d2a2b;    --bd-bg-diff-added-word: #384c39;    --bd-diff-added-mark: #3fff7f;
+  --bd-bg-diff-removed: #281a2d;  --bd-bg-diff-removed-word: #51283e;  --bd-diff-removed-mark: #ff5c7c;
+  --bd-diff-gutter: #6e7380;
+
+  /* what is pressed */
+  --bd-ui-button: #001144;    --bd-bg-ui-button: #ff8800;   --bd-ui-badge: #ffffff;
+  --bd-bg-ui-badge: #ff5500;  --bd-ui-tab-active: #aaff99;  --bd-ui-scrollbar: #5bf95c;
+}
+
+/* ------------------------------------------------------------------ 2  Measures and type */
+
+:root {
+  /* Tones between two colours. The terminal's grey is a little brighter here, where it carries words to read; the blue of
+     its lines is dimmed where a line only parts two areas. */
+  --bd-ground: var(--bd-bg-base-background);
+  --bd-quiet: color-mix(in srgb, var(--bd-chat-tool-summary) 85%, var(--bd-base-bright));
+  --bd-line: color-mix(in srgb, var(--bd-base-border-focus) 35%, var(--bd-ground));
+  --bd-edge: color-mix(in srgb, var(--bd-base-border-focus) 50%, var(--bd-ground));
+
+  /* The grid: a letter is .6 of its size wide, a line 1.42 of it high. Marks stand in the first two columns, then
+     94 letters of text. Where there is less room, the column is as wide as the room. */
+  --bd-cell: calc(var(--bd-size) * .6);
+  --bd-row: round(calc(var(--bd-size) * 1.42), 1px);
+  --bd-gutter: calc(var(--bd-cell) * 2);
+  --bd-column: calc(var(--bd-cell) * 96);
+  --bd-mono: "berkeDark Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* One monospace type for everything. The site's own reading fonts (Settings) stay yours to choose. */
+:root:not([data-dyslexic-font], [data-atkinson-font]),
+:root:not([data-dyslexic-font], [data-atkinson-font]) .cds-root {
+  --cds-font-sans: var(--bd-mono) !important;          --cds-font-sans-display: var(--bd-mono) !important;
+  --cds-font-voice: var(--bd-mono) !important;         --cds-font-mono: var(--bd-mono) !important;
+  --cds-font-mono-ui: var(--bd-mono) !important;       --font-ui: var(--bd-mono) !important;
+  --font-ui-serif: var(--bd-mono) !important;          --font-claude-response: var(--bd-mono) !important;
+  --font-mono: var(--bd-mono) !important;              --default-font-family: var(--bd-mono) !important;
+  --default-mono-font-family: var(--bd-mono) !important;
+}
+:root:not([data-dyslexic-font], [data-atkinson-font]) [data-greeting-letters] { font-family: var(--bd-mono) !important; }
+
+/* two weights, as in the terminal */
+:root,
+.cds-root {
+  --cds-font-weight-control: 400 !important;  --cds-font-weight-medium: 400 !important;  --cds-font-weight-badge: 400 !important;
+  --cds-font-weight-bold: 700 !important;     --cds-font-weight-header: 700 !important;  --cds-font-weight-semibold: 700 !important;
+}
+
+/* Arrows and comparison signs stay the characters they are, as in the terminal. ("none" would also part Arabic letters.) */
+:root, [data-cds="AssistantMessage"], [data-cds="AssistantMessage"] :is([data-cds="Prose"], pre, code), [data-cds="UserMessage"], [data-cds="ChatComposer"] { font-variant-ligatures: no-contextual; }
+
+/* ------------------------------------------------------------------ 3  The site's colour scales */
+
+/* claude.ai takes nearly all its colours from one grey scale and eight hues, in steps from 0 (white) to 900 (black).
+   Here the greys run from white over cream and grey to the blue lines, and from 800 on they are the ground. Each hue has
+   its own colour in the middle, mixed with white at one end and with the ground at the other.
+   An extension's stylesheet is read before those of the site, so what must hold carries "!important". */
+:root,
+.cds-dark-scope,
+[data-cds-unthemed] {
+  --bd-100: color-mix(in srgb, var(--bd-base-text) 80%, var(--bd-base-muted));  --bd-150: color-mix(in srgb, var(--bd-base-text) 55%, var(--bd-base-muted));
+  --bd-200: color-mix(in srgb, var(--bd-base-text) 35%, var(--bd-base-muted));  --bd-250: color-mix(in srgb, var(--bd-base-text) 15%, var(--bd-base-muted));
+  --bd-550: color-mix(in srgb, var(--bd-base-faint) 60%, var(--bd-line));       --bd-600: color-mix(in srgb, var(--bd-base-faint) 30%, var(--bd-line));
+  --bd-750: color-mix(in srgb, var(--bd-line) 57%, var(--bd-ground));
+
+  --cds-gray-0: var(--bd-base-bright) !important; --cds-gray-10: var(--bd-base-bright) !important; --cds-gray-20: var(--bd-base-bright) !important; --cds-gray-30: var(--bd-base-text) !important;  --cds-gray-40: var(--bd-base-text) !important;
+  --cds-gray-50: var(--bd-base-text) !important;  --cds-gray-60: var(--bd-base-text) !important;  --cds-gray-70: var(--bd-base-text) !important;  --cds-gray-80: var(--bd-100) !important;        --cds-gray-90: var(--bd-100) !important;
+  --cds-gray-100: var(--bd-100) !important;       --cds-gray-150: var(--bd-150) !important;       --cds-gray-200: var(--bd-200) !important;       --cds-gray-250: var(--bd-250) !important;       --cds-gray-300: var(--bd-base-muted) !important;
+  --cds-gray-350: var(--bd-base-muted) !important; --cds-gray-400: var(--bd-quiet) !important;     --cds-gray-450: var(--bd-quiet) !important;     --cds-gray-500: var(--bd-base-faint) !important; --cds-gray-550: var(--bd-550) !important;
+  --cds-gray-600: var(--bd-600) !important;       --cds-gray-650: var(--bd-edge) !important;      --cds-gray-700: var(--bd-line) !important;      --cds-gray-750: var(--bd-750) !important;       --cds-gray-800: var(--bd-ground) !important;
+  --cds-gray-810: var(--bd-ground) !important;    --cds-gray-820: var(--bd-ground) !important;    --cds-gray-830: var(--bd-ground) !important;    --cds-gray-840: var(--bd-ground) !important;    --cds-gray-850: var(--bd-ground) !important;
+  --cds-gray-860: var(--bd-ground) !important;    --cds-gray-870: var(--bd-ground) !important;    --cds-gray-880: var(--bd-ground) !important;    --cds-gray-890: var(--bd-ground) !important;    --cds-gray-900: var(--bd-ground) !important;
+
+  --bd-near: var(--bd-base-bright) 70%;  --bd-far: var(--bd-ground) 82%;
+
+  --bd-red-near: color-mix(in srgb, var(--bd-status-error), var(--bd-near));  --bd-red-far: color-mix(in srgb, var(--bd-status-error), var(--bd-far));
+  --cds-red-80: var(--bd-red-near) !important;           --cds-red-100: var(--bd-red-near) !important;          --cds-red-200: var(--bd-status-error) !important;      --cds-red-250: var(--bd-status-error) !important;
+  --cds-red-300: var(--bd-status-error) !important;      --cds-red-350: var(--bd-status-error) !important;      --cds-red-400: var(--bd-status-error) !important;      --cds-red-450: var(--bd-status-error) !important;
+  --cds-red-500: var(--bd-status-error) !important;      --cds-red-550: var(--bd-status-error) !important;      --cds-red-600: var(--bd-status-error) !important;      --cds-red-650: var(--bd-red-far) !important;
+  --cds-red-700: var(--bd-red-far) !important;           --cds-red-750: var(--bd-red-far) !important;           --cds-red-800: var(--bd-red-far) !important;           --cds-red-820: var(--bd-red-far) !important;
+
+  --bd-orange-near: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-near));  --bd-orange-far: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-far));
+  --cds-orange-50: var(--bd-orange-near) !important;     --cds-orange-80: var(--bd-orange-near) !important;     --cds-orange-100: var(--bd-orange-near) !important;    --cds-orange-200: var(--bd-chat-agent-6) !important;
+  --cds-orange-250: var(--bd-chat-agent-6) !important;   --cds-orange-300: var(--bd-chat-agent-6) !important;   --cds-orange-350: var(--bd-chat-agent-6) !important;   --cds-orange-400: var(--bd-chat-agent-6) !important;
+  --cds-orange-450: var(--bd-chat-agent-6) !important;   --cds-orange-500: var(--bd-chat-agent-6) !important;   --cds-orange-550: var(--bd-chat-agent-6) !important;   --cds-orange-600: var(--bd-chat-agent-6) !important;
+  --cds-orange-650: var(--bd-orange-far) !important;     --cds-orange-700: var(--bd-orange-far) !important;     --cds-orange-750: var(--bd-orange-far) !important;     --cds-orange-820: var(--bd-orange-far) !important;
+
+  --bd-yellow-near: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-near));  --bd-yellow-far: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-far));
+  --cds-yellow-80: var(--bd-yellow-near) !important;     --cds-yellow-100: var(--bd-yellow-near) !important;    --cds-yellow-150: var(--bd-yellow-near) !important;    --cds-yellow-200: var(--bd-chat-mode-auto) !important;
+  --cds-yellow-250: var(--bd-chat-mode-auto) !important; --cds-yellow-300: var(--bd-chat-mode-auto) !important; --cds-yellow-350: var(--bd-chat-mode-auto) !important; --cds-yellow-400: var(--bd-chat-mode-auto) !important;
+  --cds-yellow-450: var(--bd-chat-mode-auto) !important; --cds-yellow-500: var(--bd-chat-mode-auto) !important; --cds-yellow-550: var(--bd-chat-mode-auto) !important; --cds-yellow-600: var(--bd-chat-mode-auto) !important;
+  --cds-yellow-650: var(--bd-yellow-far) !important;     --cds-yellow-700: var(--bd-yellow-far) !important;     --cds-yellow-750: var(--bd-yellow-far) !important;     --cds-yellow-800: var(--bd-yellow-far) !important;
+  --cds-yellow-820: var(--bd-yellow-far) !important;
+
+  --bd-green-near: color-mix(in srgb, var(--bd-status-success), var(--bd-near));  --bd-green-far: color-mix(in srgb, var(--bd-status-success), var(--bd-far));
+  --cds-green-80: var(--bd-green-near) !important;       --cds-green-100: var(--bd-green-near) !important;      --cds-green-200: var(--bd-status-success) !important;  --cds-green-250: var(--bd-status-success) !important;
+  --cds-green-300: var(--bd-status-success) !important;  --cds-green-350: var(--bd-status-success) !important;  --cds-green-400: var(--bd-status-success) !important;  --cds-green-450: var(--bd-status-success) !important;
+  --cds-green-500: var(--bd-status-success) !important;  --cds-green-550: var(--bd-status-success) !important;  --cds-green-600: var(--bd-status-success) !important;  --cds-green-650: var(--bd-green-far) !important;
+  --cds-green-700: var(--bd-green-far) !important;       --cds-green-750: var(--bd-green-far) !important;       --cds-green-800: var(--bd-green-far) !important;       --cds-green-820: var(--bd-green-far) !important;
+
+  --bd-aqua-near: color-mix(in srgb, var(--bd-status-info), var(--bd-near));  --bd-aqua-far: color-mix(in srgb, var(--bd-status-info), var(--bd-far));
+  --cds-aqua-80: var(--bd-aqua-near) !important;         --cds-aqua-100: var(--bd-aqua-near) !important;        --cds-aqua-150: var(--bd-aqua-near) !important;        --cds-aqua-200: var(--bd-status-info) !important;
+  --cds-aqua-300: var(--bd-status-info) !important;      --cds-aqua-350: var(--bd-status-info) !important;      --cds-aqua-400: var(--bd-status-info) !important;      --cds-aqua-450: var(--bd-status-info) !important;
+  --cds-aqua-500: var(--bd-status-info) !important;      --cds-aqua-550: var(--bd-status-info) !important;      --cds-aqua-600: var(--bd-status-info) !important;      --cds-aqua-650: var(--bd-aqua-far) !important;
+  --cds-aqua-700: var(--bd-aqua-far) !important;         --cds-aqua-750: var(--bd-aqua-far) !important;         --cds-aqua-820: var(--bd-aqua-far) !important;
+
+  --bd-blue-near: color-mix(in srgb, var(--bd-chat-brand), var(--bd-near));  --bd-blue-far: color-mix(in srgb, var(--bd-chat-brand), var(--bd-far));
+  --cds-blue-50: var(--bd-blue-near) !important;         --cds-blue-70: var(--bd-blue-near) !important;         --cds-blue-80: var(--bd-blue-near) !important;         --cds-blue-100: var(--bd-blue-near) !important;
+  --cds-blue-150: var(--bd-blue-near) !important;        --cds-blue-200: var(--bd-chat-brand) !important;       --cds-blue-250: var(--bd-chat-brand) !important;       --cds-blue-300: var(--bd-chat-brand) !important;
+  --cds-blue-350: var(--bd-chat-brand) !important;       --cds-blue-400: var(--bd-chat-brand) !important;       --cds-blue-450: var(--bd-chat-brand) !important;       --cds-blue-500: var(--bd-chat-brand) !important;
+  --cds-blue-550: var(--bd-chat-brand) !important;       --cds-blue-600: var(--bd-chat-brand) !important;       --cds-blue-650: var(--bd-blue-far) !important;         --cds-blue-700: var(--bd-blue-far) !important;
+  --cds-blue-750: var(--bd-blue-far) !important;         --cds-blue-800: var(--bd-blue-far) !important;         --cds-blue-820: var(--bd-blue-far) !important;         --cds-blue-850: var(--bd-blue-far) !important;
+  --cds-blue-880: var(--bd-blue-far) !important;
+
+  --bd-violet-near: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-near));  --bd-violet-far: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-far));
+  --cds-violet-50: var(--bd-violet-near) !important;     --cds-violet-80: var(--bd-violet-near) !important;     --cds-violet-100: var(--bd-violet-near) !important;    --cds-violet-150: var(--bd-violet-near) !important;
+  --cds-violet-200: var(--bd-chat-dialog-option-selected) !important; --cds-violet-250: var(--bd-chat-dialog-option-selected) !important; --cds-violet-300: var(--bd-chat-dialog-option-selected) !important; --cds-violet-350: var(--bd-chat-dialog-option-selected) !important;
+  --cds-violet-400: var(--bd-chat-dialog-option-selected) !important; --cds-violet-450: var(--bd-chat-dialog-option-selected) !important; --cds-violet-500: var(--bd-chat-dialog-option-selected) !important; --cds-violet-550: var(--bd-chat-dialog-option-selected) !important;
+  --cds-violet-600: var(--bd-chat-dialog-option-selected) !important; --cds-violet-650: var(--bd-violet-far) !important;     --cds-violet-700: var(--bd-violet-far) !important;     --cds-violet-750: var(--bd-violet-far) !important;
+  --cds-violet-800: var(--bd-violet-far) !important;     --cds-violet-820: var(--bd-violet-far) !important;
+
+  --bd-magenta-near: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-near));  --bd-magenta-far: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-far));
+  --cds-magenta-80: var(--bd-magenta-near) !important;   --cds-magenta-100: var(--bd-magenta-near) !important;  --cds-magenta-150: var(--bd-magenta-near) !important;  --cds-magenta-200: var(--bd-chat-agent-7) !important;
+  --cds-magenta-300: var(--bd-chat-agent-7) !important;  --cds-magenta-350: var(--bd-chat-agent-7) !important;  --cds-magenta-400: var(--bd-chat-agent-7) !important;  --cds-magenta-450: var(--bd-chat-agent-7) !important;
+  --cds-magenta-500: var(--bd-chat-agent-7) !important;  --cds-magenta-550: var(--bd-chat-agent-7) !important;  --cds-magenta-600: var(--bd-chat-agent-7) !important;  --cds-magenta-650: var(--bd-magenta-far) !important;
+  --cds-magenta-700: var(--bd-magenta-far) !important;   --cds-magenta-750: var(--bd-magenta-far) !important;   --cds-magenta-820: var(--bd-magenta-far) !important;
+}
+
+/* ------------------------------------------------------------------ 4  The site's other variables */
+
+/* What is not listed here follows from the scales: grounds, tinted text, states, the parts of charts. */
+:root,
+.cds-root:not([data-mode="light"]),
+:root[data-mode="light"] .cds-root,
+.cds-dark-scope {
+  /* one flat ground */
+  --cds-surface-0: var(--bd-ground) !important;        --cds-surface-1: var(--bd-ground) !important;
+  --cds-surface-2: var(--bd-ground) !important;        --cds-surface-3: var(--bd-ground) !important;
+  --cds-surface-sidebar: var(--bd-ground) !important;  --cds-surface-popover: var(--bd-ground) !important;
+  --clint-surface-warm: var(--bd-ground) !important;
+  --cds-tooltip-bg: var(--bd-ground) !important;       --cds-tooltip-fg: var(--bd-base-text) !important;
+  --cds-backdrop: color-mix(in srgb, var(--bd-chat-user-message-border) 70%, transparent) !important;
+
+  /* lines, and no shadows */
+  --cds-wash-ink: var(--bd-base-border-focus) !important;
+  --cds-border: var(--bd-line) !important;             --cds-border-strong: var(--bd-edge) !important;
+  --cds-ring-outer: 0px !important;                    --cds-ring-inner: 1px !important;
+  --cds-shadow-color: transparent !important;          --cds-shadow-sm: none !important;
+  --cds-shadow-md: none !important;                    --cds-shadow-lg: none !important;
+  --cds-shadow-popover: 0 0 0 1px var(--bd-blue) !important;
+  --cds-sheet-shadow: 0 0 0 1px var(--bd-blue) !important;
+  --large-card-shadow: 0 0 0 1px var(--bd-line) !important;
+  --df-shadow-card: inset 0 0 0 1px var(--bd-line) !important;
+  --df-shadow-float: 0 0 0 1px var(--bd-blue) !important;
+  --df-shadow-lifted: 0 0 0 1px var(--bd-blue) !important;
+  --df-shadow-pop: 0 0 0 1px var(--bd-blue) !important;
+
+  /* corners */
+  --cds-radius: 2px !important;           --radius: 2px !important;            --cds-radius-composer: 0px !important;
+  --radius-composer: 0px !important;      --radius-card: 0px !important;       --df-radius-card: 0px !important;
+  --df-radius-pill: 2px !important;       --cds-message-bubble-radius: 0px !important;
+  --radius-xs: 1px !important;            --radius-sm: 1px !important;         --radius-md: 2px !important;
+  --radius-lg: 2px !important;            --radius-xl: 2px !important;         --radius-2xl: 2px !important;
+  --radius-3xl: 2px !important;           --cds-checkbox-radius: 1px !important;
+
+  /* text */
+  --cds-text-primary: var(--bd-base-text) !important;
+  --cds-text-secondary: var(--bd-quiet) !important;
+  --cds-text-muted: var(--bd-quiet) !important;
+  --cds-text-placeholder: var(--bd-quiet) !important;
+  --cds-text-disabled: var(--bd-base-disabled) !important;
+  --cds-text-button-disabled: var(--bd-base-disabled) !important;
+  --cds-text-button-icon-disabled: var(--bd-base-disabled) !important;
+  --cds-shortcut-cap-ink: var(--bd-prose-key) !important;
+  --cds-text-link-color: var(--bd-prose-link-text) !important;
+  --cds-chat-composer-link: var(--bd-prose-link-text) !important;
+  --cds-chat-composer-link-hover: var(--bd-prose-link-bare) !important;
+
+  /* the main button is filled, the others are thin boxes, icons have no box; indigo under the pointer */
+  --cds-fill-primary: var(--bd-bg-ui-button) !important;
+  --cds-fill-primary-hover: color-mix(in srgb, var(--bd-bg-ui-button) 80%, var(--bd-base-bright)) !important;
+  --cds-fill-primary-layer: transparent !important;
+  --cds-on-primary: var(--bd-ui-button) !important;
+  --cds-fill-accent: var(--bd-blue) !important;
+  --cds-on-accent: var(--bd-ground) !important;
+  --cds-role-accent-on: var(--bd-ground) !important;   --cds-role-danger-on: var(--bd-ground) !important;
+  --cds-role-success-on: var(--bd-ground) !important;  --cds-role-warning-on: var(--bd-ground) !important;
+  --cds-role-pro-on: var(--bd-ground) !important;
+  --cds-role-danger-fill-hover: color-mix(in srgb, var(--bd-status-error) 80%, var(--bd-base-bright)) !important;
+  --cds-fill-secondary: transparent !important;        --cds-fill-secondary-hover: var(--bd-bg-base-selection) !important;
+  --cds-fill-secondary-ring: var(--bd-edge) !important; --cds-fill-secondary-pressed-ring: var(--bd-base-border-focus) !important;
+  --cds-fill-ghost-hover: var(--bd-bg-base-selection) !important;
+  --cds-fill-ghost-hover--mix: var(--bd-bg-base-selection) 100% !important;
+  --cds-fill-button-ghost-hover: var(--bd-bg-base-selection) !important;
+  --df-hover: var(--bd-bg-base-selection) !important;
+  --cds-fill-ghost-selected: transparent !important;   --cds-fill-ghost-selected--mix: transparent 0% !important;
+  --cds-fill-card: transparent !important;             --cds-fill-card--mix: transparent 0% !important;
+  --cds-fill-card-hover: var(--bd-bg-base-selection) !important;
+  --cds-fill-disabled: transparent !important;
+  --cds-fill-field: transparent !important;
+  --cds-fill-field-ring: var(--bd-edge) !important;    --cds-fill-field-hover-ring: var(--bd-base-border-focus) !important;
+  --cds-bg-neutral: transparent !important;            --cds-bg-neutral--mix: transparent 0% !important;
+  --cds-bg-neutral-hover: var(--bd-bg-base-selection) !important;
+  --cds-segmented-control-thumb: transparent !important; --cds-segmented-control-track: transparent !important;
+  --seg-ring: var(--bd-edge) !important;
+  --cds-switch-knob: var(--bd-base-bright) !important;
+  --cds-button-on-content: color-mix(in srgb, var(--bd-chat-user-message-border) 70%, transparent) !important;
+  --cds-button-on-content-hover: color-mix(in srgb, var(--bd-chat-user-message-border) 85%, transparent) !important;
+  --cds-button-on-content-ring: transparent !important;
+
+  /* the focus: a blue line, two pixels, no glow */
+  --cds-focus-shadow: 0 0 0 2px var(--bd-blue) !important;
+  --cds-focus-shadow--ring: 0 0 0 2px var(--bd-blue) !important;
+  --cds-focus-halo-steps: 0 0 0 0 transparent !important;
+  --cds-focus-halo-steps-danger: 0 0 0 0 transparent !important;
+  --cds-ring-focus-width: 2px !important;
+
+  /* git and changes in files */
+  --cds-text-git-added: var(--bd-diff-added-mark) !important;      --cds-fill-git-added: var(--bd-diff-added-mark) !important;
+  --cds-text-git-removed: var(--bd-diff-removed-mark) !important;  --cds-fill-git-removed: var(--bd-diff-removed-mark) !important;
+  --cds-text-git-modified: var(--bd-chat-mode-auto) !important;    --cds-fill-git-modified: var(--bd-chat-mode-auto) !important;
+  --cds-text-git-merged: var(--bd-chat-dialog-option-selected) !important;
+  --cds-text-git-closed: var(--bd-status-error) !important;
+  --cds-text-git-conflicting: var(--bd-chat-agent-6) !important;
+  --cds-text-git-draft: var(--bd-quiet) !important;
+  --cds-text-diff-added: var(--bd-diff-added-mark) !important;
+
+  /* charts: from the ground to sky blue, and from rose over a line to sky blue */
+  --cds-chart-sequential-1: color-mix(in srgb, var(--bd-chat-brand) 20%, var(--bd-ground)) !important;
+  --cds-chart-sequential-2: color-mix(in srgb, var(--bd-chat-brand) 34%, var(--bd-ground)) !important;
+  --cds-chart-sequential-3: color-mix(in srgb, var(--bd-chat-brand) 48%, var(--bd-ground)) !important;
+  --cds-chart-sequential-4: color-mix(in srgb, var(--bd-chat-brand) 62%, var(--bd-ground)) !important;
+  --cds-chart-sequential-5: color-mix(in srgb, var(--bd-chat-brand) 76%, var(--bd-ground)) !important;
+  --cds-chart-sequential-6: color-mix(in srgb, var(--bd-chat-brand) 90%, var(--bd-ground)) !important;
+  --cds-chart-sequential-7: color-mix(in srgb, var(--bd-chat-brand) 80%, var(--bd-base-bright)) !important;
+  --cds-chart-diverging-1: var(--bd-chat-brand) !important;    --cds-chart-diverging-7: var(--bd-status-error) !important;
+  --cds-chart-diverging-2: color-mix(in srgb, var(--bd-chat-brand) 65%, var(--bd-ground)) !important;
+  --cds-chart-diverging-3: color-mix(in srgb, var(--bd-chat-brand) 35%, var(--bd-ground)) !important;
+  --cds-chart-diverging-4: var(--bd-line) !important;
+  --cds-chart-diverging-5: color-mix(in srgb, var(--bd-status-error) 35%, var(--bd-ground)) !important;
+  --cds-chart-diverging-6: color-mix(in srgb, var(--bd-status-error) 65%, var(--bd-ground)) !important;
+
+  /* what the site already keeps in variables for reading */
+  --cds-prose-code-color: var(--bd-prose-code-inline) !important;
+  --cds-prose-marker-color: var(--bd-prose-list-bullet) !important;
+  --cds-bg-user-message: var(--bd-bg-chat-user-message) !important;
+  --code-fence-bg: transparent !important;
+}
+
+/* a part that the site shows light on purpose while the rest is dark (a sheet of paper, say) keeps its own colours for these */
+:root:not([data-mode="light"]) .cds-root[data-mode="light"] {
+  --cds-text-link-color: initial !important;
+  --cds-prose-code-color: initial !important;
+  --cds-prose-marker-color: initial !important;
+  --cds-text-danger: color-mix(in srgb, var(--bd-status-error) 55%, black) !important;
+  --cds-text-success: color-mix(in srgb, var(--bd-status-success) 40%, black) !important;
+  --cds-text-warning: color-mix(in srgb, var(--bd-chat-mode-auto) 40%, black) !important;
+  --cds-text-accent: initial !important;
+  --bd-chat-brand: currentColor;           --bd-chat-user-input-text: currentColor;
+}
+/* titles and fields on white paper or on a filled ground take the ink of their surroundings; a box that turns dark in dark
+   mode is no white paper */
+:is([class~="bg-white"], [class~="text-white"], [class~="text-black"], [class*="text-on-"]):not([class*="dark:bg-"], [class*="dark:text-"]) { --bd-chat-brand: currentColor; --bd-chat-user-input-text: currentColor; }
+
+/* Code pages and their code viewer pick their syntax colours by scheme */
+.epitaxy-root, diffs-container { color-scheme: dark !important; }
+
+/* a switch that is off is an empty box, one that is on is blue */
+[data-cds="Switch"]:not([data-checked]) { --cds-switch-track: transparent !important; --cds-switch-knob: var(--bd-quiet) !important; box-shadow: inset 0 0 0 1px var(--bd-edge); }
+
+/* ------------------------------------------------------------------ 5  Around the conversation */
+
+/* Only the app itself names its mode. Other pages at claude.ai (the check whether you are a robot, a bare picture) have
+   inks of their own and stay as they are. */
+:root[data-mode], :root[data-mode] .cds-root:not([data-mode="light"]), :root[data-mode="light"] .cds-root, .cds-dark-scope { color-scheme: dark !important; }
+:where(:root[data-mode]) body { background-color: var(--bd-ground) !important; }
+.dframe-sidebar, .dframe-card { --df-sidebar-bg: var(--bd-ground) !important; }
+
+/* the window's frame */
+:where(:root[data-mode]) body::after { content: ""; position: fixed; inset: 0; z-index: 2147483647; border: 1px solid var(--bd-blue); pointer-events: none; }
+
+/* titles are blue, also where the title is a button */
+@layer berkedark {
+  :where(:root[data-mode]) :is(h1, h2, h3, h4) { color: var(--bd-chat-brand); --cds-text-primary: var(--bd-chat-brand); }
+}
+.epitaxy-titlebar [data-title-lead],
+[data-sidebar-group-label],
+[data-rail-section] [id] > button[aria-expanded] { --cds-text-primary: var(--bd-chat-brand) !important; --cds-text-secondary: var(--bd-chat-brand) !important; color: var(--bd-chat-brand) !important; }
+
+/* rows stand close together, as lines of a terminal do; for fingers they keep the site's height */
+@media (pointer: fine) {
+  .dframe-sidebar { --df-row-h: 1.625rem !important; --df-row-gap: 0px !important; }
+  .dframe-sidebar .sb-row:not(.sb-row-lines) { height: 1.625rem; margin-bottom: 0; }
+  [data-rail-section] .min-h-list-row { min-height: 1.625rem; }
+}
+
+/* the open page is turquoise, with a mark in front instead of a filled pill */
+:root [aria-current="page"] { --cds-text-primary: var(--bd-chat-suggestion) !important; color: var(--bd-chat-suggestion) !important; }
+.dframe-sidebar .ps-sidebar-iconless-row { padding-inline-start: 34px !important; }
+.dframe-sidebar[data-code-list] .ps-sidebar-iconless-row { padding-inline-start: 30px !important; }
+.dframe-sidebar li.sb-row > a > span[dir] { margin-inline-start: -2px; padding-inline-start: 28px; }
+.dframe-sidebar a.sb-row[data-tab-section] { padding-inline-start: 36px; }
+.dframe-sidebar [aria-current="page"] .ps-sidebar-iconless-row::before,
+.dframe-sidebar li.sb-row > [aria-current="page"] > span[dir]::before { content: "❯" / ""; position: absolute; inset-inline-start: 12px; }
+/* where a sign stands at the beginning of the row, the mark is small and stands before it */
+.dframe-sidebar a[aria-current="page"]:not(:has(.ps-sidebar-iconless-row, > span[dir]))::after { content: "❯" / ""; position: absolute; inset-inline-start: 0; top: 50%; translate: 0 -50%; color: var(--bd-chat-suggestion); font: 400 12px / 1 var(--bd-mono); pointer-events: none; }
+
+/* in the side panel the buttons that stop something are quiet until the pointer is on them */
+[data-rail-panel] .cds-btn { --cds-text-primary: var(--bd-quiet) !important; }
+[data-rail-panel] .cds-btn:is(:hover, :focus-visible) { --cds-text-primary: var(--bd-base-bright) !important; }
+[data-rail-panel] .cds-btn[data-cds-icon-only][data-size="xs"]:is(:hover, :focus-visible) { --cds-text-primary: var(--bd-status-error) !important; }
+
+/* ------------------------------------------------------------------ 6  The conversation */
+
+/* One column for reading and writing, also on the start page. The site's wider settings for it stay as they are. */
+:root:not([data-transcript-width="m"], [data-transcript-width="l"]) {
+  --transcript-measure: var(--bd-column) !important;
+  --transcript-width: var(--bd-column) !important;
+}
+[class*="[--chat-column-measure:41rem]"] { --chat-column-measure: var(--bd-column) !important; }
+[data-new-page-scroll-column] [data-chat-input-container] { grid-template-columns: minmax(0, var(--bd-column)) !important; }
+.code-transcript-padding { --rows-inset: 0px !important; }
+
+/* one size, one grid, one empty line between blocks */
+.epitaxy-transcript-typography,
+[data-cds="AssistantMessage"],
+[data-cds="UserMessage"] {
+  --cds-font-size-prose: var(--bd-size) !important;  --cds-leading-prose: var(--bd-row) !important;
+  --cds-font-size-body: var(--bd-size) !important;   --cds-leading-body: var(--bd-row) !important;
+  --cds-font-size-code: var(--bd-size) !important;   --cds-leading-code: var(--bd-row) !important;
+}
+.epitaxy-transcript-typography :is(.code-transcript-padding, [data-transcript-row]):is(.mt-xs, .mt-5, .mt-6) { margin-top: var(--bd-row) !important; }
+:is(.epitaxy-transcript-typography, article[data-transcript-row]) .gap-5 { gap: var(--bd-row) !important; }
+/* the line at the end, which tells what still runs; the row of buttons above it is 8 pixels high */
+[data-testid="transcript-tail-chrome"] { margin-top: var(--bd-row) !important; padding-top: 0 !important; }
+[data-transcript-tail-turn]:has(> [data-transcript-last-row-controls] > *) + [data-testid="transcript-tail-chrome"] { margin-top: calc(var(--bd-row) - 8px) !important; }
+
+/* Claude's words: a turquoise dot in the first column, words from the third to the end of the column */
+.cds-root [data-cds="AssistantMessage"]:not([data-variant="bubble"]) {
+  --cds-text-primary: var(--bd-prose-text);
+  --cds-assistant-message-text-inset: var(--bd-gutter);
+  --cds-assistant-message-text-stop: 0px;
+}
+[data-cds="AssistantMessage"] :is([data-cds="Prose"], .standard-markdown, .progressive-markdown) { position: relative; }
+/* In chats an element between the message and its words sets the two measures once more. */
+[data-cds="AssistantMessage"]:not([data-variant="bubble"]) [data-cds="Prose"] {
+  --cds-assistant-message-text-inset: var(--bd-gutter);
+  --cds-assistant-message-text-stop: 0px;
+}
+/* One empty line between your band and the answer; the band reaches 6 pixels over the edge of its row. */
+article[data-transcript-row]:has(> [data-cds="AssistantMessage"]) { padding-top: calc(var(--bd-row) + 6px); }
+[data-cds="AssistantMessage"] :is([data-cds="Prose"], .standard-markdown:not([data-cds="Prose"] *), .progressive-markdown:not([data-cds="Prose"] *))::before,
+[data-cds="UserMessage"] .cds-message-bubble::before,
+[data-cds="TurnStatus"][data-state="busy"] > [data-cds-row]:not(:has(> [data-cds-row-mark]))::before {
+  position: absolute; inset-inline-start: 0; top: 0; pointer-events: none;
+  font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono);
+}
+[data-cds="AssistantMessage"] :is([data-cds="Prose"], .standard-markdown:not([data-cds="Prose"] *), .progressive-markdown:not([data-cds="Prose"] *))::before { content: "●" / ""; color: var(--bd-chat-assistant-mark); }
+
+/* your messages: a wine band across the column between two black lines, italic turquoise words, a white mark */
+[data-cds="UserMessage"] { position: relative; align-items: stretch !important; margin-inline: 0 !important; }
+[data-cds="UserMessage"] .cds-message-bubble {
+  box-sizing: border-box; width: 100% !important; max-width: none !important;
+  margin-block: -6px; padding-block: 3px !important; padding-inline: var(--bd-gutter) 9px !important;
+  border: solid var(--bd-chat-user-message-border); border-width: 3px 0; border-inline-end-width: 2px; border-radius: 0 !important;
+  background: var(--bd-bg-chat-user-message) !important; box-shadow: none !important; text-wrap: pretty !important;
+}
+[data-cds="UserMessage"] .cds-message-bubble * { text-wrap: inherit !important; }
+[data-cds="UserMessage"] .cds-message-bubble::before { content: "▶\FE0E" / ""; top: 3px; color: var(--bd-chat-user-message-mark); }
+[data-cds="UserMessage"] .cds-message-bubble:dir(rtl)::before { content: "◀\FE0E" / ""; }
+[data-cds="UserMessage"] .cds-user-message-body { --cds-text-primary: var(--bd-chat-user-message-text) !important; color: var(--bd-chat-user-message-text); font-style: italic; }
+
+/* The buttons under a message take no line of their own: they stand on the empty line under its words. */
+@media (hover: hover) {
+  [data-cds="UserMessage"] > [data-cds="MessageActions"] { position: absolute; z-index: 1; inset-block-start: calc(100% + 5px); inset-inline-end: 0; background: var(--bd-ground); }
+  .epitaxy-transcript-typography .cds-message-actions-outset { height: 0; margin-top: -8px; }
+  .epitaxy-transcript-typography .-mt-5.h-2\.5 { height: 0; margin-top: calc(-1 * var(--bd-row)); }
+}
+
+/* tool rows: grey when done, cream with a grey dot while running; their numbers are brighter */
+[data-cds="TurnStatus"] { --cds-h-control: var(--bd-row); --bd-count: color-mix(in srgb, var(--bd-base-muted) 60%, var(--bd-base-bright)); margin-block: 0 !important; }
+[data-cds="TurnStatus"][data-state="busy"] { --bd-count: var(--bd-chat-tool-name); }
+[data-cds="TurnStatus"][data-state="busy"] > [data-cds-row] .cds-row-label { --cds-text-secondary: var(--bd-chat-tool-argument) !important; --cds-shimmer-text-peak: var(--bd-base-bright); }
+[data-cds="TurnStatus"][data-state="busy"] > [data-cds-row]:not(:has(> [data-cds-row-mark]))::before { content: "●" / ""; inset-inline-start: calc(6px - var(--bd-gutter)); color: var(--bd-chat-tool-summary); }
+[data-cds="TurnStatus"] [data-cds-row-mark] { position: absolute !important; inset-inline-start: calc(5px - var(--bd-gutter)); width: 14px !important; margin: 0 !important; }
+
+/* Claude at work: the terminal's star in rose. The site's own mark is a picture in one fixed colour. */
+[data-cds="Spark"], [data-cds="Spinner"] { color: var(--bd-status-running) !important; }
+/* in a filled button it has the ink of the button's words */
+.cds-btn[data-cds-variant="primary"]:not(:disabled, [aria-disabled="true"]) [data-cds="Spinner"] { color: var(--cds-on-primary) !important; }
+.cds-btn[data-cds-variant="danger"]:not(:disabled, [aria-disabled="true"]) [data-cds="Spinner"] { color: var(--cds-role-danger-on) !important; }
+[data-cds="WorkingMark"] > * { visibility: hidden !important; }
+/* The six signs stand in one strip behind a window of one row, and the browser moves the strip by itself. An animation of
+   "content" would make it draw the whole page anew sixty times a second. */
+[data-cds="WorkingMark"] { overflow: clip; overflow-clip-margin: 8px; clip-path: inset(calc(50% - var(--bd-row) / 2) -4px); }
+[data-cds="WorkingMark"]::before {
+  content: "·\A✢\A*\A✶\A✻\A✽" / ""; white-space: pre; text-align: center; position: absolute; inset-inline: 0; top: calc(50% - var(--bd-row) / 2);
+  color: var(--bd-status-running); font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono); animation: bd-work 1.2s steps(6) infinite;
+}
+@keyframes bd-work { to { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { [data-cds="WorkingMark"]::before { animation: none; transform: translateY(-83.33%); } }
+
+/* unfolded steps hang on a grey line under their row, without a card */
+[data-cds="TurnStatus"] [data-cds-row-panel] .divide-y { margin-inline-start: calc(var(--bd-gutter) + 4px); padding-inline-start: var(--bd-gutter); border-inline-start: 1px solid var(--bd-chat-tool-summary); border-radius: 0; box-shadow: none !important; }
+[data-cds="TurnStatus"] [data-cds-row-panel] .divide-y > * { padding: 0 !important; border: 0 !important; }
+[data-cds="TurnStatusStep"] [data-cds-row-panel] > div { padding-block: 0 calc(var(--bd-row) / 2) !important; }
+[data-cds="TurnStatusStep"] [data-cds-row-panel] .group\/body { padding-top: 0; }
+[data-cds="TurnStatusStep"] .epitaxy-code-size { gap: 0 !important; }
+[data-testid="file-ref-link"] { color: var(--bd-prose-path); }
+[data-cds="TurnStatusStep"] .epitaxy-code-card { padding-inline: 0 !important; outline: 0 !important; box-shadow: none !important; }
+
+/* cards in a reply: a thin line and no fill */
+.cds-card-fill { box-shadow: inset 0 0 0 1px var(--bd-line) !important; border-radius: 2px !important; }
+[data-cds="AssistantMessage"] [data-tool-anchor] > .cds-card { margin-inline-start: var(--bd-gutter); }
+
+/* ------------------------------------------------------------------ 7  Reading */
+
+/* an empty line between all blocks of a reply, none between the items of a list */
+[data-cds="AssistantMessage"] .prose {
+  --_prose-flow-base: var(--bd-row) !important;  --_prose-x-li-child: 0 !important;     --_prose-x-break: 1 !important;
+  --_prose-x-after-table: 1 !important;          --_prose-x-after-heading: 1 !important;
+  --_prose-h1-space: 1 !important;               --_prose-h2-space: 1 !important;       --_prose-h3-space: 1 !important;
+  --_prose-h4-space: 1 !important;               --_prose-h5-space: 1 !important;       --_prose-h6-space: 1 !important;
+}
+
+/* These rules hold for the words of a reply. They end where a card or a form begins: that keeps the site's shapes.
+   (":scope" stands twice to weigh as much as the two names it stands for.) */
+@scope ([data-cds="AssistantMessage"] :is([data-cds="Prose"], .standard-markdown, .progressive-markdown)) to (.cds-card, .cds-card-fill, [data-tool-anchor], form, .list-none) {
+
+  /* headings are as large as the text and stand out by their colours */
+  :scope:scope :is(h1, h2, h3, h4, h5, h6):not(.sr-only) {
+    --cds-text-primary: var(--bd-title); color: var(--bd-title) !important;
+    font-size: var(--bd-size) !important; line-height: var(--bd-row) !important; font-weight: 700 !important; letter-spacing: 0 !important;
+  }
+  :scope:scope h1 { --bd-title: var(--bd-prose-heading-1); font-style: italic; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :scope:scope h2 { --bd-title: var(--bd-prose-heading-2); }
+  :scope:scope h3 { --bd-title: var(--bd-prose-heading-3); }
+  :scope:scope h4 { --bd-title: var(--bd-prose-heading-4); }
+  :scope:scope h5:not(.sr-only) { --bd-title: var(--bd-prose-heading-5); font-weight: 400 !important; }
+  :scope:scope h6 { --bd-title: var(--bd-prose-heading-6); }
+
+  :scope:scope :is(strong, b) { color: var(--bd-prose-strong); font-weight: 700 !important; }
+  :scope:scope :is(em, i) { color: var(--bd-prose-emphasis); }
+  :scope:scope :is(em, i) :is(strong, b), :scope:scope :is(strong, b) :is(em, i) { color: var(--bd-prose-strong-emphasis); }
+  :scope:scope :is(del, s) { color: var(--bd-prose-strike); }
+  :scope:scope :is(h1, h2, h3, h4, h5, h6, th, a, blockquote) :is(strong, b, em, i) { color: inherit; }
+
+  /* code words have a colour of their own and no box; keys look like keys */
+  :scope:scope :not(pre) > code:not(pre *) { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--bd-prose-code-inline) !important; font-size: 1em !important; }
+  :scope:scope kbd { padding: 0 1ch; border: 0; border-radius: 2px; background: var(--bd-bg-prose-key); box-shadow: none; color: var(--bd-prose-key); font: 700 1em var(--bd-mono); }
+
+  /* lists: red hyphens and numbers, under the words */
+  :scope:scope ul { padding-inline-start: 2ch !important; list-style-type: "- " !important; }
+  :scope:scope ol { padding-inline-start: 3ch !important; }
+  :scope:scope ol:has(> li:nth-child(100)) { padding-inline-start: 5ch !important; }
+  :scope:scope ol[start] { padding-inline-start: calc((2 + max(1, round(up, log(max(1, attr(start type(<number>), 1)) + 1, 10), 1))) * 1ch) !important; }
+  :scope:scope :is(ul, ol):not(li *, blockquote *) { margin-inline-start: var(--bd-gutter); }
+  :scope:scope li { padding-inline-start: 0 !important; }
+  :scope:scope li::marker { color: var(--bd-prose-list-bullet) !important; font-weight: 400; }
+  :scope:scope ol > li::marker { color: var(--bd-prose-list-number) !important; }
+
+  /* tasks: after the hyphen an orange circle, and a green tick when done */
+  :scope:scope li:has(> input[type="checkbox"], > p > input[type="checkbox"]) { list-style-type: "- " !important; }
+  :scope:scope li input[type="checkbox"] { appearance: none; width: 2ch; height: auto; margin: 0; border: 0; background: none; opacity: 1; vertical-align: baseline; }
+  :scope:scope li input[type="checkbox"]::before { content: "○" / ""; color: var(--bd-prose-task-open); font: 400 var(--bd-size) / 1 var(--bd-mono); }
+  :scope:scope li input[type="checkbox"]:checked::before { content: "✓" / ""; color: var(--bd-prose-task-done); }
+
+  /* tables: a full grid of thin grey lines, heads in ice blue */
+  :scope:scope table { width: auto !important; border: 0 !important; border-collapse: collapse !important; font-size: var(--bd-size) !important; line-height: var(--bd-row) !important; }
+  :scope:scope :is(th, td) { min-width: 12ch; padding: 2px 1ch !important; border: 1px solid var(--bd-prose-table-border) !important; background: none !important; vertical-align: top; }
+  :scope:scope th { color: var(--bd-prose-table-header) !important; font-weight: 700 !important; }
+
+  /* quotes, rules, links */
+  :scope:scope blockquote { margin-inline: 0 !important; padding-inline-start: calc(2ch - 3px) !important; border-inline-start: 3px solid var(--bd-prose-quote-bar) !important; color: var(--bd-prose-quote-text) !important; font-style: italic; }
+  :scope:scope blockquote:not(li *, blockquote *) { margin-inline-start: var(--bd-gutter) !important; }
+  :scope:scope hr { height: 0 !important; margin-inline: var(--bd-gutter) 0 !important; border: 0 !important; border-top: 1px solid var(--bd-prose-rule) !important; background: none !important; }
+  :scope:scope a:not([class*="btn"], [data-cds="Button"]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+}
+
+/* ------------------------------------------------------------------ 8  Code and diffs */
+
+/* a block of code: letters as large as the text's, a thin grey line around, the page's ground, the language in slanted grey */
+[data-cds="AssistantMessage"] .epitaxy-codeblock:not(li *, blockquote *) { margin-inline-start: var(--bd-gutter); }
+.epitaxy-root .epitaxy-fence::after { border-radius: 0; box-shadow: inset 0 0 0 1px var(--bd-prose-code-block-border) !important; }
+[data-cds="AssistantMessage"] .group\/copy:has(pre) { margin-inline-start: var(--bd-gutter); border: 1px solid var(--bd-prose-code-block-border) !important; border-radius: 0 !important; background: none !important; }
+[data-cds="AssistantMessage"] pre { background: none !important; color: var(--bd-code-text) !important; font-size: var(--bd-size) !important; line-height: var(--bd-row) !important; }
+[data-code-language], [data-cds="AssistantMessage"] .group\/copy > :is(.text-caption-regular, [data-chrome]) { color: var(--bd-quiet) !important; font-size: calc(var(--bd-size) * .85); font-style: italic; }
+
+/* The site's viewer of code and of changes in files; the words in it get their colours in section 12. On the
+   ground of a changed line the viewer lays 15 % of a colour (added) or 18 % (removed). --bd-lay-... are the colours with
+   which the sum is the pool's ground. */
+diffs-container {
+  color-scheme: dark !important;
+  --bd-lay-added: lab(from var(--bd-bg-diff-added) calc(l / .15 - 24.2) calc(a / .15 - 3.84) calc(b / .15 + 64.68));
+  --bd-lay-removed: lab(from var(--bd-bg-diff-removed) calc(l / .18 - 19.46) calc(a / .18 - 3.09) calc(b / .18 + 52));
+  --diffs-bg: var(--bd-ground);                              --diffs-dark: var(--bd-code-text);
+  --diffs-fg-number-override: var(--bd-diff-gutter);
+  --diffs-addition-base: var(--bd-lay-added);                --diffs-deletion-base: var(--bd-lay-removed);
+  --diffs-bg-addition-override: var(--bd-lay-added);         --diffs-bg-deletion-override: var(--bd-lay-removed);
+  --diffs-bg-addition-emphasis-override: var(--bd-bg-diff-added-word);  --diffs-bg-deletion-emphasis-override: var(--bd-bg-diff-removed-word);
+  --diffs-addition-color-override: var(--bd-diff-added-mark);  --diffs-deletion-color-override: var(--bd-diff-removed-mark);
+}
+[data-code-theme-ground], [data-code-theme-ground] .cds-root {
+  --code-theme-bg: var(--bd-ground) !important;       --code-theme-raised-bg: var(--bd-ground) !important;
+  --code-theme-sunk-bg: var(--bd-ground) !important;  --code-theme-toolbar-bg: var(--bd-ground) !important;
+}
+
+/* ------------------------------------------------------------------ 9  The input */
+
+/* no box: a bright blue line above and below, the prompt mark in the first column, words from the third */
+[data-cds="ChatComposer"] { --cds-font-size-prose: var(--bd-size) !important; --cds-leading-prose: var(--bd-row) !important; }
+[data-cds="ChatComposer"] > [data-cds-part] { padding-inline: 0 !important; border: solid var(--bd-base-border-focus) !important; border-width: 1px 0 !important; border-radius: 0 !important; background: var(--bd-ground) !important; box-shadow: none !important; }
+[data-cds="ChatComposer"] div:has(> div > [data-cds="ChatComposerEditor"]) { position: relative; padding-inline-start: var(--bd-gutter) !important; }
+[data-cds="ChatComposer"][data-multiline] div:has(> div > [data-cds="ChatComposerEditor"]) { padding-inline-start: calc(var(--bd-gutter) - 8px) !important; }  /* the site adds these 8 */
+[data-cds="ChatComposer"] div:has(> div > [data-cds="ChatComposerEditor"])::before { content: "❯" / ""; position: absolute; inset-inline-start: 0; top: 0; color: var(--bd-chat-user-input-mark); font: 400 var(--bd-size) / 1.75rem var(--bd-mono); pointer-events: none; }
+[data-cds="ChatComposer"][data-busy] div:has(> div > [data-cds="ChatComposerEditor"])::before { color: var(--bd-chat-user-input-mark-busy); }  /* while Claude works */
+[data-cds="ChatComposer"] .cds-composer-notch { padding-inline-start: 0 !important; }
+/* In the one-line input the plus sign stands at the end, before the other buttons. How many of them there are changes
+   while you type, so all of them stand in one row; the site keeps your words clear of its own, the plus needs room too. */
+[data-cds="ChatComposer"]:not([data-multiline]) :not([data-stacked]) > [data-cds="ChatComposerActions"] { display: flex !important; align-items: center; gap: .5rem; position: absolute; inset-block-end: 0; inset-inline-end: 0; }
+[data-cds="ChatComposer"]:not([data-multiline]) :not([data-stacked]) > [data-cds="ChatComposerActions"] > * { position: static !important; padding-inline: 0 !important; }
+[data-cds="ChatComposer"]:not([data-multiline]) :is([data-text-notch] [data-text-editor], .cds-composer-notch .ProseMirror)::before { width: calc(var(--cmp-trail-w, 72px) + 2.25rem) !important; }
+[data-cds="ChatComposer"]:not([data-multiline]) [class*="pe-[var(--cmp-trail-w"] { padding-inline-end: calc(var(--cmp-trail-w, 72px) + 2.25rem) !important; }
+[data-cds="ChatComposer"] [data-body]:not([data-stacked]) > [data-field] { padding-inline-end: calc(var(--trail, 72px) + 2.25rem) !important; }
+
+/* what you type is green and italic; the hint before it is grey and upright */
+[data-cds="ChatComposerEditor"] { --cds-text-primary: var(--bd-chat-user-input-text) !important; color: var(--bd-chat-user-input-text) !important; font-style: italic; }
+[data-composer-placeholder], [data-cds="Editor"][data-doc-empty]::before { font-style: normal; }
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea) { --cds-text-primary: var(--bd-chat-user-input-text); }
+
+/* the stop button belongs to the activity; the mode under the input has the colour that it has in the
+   terminal. The site tells it only in words, so in other languages it is grey. */
+[data-testid="code-prompt-stop"] { --cds-text-primary: var(--bd-status-running) !important; }
+[data-cds="ChatComposerChin"] [data-action="mode"] { --bd-mode: var(--bd-quiet); --cds-text-primary: var(--bd-mode) !important; color: var(--bd-mode) !important; }
+:root:lang(en) [data-cds="ChatComposerChin"] [data-action="mode"][aria-label*="auto" i] { --bd-mode: var(--bd-chat-mode-auto); }
+:root:lang(en) [data-cds="ChatComposerChin"] [data-action="mode"][aria-label*="plan" i] { --bd-mode: var(--bd-chat-mode-plan); }
+:root:lang(en) [data-cds="ChatComposerChin"] [data-action="mode"][aria-label*="accept" i] { --bd-mode: var(--bd-chat-mode-accept); }
+:root:lang(en) [data-cds="ChatComposerChin"] [data-action="mode"][aria-label*="bypass" i] { --bd-mode: var(--bd-status-error); }
+
+/* The session's name stands on the upper line, as in the terminal: it is the title bar's own text, shown a second time.
+   A long name ends before the middle, where the arrow to the end of the conversation stands. */
+@supports (anchor-scope: --a) {
+  .epitaxy-chat-panel { anchor-scope: --bd-input; }
+  .epitaxy-chat-panel [data-cds="ChatComposer"] > [data-cds-part] { anchor-name: --bd-input; }
+  .epitaxy-chat-panel [data-jump-to-latest] { z-index: 2; position: fixed; position-anchor: --bd-input; inset: auto; top: anchor(top, 75vh); left: anchor(center, 50vw); translate: -50% -50%; margin: 0; }
+  .epitaxy-chat-panel .epitaxy-titlebar h2[aria-label]::after {
+    content: attr(aria-label) / "";
+    position: fixed; position-anchor: --bd-input; top: anchor(top, -100vh); right: calc(anchor(right, 0px) + var(--bd-gutter)); translate: 0 -50%;
+    box-sizing: border-box; max-width: calc(anchor-size(width, 0px) / 2 - 2 * var(--bd-gutter)); padding-inline: 1ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    background: var(--bd-ground); color: var(--bd-chat-brand); font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono); pointer-events: none;
+  }
+}
+
+/* The start page: a greeting in the size of a title, its star in the colour of the terminal's emblem. The snow that the
+   site lets fall there in winter falls behind the input and does not pile up on its line. */
+[data-greeting-line] { font-size: calc(var(--bd-size) * 1.33) !important; }
+[data-new-page-greeting-spark] path { fill: var(--bd-chat-emblem) !important; }
+[data-new-page-scroll-column] canvas.start-0.top-0 { display: none !important; }
+[data-new-page-scroll-column] [data-greets] { background: linear-gradient(var(--bd-ground), var(--bd-ground)) bottom / min(100%, var(--bd-column) + 8px) 5rem no-repeat; }
+[data-new-page-scroll-column] [data-cds="ChatComposer"] > [data-cds-part] { box-shadow: 0 -1.25rem 0 4px var(--bd-ground) !important; }
+
+/* ------------------------------------------------------------------ 10  Buttons, menus, dialogs, notices */
+
+.cds-btn[data-cds-variant="secondary"] { --_btn-edge: inset 0 0 0 1px var(--bd-edge) !important; }
+.cds-btn[aria-pressed="true"] { --cds-text-primary: var(--bd-chat-suggestion) !important; color: var(--bd-chat-suggestion) !important; }
+.cds-btn[aria-pressed="true"]:not(:focus-visible) .cds-btn-paint { background: transparent !important; box-shadow: inset 0 0 0 1px var(--bd-chat-suggestion) !important; }
+[role="tab"][aria-selected="true"] { --cds-text-primary: var(--bd-ui-tab-active) !important; color: var(--bd-ui-tab-active) !important; }
+[data-cds="Counter"], [data-cds="Badge"][data-variant="solid"] { background: var(--bd-bg-ui-badge); color: var(--bd-ui-badge); }
+
+/* corners are square; only pictures, dots and switches are round */
+@layer berkedark {
+  .cds-btn, .shell-button, .cds-keycap, [data-cds="Badge"], [data-jump-to-latest], .rounded-card, .rounded-dialog, [data-cds="Dialog"],
+  [role="menu"], [role="listbox"], .shadow-panel, .cds-toast, [class*="rounded-[calc(var(--cds-radius)"] { border-radius: 2px !important; }
+}
+.bg-alpha-1 { background-color: transparent; }
+
+/* The way to the end of the conversation is a plain blue arrow; on Code pages it stands on the upper line of the input,
+   where it covers no words. While Claude works the site shows its mark there, but that has its place at the end of the text. */
+[data-jump-to-latest] { width: calc(var(--bd-cell) * 3); height: var(--bd-row); border-color: transparent !important; background: var(--bd-ground) !important; box-shadow: none !important; }
+[data-jump-to-latest] > * { opacity: 1 !important; mix-blend-mode: normal; color: var(--bd-chat-brand); }
+[data-jump-to-latest] > [data-jump-mark] { display: none !important; }
+
+/* menus and lists to choose from: the entry under the pointer or the keys is lavender */
+:is([role="menu"], [role="listbox"]) [data-highlighted] { --cds-text-primary: var(--bd-chat-dialog-option-selected) !important; color: var(--bd-chat-dialog-option-selected); }
+
+/* Dialogs: a blue frame, a white title. Where Claude asks for leave, or asks you something: a lavender line above, no box. */
+[data-cds="Dialog"] { border-color: var(--bd-blue) !important; }
+.epitaxy-approval-card { border-radius: 0 !important; box-shadow: inset 0 1px 0 var(--bd-chat-dialog-option-selected) !important; }
+@layer berkedark {
+  :is([data-cds="Dialog"], [role="dialog"], .epitaxy-approval-card) :is(h1, h2, h3) { color: var(--bd-chat-dialog-title); --cds-text-primary: var(--bd-chat-dialog-title); }
+}
+
+/* What the keyboard stands on has the site's ring, also where a line of ours takes its place. */
+:is(.cds-card-fill, .epitaxy-code-card, .cds-message-bubble, [data-jump-to-latest], [data-cds="Switch"]):focus-visible { box-shadow: var(--cds-focus-shadow) !important; }
+
+/* what is used up of a limit, and what is left */
+[data-cds="Meter"], [role="progressbar"], [role="meter"] { --cds-fill-accent: var(--bd-chat-usage-used); }
+
+/* a notice is text in the column, not a panel; its sign tells what kind it is */
+.cds-banner { box-shadow: none !important; }
+.cds-banner[data-banner-variant="neutral"] > span:first-child { color: var(--bd-chat-mode-auto); }
+
+/* ------------------------------------------------------------------ 11  Cursor, selection, scrollbars */
+
+/* An orange block. In its input the site moves a thin line of its own about; the browser's cursor takes its place. */
+:root { caret-color: var(--bd-base-cursor); caret-shape: block; }
+[data-text-editor] [data-line] { caret-color: var(--bd-base-cursor) !important; caret-animation: auto !important; }
+[data-text-editor-layer] > [data-caret] { display: none; }
+
+::selection { background-color: var(--bd-bg-base-selection) !important; color: var(--bd-base-bright) !important; }
+
+@layer berkedark {
+  :root { scrollbar-color: color-mix(in srgb, var(--bd-ui-scrollbar) 45%, var(--bd-ground)) transparent; }
+}
+
+/* ------------------------------------------------------------------ 12  What the script finds */
+
+/* berkedark.js names these places in the replies and tool rows, once you have said yes to it. Without it only these
+   colours are missing. They stand on :root, from where every element inherits them: rules for each element of its own
+   would make long conversations slow.
+   A highlight cannot make letters bold or slanted; where the terminal does, a thin stroke stands for bold. */
+:root::highlight(bd-prose-number) { color: var(--bd-prose-number); }
+:root::highlight(bd-prose-date) { color: var(--bd-prose-date); }
+:root::highlight(bd-prose-label) { color: var(--bd-prose-label); }
+:root::highlight(bd-prose-heading-line) { color: var(--bd-prose-heading-line); }
+:root::highlight(bd-prose-path) { color: var(--bd-prose-path); }
+:root::highlight(bd-prose-link-bare) { color: var(--bd-prose-link-bare); }
+[data-cds="TurnStatus"]::highlight(bd-count) { color: var(--bd-count); -webkit-text-stroke: .5px var(--bd-count); }
+
+:root::highlight(bd-command-name) { color: var(--bd-command-name); }
+:root::highlight(bd-command-option) { color: var(--bd-command-option); }
+:root::highlight(bd-command-string) { color: var(--bd-command-string); }
+:root::highlight(bd-command-variable) { color: var(--bd-command-variable); }
+:root::highlight(bd-command-path) { color: var(--bd-command-path); }
+:root::highlight(bd-command-operator) { color: var(--bd-command-operator); }
+:root::highlight(bd-command-number) { color: var(--bd-command-number); }
+:root::highlight(bd-command-comment) { color: color-mix(in srgb, var(--bd-command-comment) 90%, var(--bd-base-bright)); }
+
+:root::highlight(bd-code-text) { color: var(--bd-code-text); }
+:root::highlight(bd-code-comment) { color: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)); }
+:root::highlight(bd-code-keyword) { color: var(--bd-code-keyword); }
+:root::highlight(bd-code-string) { color: var(--bd-code-string); }
+:root::highlight(bd-code-string-escape) { color: var(--bd-code-string-escape); }
+:root::highlight(bd-code-number) { color: var(--bd-code-number); }
+:root::highlight(bd-code-constant-language) { color: var(--bd-code-constant-language); }
+:root::highlight(bd-code-function-definition) { color: var(--bd-code-function-definition); }
+:root::highlight(bd-code-function-call) { color: var(--bd-code-function-call); }
+:root::highlight(bd-code-parameter) { color: var(--bd-code-parameter); }
+:root::highlight(bd-code-decorator) { color: var(--bd-code-decorator); }
+:root::highlight(bd-code-class) { color: var(--bd-code-class); }
+:root::highlight(bd-code-type) { color: var(--bd-code-type); }
+:root::highlight(bd-code-variable) { color: var(--bd-code-variable); }
+:root::highlight(bd-code-property-key) { color: var(--bd-code-property-key); }
+:root::highlight(bd-code-punctuation) { color: var(--bd-code-punctuation); }
+:root::highlight(bd-code-tag) { color: color-mix(in srgb, var(--bd-code-tag) 50%, var(--bd-base-bright)); }  /* too dark to read here as it is */
+
+/* Whoever asks the computer for more contrast gets brighter lines and hints. */
+@media (prefers-contrast: more) {
+  :root { --bd-quiet: var(--bd-base-text); --bd-line: var(--bd-base-border-focus); --bd-edge: var(--bd-base-border-focus); --bd-base-disabled: var(--bd-base-muted); }
+}
+
+/* ------------------------------------------------------------------ 13  When claude.ai itself is set to Light */
+
+/* The site then picks pale grounds and dark inks from its scales. The scales are turned upside down here, so the same
+   choices come out dark. */
+:root[data-mode="light"],
+:root[data-mode="light"] [data-cds-unthemed]:not(.cds-dark-scope) {
+  --cds-gray-0: var(--bd-ground) !important;      --cds-gray-10: var(--bd-ground) !important;     --cds-gray-20: var(--bd-ground) !important;     --cds-gray-30: var(--bd-ground) !important;     --cds-gray-40: var(--bd-ground) !important;
+  --cds-gray-50: var(--bd-ground) !important;     --cds-gray-60: var(--bd-ground) !important;     --cds-gray-70: var(--bd-ground) !important;     --cds-gray-80: var(--bd-ground) !important;     --cds-gray-90: var(--bd-ground) !important;
+  --cds-gray-100: var(--bd-ground) !important;    --cds-gray-150: var(--bd-750) !important;       --cds-gray-200: var(--bd-line) !important;      --cds-gray-250: var(--bd-edge) !important;      --cds-gray-300: var(--bd-600) !important;
+  --cds-gray-350: var(--bd-550) !important;       --cds-gray-400: var(--bd-base-faint) !important; --cds-gray-450: var(--bd-quiet) !important;     --cds-gray-500: var(--bd-quiet) !important;     --cds-gray-550: var(--bd-base-muted) !important;
+  --cds-gray-600: var(--bd-base-muted) !important; --cds-gray-650: var(--bd-250) !important;       --cds-gray-700: var(--bd-200) !important;       --cds-gray-750: var(--bd-150) !important;       --cds-gray-800: var(--bd-100) !important;
+  --cds-gray-810: var(--bd-100) !important;       --cds-gray-820: var(--bd-100) !important;       --cds-gray-830: var(--bd-base-text) !important; --cds-gray-840: var(--bd-base-text) !important; --cds-gray-850: var(--bd-base-text) !important;
+  --cds-gray-860: var(--bd-base-text) !important; --cds-gray-870: var(--bd-base-text) !important; --cds-gray-880: var(--bd-base-bright) !important; --cds-gray-890: var(--bd-base-bright) !important; --cds-gray-900: var(--bd-base-bright) !important;
+  --bd-near: var(--bd-ground) 82%;  --bd-far: var(--bd-base-bright) 60%;
+}
+
+:root[data-mode="light"],
+:root[data-mode="light"] .cds-root {
+  /* the site's own light/dark switches, set to dark: an empty value means "on" */
+  --lightningcss-light: !important;             --lightningcss-dark: initial !important;
+  --cds-ground-keeps-line: !important;
+  --cds-field-focus-light: initial !important;  --cds-field-focus-danger-light: initial !important;
+  --list-focus-dark: 100% !important;
+  --clint-field-white: 5% !important;
+  --thumb: color-mix(in srgb, var(--bd-base-bright) 20%, transparent) !important;
+  --cds-pictogram-highlight-default: var(--bd-edge) !important;
+  --cds-pictogram-highlight-heather: var(--cds-plum) !important;
+  --cds-pictogram-highlight-cactus: var(--cds-mineral) !important;
+  --cds-clay-emphasized: var(--cds-clay) !important;
+  --cds-slider-handle: var(--bd-base-bright) !important;
+  --cds-chart-axis: var(--bd-line) !important;   --cds-chart-baseline: var(--bd-line) !important;
+  --cds-chart-muted: var(--bd-550) !important;   --cds-chart-reference: var(--bd-base-muted) !important;
+}
+
+/* where the site keeps a second picture or ground for dark mode, take that one */
+:root[data-mode="light"] [class~="dark:hidden"] { display: none; }
+:root[data-mode="light"] [class~="dark:block"] { display: block; }
+:root[data-mode="light"] [class~="dark:inline"] { display: inline; }
+:root[data-mode="light"] [class~="dark:inline-block"] { display: inline-block; }
+:root[data-mode="light"] [class~="dark:flex"] { display: flex; }
+:root[data-mode="light"] [class~="dark:grid"] { display: grid; }
+:root[data-mode="light"] [class*="dark:text-"]:is([class~="text-black"], [class*="text-gray-"], [class*="text-neutral-"], [class*="text-slate-"], [class*="text-zinc-"], [class*="text-stone-"]) { color: inherit; }
+:root[data-mode="light"] [class~="dark:invert"] { filter: invert(1); }
+:root[data-mode="light"] [class~="bg-white"][class*="dark:bg-"],
+:root[data-mode="light"] [class*="dark:bg-[#"] { background-color: var(--bd-ground); }
+/* Code outside of the replies has the site's nine inks for a light page. Each gets the ink that the site has for the
+   same words on a dark page. */
+:root[data-mode="light"] pre:not([data-cds="AssistantMessage"] *) {
+  :is([style*="color:#14181f" i], [style*="color: #14181f" i], [style*="color: rgb(20, 24, 31)"]) { color: #eaecf0 !important; }
+  :is([style*="color:#2b303b" i], [style*="color: #2b303b" i], [style*="color: rgb(43, 48, 59)"]) { color: #d3d7de !important; }
+  :is([style*="color:#8100c2" i], [style*="color: #8100c2" i], [style*="color: rgb(129, 0, 194)"]) { color: #cc7bf4 !important; }
+  :is([style*="color:#0051c2" i], [style*="color: #0051c2" i], [style*="color: rgb(0, 81, 194)"]) { color: #70b8ff !important; }
+  :is([style*="color:#008000" i], [style*="color: #008000" i], [style*="color: rgb(0, 128, 0)"]) { color: #9be963 !important; }
+  :is([style*="color:#008080" i], [style*="color: #008080" i], [style*="color: rgb(0, 128, 128)"]) { color: #5eeded !important; }
+  :is([style*="color:#b84f05" i], [style*="color: #b84f05" i], [style*="color: rgb(184, 79, 5)"]) { color: #f7ab5f !important; }
+  :is([style*="color:#b34a00" i], [style*="color: #b34a00" i], [style*="color: rgb(179, 74, 0)"]) { color: #fbad60 !important; }
+  :is([style*="color:#b80a18" i], [style*="color: #b80a18" i], [style*="color: rgb(184, 10, 24)"]) { color: #f47b85 !important; }
+}
+/* drawings in a message are often black without a ground */
+:root[data-mode="light"] :is([data-cds="AssistantMessage"], [data-cds="UserMessage"]) img { background-color: var(--bd-base-bright); }
+
+}

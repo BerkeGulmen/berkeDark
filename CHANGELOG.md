@@ -4,6 +4,9 @@ All notable changes to the "berkeDark" extension will be documented in this file
 
 ## [Unreleased]
 
+### Added
+- claude.ai in the browser (`web`): an extension that gives the web chat the look of Claude Code in a berkeDark terminal: navy background, one monospaced font, your words in turquoise italic on the wine-red band, replies and edits in berkeDark's colours. If you say yes to its one question, numbers, dates, labels, file paths, commands and code get their colours too; this happens on your computer only, nothing but your yes or no is saved and nothing is sent
+
 ### Fixed
 - Claude Code 2.1.352 on foot: typed text in the input box is spring green italic again. Claude Code now draws the box's rule as one line character and a repeat (`CSI b`), and the interpreter now copies the repeated cell, so the rule is found (#1)
 - Claude Code's tables: lines and blanks no longer turn into rows of one digit (`8888888888`). Claude Code draws them as one character and a repeat (`CSI b`); when the interpreter had coloured a number in between, the terminal repeated that number's last digit. The interpreter now writes the program's own character
