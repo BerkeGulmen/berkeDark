@@ -1,0 +1,51 @@
+/* berkeDark for claude.ai: the page with the one question. It opens once after the installation, and from the button in
+   the browser's toolbar. */
+
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: normal; src: url("fonts/berkedark-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: italic; src: url("fonts/berkedark-mono-400-italic.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --size: 14px;  --cell: calc(var(--size) * .6);  --row: round(calc(var(--size) * 1.42), 1px);
+  background: @{bg:base.background};  color: @{prose.text};
+  font: 400 var(--size) / var(--row) "berkeDark Mono", ui-monospace, monospace;
+  font-variant-ligatures: none;
+}
+@media (min-width: 640px) { :root { --size: 18px; } }
+
+/* The browser gives an extension's pages a type of its own on body, so body has to ask for the one above. */
+body { margin: 0; min-width: 400px; font: inherit; }
+main { box-sizing: border-box; max-width: calc(var(--cell) * 80); margin: 0 auto; padding: var(--row) calc(var(--cell) * 2) var(--row) calc(var(--cell) * 4); }
+@media (min-width: 640px) { main { padding-block: 12vh var(--row); } }
+
+h1, h2, p { margin: 0 0 var(--row); font-size: inherit; font-weight: 400; text-wrap: pretty; }
+h1 { color: @{chat.brand}; }
+h1::before, h2::before, .sample::before { position: absolute; translate: calc(var(--cell) * -2); }
+h1::before, .sample::before { content: "●" / ""; color: @{chat.assistant.mark}; }
+
+/* the question stands on the wine band, as a message of yours does in the chat */
+h2 {
+  margin-inline: calc(var(--cell) * -2) 0; padding: 3px var(--cell) 3px calc(var(--cell) * 2);
+  border: solid @{chat.user.message.border}; border-width: 3px 2px 3px 0;
+  background: @{bg:chat.user.message}; color: @{chat.user.message.text}; font-style: italic;
+}
+h2::before { content: "▶\FE0E" / ""; color: @{chat.user.message.mark}; font-style: normal; }
+
+/* the sample shows what the answer changes */
+.sample i { font-style: normal; transition: color .2s; }
+.on .number { color: @{prose.number}; }
+.on .date { color: @{prose.date}; }
+.on .path { color: @{prose.path}; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: var(--cell) calc(var(--cell) * 2); margin-bottom: var(--row); }
+button { position: relative; padding: 6px calc(var(--cell) * 3); border: 1px solid @{chat.brand}; border-radius: 2px; background: none; color: inherit; font: inherit; cursor: pointer; }
+button:hover { background: @{bg:base.selection}; }
+button:focus-visible { outline: 2px solid @{base.border.focus}; outline-offset: 2px; }
+#yes { border-color: @{bg:ui.button}; background: @{bg:ui.button}; color: @{ui.button}; }
+#yes:hover { background: color-mix(in srgb, @{bg:ui.button} 85%, @{base.bright}); }
+button[aria-pressed="true"]::before { content: "✓" / ""; position: absolute; left: var(--cell); }
+
+#state { min-height: var(--row); color: @{status.success}; }
+.quiet { margin: 0; color: @{base.muted}; }
+::selection { background: @{bg:base.selection}; color: @{base.bright}; }
+@media (prefers-reduced-motion: reduce) { .sample i { transition: none; } }
