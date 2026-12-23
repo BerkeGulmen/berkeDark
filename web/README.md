@@ -4,9 +4,13 @@ An extension for Chrome and the browsers built on it. It makes the web chat look
 
 ## Install
 
-Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose this folder. It needs Chrome 125 or later.
+**In Microsoft Edge**, open [berkeDark in Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj), click **Get** and then **Add extension**.
 
-A page with one question opens: whether numbers, dates, file paths and code may have their own colours too. Everything else is in place already. To change your answer later, click the berkeDark icon in the browser's toolbar. To uninstall berkeDark, remove it in `chrome://extensions`; nothing is left behind.
+**In Chrome**, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose this folder.
+
+It needs Chrome or Edge 125 or later.
+
+A page with one question opens: whether numbers, dates, file paths and code may have their own colours too. Everything else is in place already. To change your answer later, click the berkeDark icon in the browser's toolbar. To uninstall berkeDark, remove it in `chrome://extensions` (in Edge, `edge://extensions`); nothing is left behind.
 
 ## What changes
 

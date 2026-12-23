@@ -5,6 +5,7 @@ What the Chrome Web Store and Microsoft Edge Add-ons ask for, ready to copy: eve
 | Field | Answer |
 | --- | --- |
 | Visibility | Chrome: Unlisted, so that the store's search shows one berkeDark, the theme; whoever has the link installs this one. Edge: Public, because Edge takes no themes and this is the only berkeDark there |
+| Store page | Edge: https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj |
 | Category | Chrome: Functionality & UI. Edge: Productivity |
 | Price and regions | Free, all regions |
 | Website | https://github.com/BerkeGulmen/berkeDark |

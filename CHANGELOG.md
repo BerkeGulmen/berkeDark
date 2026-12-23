@@ -2,6 +2,11 @@
 
 All notable changes to the "berkeDark" extension will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Microsoft Edge: the part for claude.ai is in [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj); the README says how to install it there, and how the browser theme gets into Edge
+
 ## [1.6.0] - 2026-12-23
 
 ### Added
