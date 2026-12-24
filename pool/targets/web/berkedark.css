@@ -1,5 +1,5 @@
 /*
- * berkeDark 2.0
+ * berkeDark 2.1
  *
  * claude.ai as berkeDark looks in the terminal: one flat ground, one monospace type, thin blue lines instead of
  * boxes, and the same colour for the same kind of thing. The site's own colour variables and its data-cds names are
@@ -115,8 +115,11 @@
   --bd-row: round(calc(var(--bd-size) * 1.42), 1px);
   --bd-gutter: calc(var(--bd-cell) * 2);
   --bd-column: calc(var(--bd-cell) * 96);
-  --bd-mono: "berkeDark Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+  --bd-mono: "berkeDark Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, var(--bd-mono-japanese,) monospace;
 }
+/* JetBrains Mono has no Japanese letters. On a Japanese page they come from a good font of the computer, where Windows would
+   take the old MS Gothic. In other languages none is named here: a Chinese reader needs the Chinese shapes. */
+:root:lang(ja) { --bd-mono-japanese: "BIZ UDGothic", "Hiragino Sans", "Noto Sans Mono CJK JP", "Noto Sans CJK JP", "Noto Sans JP", "IBM Plex Sans JP",; }
 
 /* One monospace type for everything. The site's own reading fonts (Settings) stay yours to choose. */
 :root:not([data-dyslexic-font], [data-atkinson-font]),
@@ -128,6 +131,10 @@
   --font-mono: var(--bd-mono) !important;              --default-font-family: var(--bd-mono) !important;
   --default-mono-font-family: var(--bd-mono) !important;
 }
+/* Where berkeDark slants text, Latin and Cyrillic letters have a true italic in the package. Japanese, Chinese and Korean type
+   has none, and the browser would only tilt it: on pages in these languages it stays upright. Not on others, because there
+   the same rule would change stars and emoji. */
+:root:is(:lang(ja), :lang(zh), :lang(ko)):not([data-dyslexic-font], [data-atkinson-font]) { font-synthesis-style: none !important; }
 :root:not([data-dyslexic-font], [data-atkinson-font]) [data-greeting-letters] { font-family: var(--bd-mono) !important; }
 
 /* two weights, as in the terminal */
@@ -696,6 +703,7 @@ diffs-container {
 
 /* An orange block. In its input the site moves a thin line of its own about; the browser's cursor takes its place. */
 :root { caret-color: var(--bd-base-cursor); caret-shape: block; }
+@supports (caret-shape: block) { ::placeholder, [data-composer-placeholder], [data-doc-empty]::before { text-indent: 1ch; } }  /* it stands on the first cell of an empty input; the hint begins behind it */
 [data-text-editor] [data-line] { caret-color: var(--bd-base-cursor) !important; caret-animation: auto !important; }
 [data-text-editor-layer] > [data-caret] { display: none; }
 

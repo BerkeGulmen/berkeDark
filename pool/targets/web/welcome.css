@@ -1,4 +1,4 @@
-/* berkeDark for claude.ai: the page with the one question. It opens once after the installation, and from the button in
+/* berkeDark on AI chats and GitHub: the page with the one question. It opens once after the installation, and from the button in
    the browser's toolbar. */
 
 @font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: normal; src: url("fonts/berkedark-mono-400.woff2") format("woff2"); }
@@ -11,12 +11,19 @@
   font: 400 var(--size) / var(--row) "berkeDark Mono", ui-monospace, monospace;
   font-variant-ligatures: none;
 }
-@media (min-width: 640px) { :root { --size: 18px; } }
+/* the letters that berkeDark's type lacks, upright (see section 2 of berkedark.css), and lines that end between words */
+:root:lang(ja) {
+  font-family: "berkeDark Mono", ui-monospace, "BIZ UDGothic", "Hiragino Sans", "Noto Sans Mono CJK JP", "Noto Sans CJK JP", "Noto Sans JP", "IBM Plex Sans JP", monospace;
+  font-synthesis-style: none;  word-break: auto-phrase;
+}
+@media (min-width: 640px) { :root { --size: 16px; } }
+@media (min-width: 640px) and (min-height: 800px) { :root { --size: 18px; } }
 
-/* The browser gives an extension's pages a type of its own on body, so body has to ask for the one above. */
-body { margin: 0; min-width: 400px; font: inherit; }
+/* The browser gives an extension's pages a type of its own on body, so body has to ask for the one above. Its width and the
+   space above the words let both answers be seen at once, also in the toolbar's popup, which is at most 600px high. */
+body { margin: 0; min-width: 600px; font: inherit; }
 main { box-sizing: border-box; max-width: calc(var(--cell) * 80); margin: 0 auto; padding: var(--row) calc(var(--cell) * 2) var(--row) calc(var(--cell) * 4); }
-@media (min-width: 640px) { main { padding-block: 12vh var(--row); } }
+@media (min-width: 640px) { main { padding-block: 8vh var(--row); } }
 
 h1, h2, p { margin: 0 0 var(--row); font-size: inherit; font-weight: 400; text-wrap: pretty; }
 h1 { color: @{chat.brand}; }
@@ -31,11 +38,12 @@ h2 {
 }
 h2::before { content: "▶\FE0E" / ""; color: @{chat.user.message.mark}; font-style: normal; }
 
-/* the sample shows what the answer changes */
+/* the sample shows what the answer changes, and what the other one would change while you point at it */
 .sample i { font-style: normal; transition: color .2s; }
-.on .number { color: @{prose.number}; }
-.on .date { color: @{prose.date}; }
-.on .path { color: @{prose.path}; }
+.on .number, main:has(#yes:is(:hover, :focus-visible)) .number { color: @{prose.number}; }
+.on .date, main:has(#yes:is(:hover, :focus-visible)) .date { color: @{prose.date}; }
+.on .path, main:has(#yes:is(:hover, :focus-visible)) .path { color: @{prose.path}; }
+main:has(#no:is(:hover, :focus-visible)) .sample i { color: inherit; }
 
 .buttons { display: flex; flex-wrap: wrap; gap: var(--cell) calc(var(--cell) * 2); margin-bottom: var(--row); }
 button { position: relative; padding: 6px calc(var(--cell) * 3); border: 1px solid @{chat.brand}; border-radius: 2px; background: none; color: inherit; font: inherit; cursor: pointer; }

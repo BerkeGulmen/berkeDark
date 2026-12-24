@@ -1,0 +1,376 @@
+/*
+ * berkeDark 2.1: what ChatGPT needs besides chats.css
+ */
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  The site's variables */
+
+:root, [data-theme] {
+  /* the scales: greys that stay, greys that turn over with the theme, washes, and seven hues */
+  --white: var(--bd-base-bright) !important; --gray-fixed-0: var(--bd-base-bright) !important; --gray-fixed-25: var(--bd-base-bright) !important;
+  --gray-fixed-50: var(--bd-base-bright) !important;
+  --gray-fixed-75: var(--bd-base-text) !important; --gray-fixed-100: var(--bd-base-text) !important; --gray-fixed-150: var(--bd-base-text) !important;
+  --gray-fixed-200: var(--bd-ink-2) !important;
+  --gray-fixed-250: var(--bd-base-muted) !important; --gray-fixed-300: var(--bd-base-muted) !important; --gray-fixed-350: var(--bd-base-muted) !important;
+  --gray-fixed-400: var(--bd-quiet) !important; --gray-fixed-450: var(--bd-quiet) !important;
+  --gray-fixed-500: var(--bd-base-faint) !important; --gray-500: var(--bd-base-faint) !important;
+  --gray-fixed-550: var(--bd-edge) !important; --gray-fixed-600: var(--bd-edge) !important; --gray-fixed-650: var(--bd-edge) !important;
+  --gray-fixed-700: var(--bd-line) !important; --gray-fixed-750: var(--bd-line) !important;
+  --black: var(--bd-ground) !important; --gray-fixed-800: var(--bd-ground) !important; --gray-fixed-850: var(--bd-ground) !important;
+  --gray-fixed-900: var(--bd-ground) !important; --gray-fixed-925: var(--bd-ground) !important; --gray-fixed-950: var(--bd-ground) !important;
+  --gray-fixed-975: var(--bd-ground) !important; --gray-fixed-1000: var(--bd-ground) !important;
+  --gray-0: var(--bd-ground) !important; --gray-25: var(--bd-ground) !important; --gray-50: var(--bd-ground) !important; --gray-75: var(--bd-ground) !important;
+  --gray-100: var(--bd-ground) !important; --gray-150: var(--bd-ground) !important; --gray-200: var(--bd-ground) !important;
+  --gray-250: var(--bd-line) !important; --gray-300: var(--bd-line) !important;
+  --gray-350: var(--bd-edge) !important; --gray-400: var(--bd-edge) !important; --gray-450: var(--bd-edge) !important;
+  --gray-550: var(--bd-quiet) !important; --gray-600: var(--bd-quiet) !important;
+  --gray-650: var(--bd-base-muted) !important; --gray-700: var(--bd-base-muted) !important; --gray-750: var(--bd-base-muted) !important;
+  --gray-800: var(--bd-ink-2) !important;
+  --gray-850: var(--bd-base-text) !important; --gray-900: var(--bd-base-text) !important; --gray-925: var(--bd-base-text) !important;
+  --gray-950: var(--bd-base-text) !important;
+  --gray-975: var(--bd-base-bright) !important; --gray-1000: var(--bd-base-bright) !important; --alpha-base: var(--bd-base-bright) !important;
+  --alpha-01: color-mix(in srgb, var(--bd-base-border-focus) 4%, transparent) !important; --alpha-02: color-mix(in srgb, var(--bd-base-border-focus) 6%, transparent) !important;
+  --alpha-04: color-mix(in srgb, var(--bd-base-border-focus) 10%, transparent) !important; --alpha-05: color-mix(in srgb, var(--bd-base-border-focus) 12%, transparent) !important;
+  --alpha-06: color-mix(in srgb, var(--bd-base-border-focus) 14%, transparent) !important; --alpha-08: color-mix(in srgb, var(--bd-base-border-focus) 18%, transparent) !important;
+  --alpha-10: color-mix(in srgb, var(--bd-base-border-focus) 23%, transparent) !important; --alpha-12: color-mix(in srgb, var(--bd-base-border-focus) 28%, transparent) !important;
+  --alpha-15: color-mix(in srgb, var(--bd-base-border-focus) 34%, transparent) !important; --alpha-16: color-mix(in srgb, var(--bd-base-border-focus) 36%, transparent) !important;
+  --alpha-20: color-mix(in srgb, var(--bd-base-border-focus) 44%, transparent) !important; --alpha-25: color-mix(in srgb, var(--bd-base-border-focus) 52%, transparent) !important;
+  --alpha-30: color-mix(in srgb, var(--bd-base-border-focus) 60%, transparent) !important; --alpha-35: color-mix(in srgb, var(--bd-base-border-focus) 68%, transparent) !important;
+  --alpha-40: color-mix(in srgb, var(--bd-base-border-focus) 76%, transparent) !important; --alpha-50: var(--bd-quiet) !important;
+  --alpha-60: var(--bd-base-muted) !important; --alpha-70: var(--bd-base-muted) !important;
+  --blue-25: color-mix(in srgb, var(--bd-chat-brand), var(--bd-base-bright) 70%) !important;
+  --blue-50: color-mix(in srgb, var(--bd-chat-brand), var(--bd-base-bright) 70%) !important;
+  --blue-75: color-mix(in srgb, var(--bd-chat-brand), var(--bd-base-bright) 70%) !important;
+  --blue-100: color-mix(in srgb, var(--bd-chat-brand), var(--bd-base-bright) 70%) !important;
+  --blue-200: var(--bd-chat-brand) !important; --blue-300: var(--bd-chat-brand) !important; --blue-400: var(--bd-chat-brand) !important;
+  --blue-500: var(--bd-chat-brand) !important; --blue-600: var(--bd-chat-brand) !important; --brand-blue-300: var(--bd-chat-brand) !important;
+  --brand-blue-400: var(--bd-chat-brand) !important; --brand-blue-500: var(--bd-chat-brand) !important; --chatgpt-blue-300: var(--bd-chat-brand) !important;
+  --chatgpt-blue-400: var(--bd-chat-brand) !important; --chatgpt-blue-500: var(--bd-chat-brand) !important;
+  --blue-700: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-800: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-900: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-950: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-1000: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-a25: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-a50: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-a75: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-a100: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-a200: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --blue-a300: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --red-25: color-mix(in srgb, var(--bd-status-error), var(--bd-base-bright) 70%) !important;
+  --red-50: color-mix(in srgb, var(--bd-status-error), var(--bd-base-bright) 70%) !important;
+  --red-75: color-mix(in srgb, var(--bd-status-error), var(--bd-base-bright) 70%) !important;
+  --red-100: color-mix(in srgb, var(--bd-status-error), var(--bd-base-bright) 70%) !important;
+  --red-200: var(--bd-status-error) !important; --red-300: var(--bd-status-error) !important; --red-400: var(--bd-status-error) !important;
+  --red-500: var(--bd-status-error) !important; --red-600: var(--bd-status-error) !important; --brand-red-300: var(--bd-status-error) !important;
+  --brand-red-400: var(--bd-status-error) !important; --brand-red-500: var(--bd-status-error) !important;
+  --red-700: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-800: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-900: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-950: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-1000: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-a25: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-a50: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-a75: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-a100: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-a200: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --red-a300: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --orange-25: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-base-bright) 70%) !important;
+  --orange-50: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-base-bright) 70%) !important;
+  --orange-75: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-base-bright) 70%) !important;
+  --orange-100: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-base-bright) 70%) !important;
+  --orange-200: var(--bd-chat-agent-6) !important; --orange-300: var(--bd-chat-agent-6) !important; --orange-400: var(--bd-chat-agent-6) !important;
+  --orange-500: var(--bd-chat-agent-6) !important; --orange-600: var(--bd-chat-agent-6) !important; --brand-orange-300: var(--bd-chat-agent-6) !important;
+  --brand-orange-400: var(--bd-chat-agent-6) !important; --brand-orange-500: var(--bd-chat-agent-6) !important;
+  --orange-700: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-800: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-900: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-950: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-1000: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-a25: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-a50: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-a75: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-a100: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-a200: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --orange-a300: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --yellow-25: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-base-bright) 70%) !important;
+  --yellow-50: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-base-bright) 70%) !important;
+  --yellow-75: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-base-bright) 70%) !important;
+  --yellow-100: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-base-bright) 70%) !important;
+  --yellow-200: var(--bd-chat-mode-auto) !important; --yellow-300: var(--bd-chat-mode-auto) !important; --yellow-400: var(--bd-chat-mode-auto) !important;
+  --yellow-500: var(--bd-chat-mode-auto) !important; --yellow-600: var(--bd-chat-mode-auto) !important; --brand-yellow-300: var(--bd-chat-mode-auto) !important;
+  --brand-yellow-400: var(--bd-chat-mode-auto) !important; --brand-yellow-500: var(--bd-chat-mode-auto) !important;
+  --yellow-700: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-800: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-900: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-950: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-1000: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-a25: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-a50: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-a75: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-a100: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-a200: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --yellow-a300: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --green-25: color-mix(in srgb, var(--bd-status-success), var(--bd-base-bright) 70%) !important;
+  --green-50: color-mix(in srgb, var(--bd-status-success), var(--bd-base-bright) 70%) !important;
+  --green-75: color-mix(in srgb, var(--bd-status-success), var(--bd-base-bright) 70%) !important;
+  --green-100: color-mix(in srgb, var(--bd-status-success), var(--bd-base-bright) 70%) !important;
+  --green-200: var(--bd-status-success) !important; --green-300: var(--bd-status-success) !important; --green-400: var(--bd-status-success) !important;
+  --green-500: var(--bd-status-success) !important; --green-600: var(--bd-status-success) !important; --brand-green-300: var(--bd-status-success) !important;
+  --brand-green-400: var(--bd-status-success) !important; --brand-green-500: var(--bd-status-success) !important; --brand-lime-300: var(--bd-status-success) !important;
+  --brand-lime-400: var(--bd-status-success) !important; --brand-lime-500: var(--bd-status-success) !important;
+  --green-700: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-800: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-900: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-950: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-1000: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-a25: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-a50: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-a75: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-a100: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-a200: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --green-a300: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --purple-25: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-base-bright) 70%) !important;
+  --purple-50: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-base-bright) 70%) !important;
+  --purple-75: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-base-bright) 70%) !important;
+  --purple-100: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-base-bright) 70%) !important;
+  --purple-200: var(--bd-chat-dialog-option-selected) !important; --purple-300: var(--bd-chat-dialog-option-selected) !important;
+  --purple-400: var(--bd-chat-dialog-option-selected) !important; --purple-500: var(--bd-chat-dialog-option-selected) !important;
+  --purple-600: var(--bd-chat-dialog-option-selected) !important; --brand-purple-300: var(--bd-chat-dialog-option-selected) !important;
+  --brand-purple-400: var(--bd-chat-dialog-option-selected) !important; --brand-purple-500: var(--bd-chat-dialog-option-selected) !important;
+  --purple-700: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-800: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-900: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-950: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-1000: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-a25: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-a50: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-a75: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-a100: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-a200: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --purple-a300: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --pink-25: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-base-bright) 70%) !important;
+  --pink-50: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-base-bright) 70%) !important;
+  --pink-75: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-base-bright) 70%) !important;
+  --pink-100: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-base-bright) 70%) !important;
+  --pink-200: var(--bd-chat-agent-7) !important; --pink-300: var(--bd-chat-agent-7) !important; --pink-400: var(--bd-chat-agent-7) !important;
+  --pink-500: var(--bd-chat-agent-7) !important; --pink-600: var(--bd-chat-agent-7) !important; --brand-pink-300: var(--bd-chat-agent-7) !important;
+  --brand-pink-400: var(--bd-chat-agent-7) !important; --brand-pink-500: var(--bd-chat-agent-7) !important; --brand-magenta-300: var(--bd-chat-agent-7) !important;
+  --brand-magenta-400: var(--bd-chat-agent-7) !important; --brand-magenta-500: var(--bd-chat-agent-7) !important;
+  --pink-700: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-800: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-900: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-950: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-1000: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-a25: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-a50: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-a75: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-a100: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-a200: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --pink-a300: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --brand-cyan-300: var(--bd-status-info) !important; --brand-cyan-400: var(--bd-status-info) !important; --brand-cyan-500: var(--bd-status-info) !important;
+  --brand-gray-300: var(--bd-quiet) !important; --brand-gray-400: var(--bd-quiet) !important; --brand-gray-500: var(--bd-quiet) !important;
+  --brand-slate-300: var(--bd-quiet) !important; --brand-slate-400: var(--bd-quiet) !important; --brand-slate-500: var(--bd-quiet) !important;
+
+  /* one flat ground */
+  --color-background-tooltip: var(--bd-ground) !important; --color-background-tooltip-classic: var(--bd-ground) !important;
+  --color-surface: var(--bd-ground) !important; --color-surface-secondary: var(--bd-ground) !important; --color-surface-tertiary: var(--bd-ground) !important;
+  --color-surface-elevated: var(--bd-ground) !important; --color-surface-elevated-secondary: var(--bd-ground) !important; --color-surface-card: var(--bd-ground) !important;
+  --app-color-background-surface: var(--bd-ground) !important; --app-color-background-surface-under: var(--bd-ground) !important;
+  --app-color-background-shell: var(--bd-ground) !important; --app-color-background-application-menu: var(--bd-ground) !important;
+  --app-color-background-card: var(--bd-ground) !important; --app-color-background-control: var(--bd-ground) !important;
+  --app-color-background-editor-opaque: var(--bd-ground) !important;
+  --app-color-background-elevated-primary: var(--bd-ground) !important; --app-color-background-elevated-primary-opaque: var(--bd-ground) !important;
+  --app-color-background-elevated-secondary: var(--bd-ground) !important; --app-color-background-elevated-secondary-opaque: var(--bd-ground) !important;
+  --app-color-background-elevated-tertiary-opaque: var(--bd-ground) !important;
+  /* lines */
+  --color-border-tooltip: var(--bd-edge) !important; --color-border-tooltip-classic: var(--bd-edge) !important;
+  --app-color-border: var(--bd-line) !important; --app-color-border-light: var(--bd-line) !important;
+  --app-color-border-application-menu-separator: var(--bd-line) !important; --color-border: var(--bd-line) !important; --color-border-light: var(--bd-line) !important;
+  --color-border-subtle: var(--bd-line) !important; --color-border-disabled: var(--bd-line) !important; --color-border-primary-surface: var(--bd-line) !important;
+  --color-border-primary-soft-alt: var(--bd-line) !important;
+  --app-color-border-heavy: var(--bd-edge) !important; --color-border-strong: var(--bd-edge) !important; --color-border-heavy: var(--bd-edge) !important;
+  --color-border-secondary-outline: var(--bd-edge) !important;
+  --color-border-secondary-outline-hover: var(--bd-base-border-focus) !important;
+  --app-color-border-focus: var(--bd-blue) !important;
+  /* words */
+  --color-text-tooltip: var(--bd-base-text) !important; --color-text-tooltip-classic: var(--bd-base-text) !important;
+  --app-color-text-foreground: var(--bd-base-text) !important; --app-color-foreground-application-menu: var(--bd-base-text) !important;
+  --app-color-icon-primary: var(--bd-base-text) !important; --app-color-text-button-secondary: var(--bd-base-text) !important;
+  --app-color-text-foreground-secondary: var(--bd-quiet) !important; --app-color-text-foreground-tertiary: var(--bd-quiet) !important;
+  --app-color-icon-secondary: var(--bd-quiet) !important; --app-color-icon-tertiary: var(--bd-quiet) !important; --app-color-text-button-tertiary: var(--bd-quiet) !important;
+  --app-color-text-accent: var(--bd-chat-brand) !important; --app-color-icon-accent: var(--bd-chat-brand) !important;
+  /* buttons: the main one is filled, the others are thin or have no box; indigo under the pointer */
+  --app-color-background-button-primary: var(--bd-bg-ui-button) !important; --color-background-primary-solid: var(--bd-bg-ui-button) !important;
+  --app-color-background-button-primary-hover: var(--bd-press) !important; --app-color-background-button-primary-active: var(--bd-press) !important;
+  --color-background-primary-solid-hover: var(--bd-press) !important; --color-background-primary-solid-active: var(--bd-press) !important;
+  --app-color-background-button-primary-inactive: var(--bd-base-disabled) !important;
+  --app-color-text-button-primary: var(--bd-ui-button) !important; --color-text-primary-solid: var(--bd-ui-button) !important;
+  --app-color-background-button-secondary: transparent !important; --app-color-background-button-secondary-inactive: transparent !important;
+  --app-color-background-button-tertiary: transparent !important;
+  --app-color-background-button-secondary-hover: var(--bd-hover) !important; --app-color-background-button-secondary-active: var(--bd-hover) !important;
+  --app-color-background-button-tertiary-hover: var(--bd-hover) !important; --app-color-background-button-tertiary-active: var(--bd-hover) !important;
+  --app-color-background-accent: var(--bd-hover) !important; --app-color-background-accent-hover: var(--bd-hover) !important;
+  --app-color-background-accent-active: var(--bd-hover) !important;
+  /* your message */
+  --color-background-user-message: var(--bd-bg-chat-user-message) !important; --color-background-user-message-compact: var(--bd-bg-chat-user-message) !important;
+  --bg-user-message: var(--bd-bg-chat-user-message) !important;
+  --color-text-user-message: var(--bd-chat-user-message-text) !important;
+  /* changes in files */
+  --app-color-decoration-added: var(--bd-diff-added-mark) !important; --app-color-decoration-deleted: var(--bd-diff-removed-mark) !important; --app-color-editor-added: var(--bd-bg-diff-added) !important; --app-color-editor-deleted: var(--bd-bg-diff-removed) !important;
+  /* words of code */
+  --color-codex-syntax-keyword: var(--bd-code-keyword) !important; --color-codex-syntax-string: var(--bd-code-string) !important; --color-codex-syntax-literal: var(--bd-code-number) !important;
+  --color-codex-syntax-variable: var(--bd-code-function-call) !important; --color-codex-syntax-attribute: var(--bd-code-property-key) !important; --color-codex-syntax-error: var(--bd-status-error) !important;
+  --color-codex-syntax-name: color-mix(in srgb, var(--bd-code-tag) 50%, var(--bd-base-bright)) !important; --color-codex-syntax-comment: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important;
+  /* corners */
+  --radius-2xs-base: 2px !important; --radius-xs-base: 2px !important; --radius-sm-base: 2px !important; --radius-md-base: 2px !important; --radius-lg-base: 2px !important;
+  --radius-xl-base: 2px !important; --radius-2xl-base: 2px !important; --radius-3xl-base: 2px !important; --radius-4xl-base: 2px !important;
+  --radius-form-dialog: 2px !important; --radius-token-row: 2px !important; --radius-suggestion-menu: 2px !important;
+  --radius-token-composer-single-line: 0px !important;
+  /* type and the width of the column */
+  --font-sans: var(--bd-mono) !important; --font-serif: var(--bd-mono) !important; --font-mono: var(--bd-mono) !important; --font-openai-sans: var(--bd-mono) !important;
+  --default-font-family: var(--bd-mono) !important; --default-mono-font-family: var(--bd-mono) !important;
+  --thread-content-max-width: var(--bd-column) !important; --thread-content-expanded-max-width: var(--bd-column) !important; --thread-content-compact-max-width: var(--bd-column) !important;
+  /* the site's own light/dark switch, set to dark: an empty value means "on" */
+  --lightningcss-light: !important; --lightningcss-dark: initial !important;
+}
+
+/* Without an account the site is another program, whose variables have no speaking names. What each of them is for was
+   read from the site's own stylesheets. */
+:root, body {
+  --x108e1ee: var(--bd-ground) !important; --x17e9krr: var(--bd-ground) !important; --x1e4xz8w: var(--bd-ground) !important; --x1h16h2b: var(--bd-ground) !important;
+  --x1lz9yvi: var(--bd-ground) !important; --x1mzx15b: var(--bd-ground) !important; --x1qg12x5: var(--bd-ground) !important; --x1quyi8n: var(--bd-ground) !important;
+  --x38ouj3: var(--bd-ground) !important; --x7fwydj: var(--bd-ground) !important; --xakxzc7: var(--bd-ground) !important; --xflw1b3: var(--bd-ground) !important;
+  --xgmhk9z: var(--bd-ground) !important; --xh3zhy0: var(--bd-ground) !important; --xj7rxqu: var(--bd-ground) !important; --xlk6cgd: var(--bd-ground) !important;
+  --xoezbls: var(--bd-ground) !important; --xr3sjk8: var(--bd-ground) !important; --xt664t1: var(--bd-ground) !important; --xxsqvjy: var(--bd-ground) !important;
+  --x142yv48: var(--bd-veil) !important; --xati1uh: var(--bd-veil) !important; --xomnu2l: var(--bd-veil) !important;
+  --x11nt2qk: var(--bd-hover) !important; --x130vrix: var(--bd-hover) !important; --x1cjgdn4: var(--bd-hover) !important; --x1em6fjx: var(--bd-hover) !important;
+  --x1f5x1xa: var(--bd-hover) !important; --x1h28xhg: var(--bd-hover) !important; --x1iagkcv: var(--bd-hover) !important; --x1ipec0p: var(--bd-hover) !important;
+  --x1kfmq3j: var(--bd-hover) !important; --x1plzxtf: var(--bd-hover) !important; --x1w9ml1o: var(--bd-hover) !important; --x1y9qfar: var(--bd-hover) !important;
+  --x3od0vr: var(--bd-hover) !important; --x8cb1zg: var(--bd-hover) !important; --xloiy2a: var(--bd-hover) !important;
+  --xqlrt43: var(--bd-hover) !important; --xxzwvq0: var(--bd-hover) !important;
+  --x1bitlb: var(--bd-line) !important; --x1ctghc7: var(--bd-line) !important; --x1gatu3h: var(--bd-line) !important; --x1redn23: var(--bd-line) !important;
+  --x1vdwxib: var(--bd-line) !important; --x207jlc: var(--bd-line) !important;
+  --x17gks54: var(--bd-edge) !important; --x1lris7r: var(--bd-edge) !important; --x1ovfp4u: var(--bd-edge) !important; --x1w3e1qa: var(--bd-edge) !important;
+  --xiq9l3n: var(--bd-edge) !important; --xnz65mj: var(--bd-edge) !important;
+  --xdnn1d8: var(--bd-blue) !important; --xif7uko: var(--bd-blue) !important; --xvh72ks: var(--bd-blue) !important; --xygl4k4: var(--bd-blue) !important;
+  --xztbhyc: var(--bd-blue) !important;
+  --x1g5d72e: var(--bd-base-bright) !important; --x1i00kr6: var(--bd-base-bright) !important;
+  --x1ov5pza: var(--bd-base-bright) !important; --x1r1m7nu: var(--bd-base-bright) !important; --x1uvdo5l: var(--bd-base-bright) !important;
+  --x1vqphjm: var(--bd-base-bright) !important; --xlyber6: var(--bd-base-bright) !important; --xxpck5t: var(--bd-base-bright) !important;
+  --x69dsh5: var(--bd-base-text) !important; --x1mbzizw: var(--bd-base-text) !important; --xqar591: var(--bd-base-text) !important;
+  --x12qqpe0: var(--bd-base-muted) !important; --x14e9ocd: var(--bd-base-muted) !important; --x1mlpfbs: var(--bd-base-muted) !important;
+  --x1sitdkx: var(--bd-base-muted) !important; --x9rvtud: var(--bd-base-muted) !important; --xrh3fnw: var(--bd-base-muted) !important;
+  --x17pqyd6: var(--bd-quiet) !important; --x1emidtf: var(--bd-quiet) !important; --x1m9f848: var(--bd-quiet) !important; --x1u7qtw8: var(--bd-quiet) !important;
+  --xxqqunj: var(--bd-quiet) !important;
+  --x1e8dgs7: var(--bd-bg-ui-button) !important; --x2z0t5e: var(--bd-bg-ui-button) !important; --x4sldyk: var(--bd-bg-ui-button) !important;
+  --xaob84m: var(--bd-bg-ui-button) !important;
+  --x17df2cq: var(--bd-press) !important; --x1fwcpeh: var(--bd-press) !important; --x1hqqq8t: var(--bd-press) !important; --x1y9kkat: var(--bd-press) !important;
+  --x5vv2en: var(--bd-press) !important; --xk9p6k2: var(--bd-press) !important;
+  --x1d84luo: var(--bd-ui-button) !important; --x1k8gdzs: var(--bd-ui-button) !important;
+  --x1xbpn31: var(--bd-ui-button) !important; --x2j7jgu: var(--bd-ui-button) !important; --xjq2c5c: var(--bd-ui-button) !important; --xlmsz48: var(--bd-ui-button) !important;
+  --xn2d1jy: var(--bd-ui-button) !important;
+  --x1a4yvy8: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --x106dgun: var(--bd-chat-brand) !important; --x15esjau: var(--bd-chat-brand) !important; --x18wrjje: var(--bd-chat-brand) !important;
+  --x1e4keym: var(--bd-chat-brand) !important; --x1k0b6g3: var(--bd-chat-brand) !important; --x1scdecw: var(--bd-chat-brand) !important;
+  --x46qu4l: var(--bd-chat-brand) !important; --x5kmhtn: var(--bd-chat-brand) !important; --xbn88x4: var(--bd-chat-brand) !important;
+  --xz5y3vh: var(--bd-chat-brand) !important;
+  --x166q4lr: var(--bd-status-error) !important; --x1dh5cex: var(--bd-status-error) !important; --x1m9uxys: var(--bd-status-error) !important;
+  --x1n240m: var(--bd-status-error) !important; --x1ub3vle: var(--bd-status-error) !important; --x701wd9: var(--bd-status-error) !important;
+  --x103zxkz: var(--bd-status-success) !important; --x11cauki: var(--bd-status-success) !important; --x11fo76s: var(--bd-status-success) !important;
+  --x8axsc6: var(--bd-status-success) !important; --xs4egua: var(--bd-status-success) !important; --xuab0tq: var(--bd-status-success) !important;
+  --x126qe68: var(--bd-chat-mode-auto) !important; --xuuezdx: var(--bd-chat-mode-auto) !important;
+  /* your message */
+  --x6m03vb: var(--bd-bg-chat-user-message) !important; --x11y6m9k: var(--bd-chat-user-message-text) !important;
+}
+
+/* ------------------------------------------------------------------ 2  The conversation */
+
+:root, body, [data-theme] { --thread-content-max-width: var(--bd-column) !important; }
+/* Without an account the page is wider than the window: moved aside, it folds the list there. The site hides the scrollbar for
+   that, in an older way that a "scrollbar-color" would switch off, so its other one gets our colour in the older way too. It
+   also keeps the scrollbar's place free where there is none: the window's frame would end before it. */
+:root:not([data-theme]) {
+  scrollbar-color: auto !important; scrollbar-gutter: auto !important;
+  &::-webkit-scrollbar-thumb { background-color: var(--bd-slide) !important; }
+  & body { scrollbar-color: var(--bd-slide) transparent; }
+}
+:is(main[data-slot="conversation"] > div, section[data-web-mobile-conversation], [data-mobile-thread], [data-slot="composer"], [data-slot="composer-replacement"]) { width: 100% !important; max-width: var(--bd-column) !important; margin-inline: auto !important; }
+/* the elements around your message are only as wide as its words */
+div:has(> [data-user-message-bubble]), div:has(> * > [data-user-message-bubble]) { width: 100% !important; max-width: none !important; align-items: stretch !important; }
+/* a list in your message: its signs and words stand in the columns, as in an answer */
+[data-user-message-bubble] ul { padding-inline-start: 2ch !important; list-style-type: "- " !important; }
+[data-user-message-bubble] ol { padding-inline-start: 3ch !important; }
+[data-user-message-bubble] li { margin: 0 !important; padding: 0 !important; }
+[data-assistant-markdown-root] div > pre, [data-code-block-source] { padding: 0 var(--bd-cell) var(--bd-size) !important; }
+[data-code-block] > [data-markdown-copy="exclude"] { min-height: 0 !important; padding: 2px var(--bd-cell) !important; }
+[data-assistant-markdown-root] div:has(+ pre) { padding-inline-start: var(--bd-cell) !important; }
+/* Without an account, a copy button stands under your message and another one above each table: two lines are enough for them.
+   On a small screen the one under your message is missing. */
+[data-conversation-transcript] > [data-message-role="assistant"] { margin-block-start: max(0px, var(--bd-row) * 2 - 44px) !important; }
+@media (max-width: 48rem) { [data-conversation-transcript] > [data-message-role="assistant"] { margin-block-start: calc(var(--bd-row) * 2 - 8px) !important; } }
+[data-assistant-markdown-root] div:has(> [data-message-content-controls] + [tabindex] > table) { margin-block-start: 0 !important; padding-block-start: calc(var(--bd-row) * 2) !important; }
+[data-assistant-markdown-root] [data-message-content-controls] + [tabindex] { margin-block: 0 !important; }
+
+/* ------------------------------------------------------------------ 3  The input and the buttons */
+
+/* With an account: the site takes every border away, so the two lines are a shadow inside. As long as you write a single
+   line, the plus sign stands after your words. */
+fieldset [data-composer-surface-variant][data-composer-layout] { box-shadow: inset 0 1px var(--bd-base-border-focus), inset 0 -1px var(--bd-base-border-focus) !important; }
+[data-composer-footer-responsive] { padding-inline: 0 !important; }
+[data-composer-input] { --bd-first: calc((36px - var(--bd-row)) / 2); }
+[data-composer-trailing-controls] { border-radius: 0 !important; background: none !important; }
+[data-composer-primary-action] { background: var(--bd-bg-ui-button) !important; color: var(--bd-ui-button) !important; }
+[data-composer-primary-action]:disabled { background: none !important; }
+@media (min-width: 640px) {
+  [data-composer-layout="single-line"] [data-composer-footer-responsive]:has(> [data-composer-leading-controls]) { grid-template-columns: minmax(0, 1fr) auto auto !important; }
+  [data-composer-layout="single-line"] [data-composer-footer-responsive] > [data-composer-leading-controls] {
+    grid-area: 1 / 2 !important;
+    & ~ :has([data-composer-input]) { grid-area: 1 / 1 !important; }
+    & ~ [data-composer-trailing-controls] { grid-area: 1 / 3 !important; }
+  }
+}
+
+/* Without an account: the mark stands before the field. As long as you write a single line, the plus sign stands after
+   your words: the field takes the place of both, and the plus sign its end. */
+div:has(> [data-composer-editor-host]) { align-items: flex-start !important; padding-top: calc((36px - var(--bd-row)) / 2); }
+div:has(> [data-composer-editor-host])::before { content: "❯" / ""; flex: 0 0 var(--bd-gutter); color: var(--bd-chat-user-input-mark); font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono); }
+form[data-mobile-composer] textarea { margin-top: 0 !important; }
+form[data-mobile-composer]:not([data-expanded]) {
+  & [data-mobile-composer-primary] { grid-column: leading-start / primary-end !important; padding-inline: 0 40px !important; }
+  & [data-mobile-composer-action-field] { grid-area: primary !important; justify-self: end; }
+}
+form[data-mobile-composer][data-expanded] [data-mobile-composer-primary] { margin-top: 0 !important; padding-inline-start: 0 !important; }
+/* on a small screen the buttons at the end reach out over the edge, and are cut off there */
+form[data-mobile-composer] [data-composer-trailing] { margin-inline-end: 0 !important; }
+/* the site paints its round buttons with a layer below the sign */
+:is(form[data-mobile-composer], [data-composer-trailing], [data-octane-product-card], [data-assistant-markdown-root]) :is(a, button)::before { border-radius: 2px !important; }
+[data-octane-product-card] [data-variant="primary"] { color: var(--bd-ui-button) !important; &::before { border-color: var(--bd-bg-ui-button) !important; background: var(--bd-bg-ui-button) !important; } }
+/* The main button of the input. Locked, it is only a grey sign. */
+:is([data-composer-submit], [data-start-voice])::before { border-color: transparent !important; }
+[data-composer-submit][aria-disabled="true"] { opacity: 1 !important; &::before { background: none !important; } }
+/* The other main buttons have no such layer: the site fills them with the colour of its words. Locked, they have only a line. */
+[data-w-component][data-variant="primary"]:not(form[data-mobile-composer] *, [data-octane-product-card] *) {
+  border-color: var(--bd-bg-ui-button) !important; background: var(--bd-bg-ui-button) !important; color: var(--bd-ui-button) !important;
+  &:is(:disabled, [aria-disabled="true"]) { border-color: var(--bd-line) !important; background: none !important; color: var(--bd-base-disabled) !important; }
+}
+/* the button at the foot of the list at the side has only a ground: here a line, and a ground under the pointer */
+[data-mobile-auth-entry-point="sidebar_bottom_unit"] { border-color: var(--bd-edge) !important; &:not(:hover) { background: none !important; } }
+/* The menu of the plus sign. Our plus sign stands at the right, so the menu may also open to the left. It is as wide as its
+   longest entry, because our letters are wider than the site's, and a thin line shows where it ends. */
+[data-mobile-composer-action-field] > [popover] {
+  min-width: max-content !important; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline !important;
+  & nav { border-radius: 2px !important; outline: 1px solid var(--bd-edge) !important; outline-offset: -1px !important; white-space: nowrap; }
+}
+/* the box of a dialog is a part inside of it */
+[data-bottom-sheet-surface] { outline: 1px solid var(--bd-blue) !important; outline-offset: -1px !important; border-radius: 2px !important; }
+/* the arrow that leads to the end of the conversation has fixed greys */
+[data-scroll-to-bottom] > span { border-color: transparent !important; background: var(--bd-ground) !important; color: var(--bd-base-text) !important; }
+[data-mobile-landing-heading] { max-width: none !important; }
+/* your message on its way from the field into the conversation */
+[data-mobile-submit-transition-bubble] { border: 0 !important; border-radius: 0 !important; background: var(--bd-bg-chat-user-message) !important; color: var(--bd-chat-user-message-text) !important; }
+/* what lies under the pointer: the site has one variable for that and for other grounds */
+:root:not([data-theme]) :is(a, button, [role="button"], [role^="menuitem"], [role="option"]):hover { --x7fwydj: var(--bd-hover) !important; }
+
+}
