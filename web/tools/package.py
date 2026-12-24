@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent.parent
-CONTENTS = ["manifest.json", "berkedark.css", "berkedark.js", "background.js", "welcome.html", "welcome.css", "welcome.js",
+CONTENTS = ["manifest.json", "berkedark.css", "chats.css", "chatgpt.css", "gemini.css", "grok.css", "qwen.css", "deepseek.css", "kimi.css", "github.css", "berkedark.js", "background.js", "welcome.html", "welcome.css", "welcome.js",
             "_locales/*/messages.json", "icons/*.png", "fonts/*.woff2", "fonts/OFL.txt"]
 
 
