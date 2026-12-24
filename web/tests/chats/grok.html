@@ -1,0 +1,202 @@
+<!doctype html>
+<!-- A made-up chat about light in the sea. Its parts have the names and the nesting that grok.com gives them; chats_tests.mjs
+     plays the site with it. The ids are ours: the tests find the parts by them. -->
+<html lang="en" class="dark dark-set" data-desktop-ui="dark" style="color-scheme: dark;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Light in the sea</title>
+<style>
+/* As on the site: two sets of variables, <body> sets some of them again, and the rules stand in layers, a few of them with
+   "!important" (the space around a list in a list). The site's classes say nothing; here they are words. */
+@layer properties, base, stylex;
+@layer stylex {
+  :root, .light-set { --grok-base: #2c2c2b; --grok-canvas: #f9f8f7; --grok-elevated: #fff; --grok-base-wash: #000; --grok-border-secondary: #e6e5e3; --grok-on-primary: #fff; --lift: 0 2px 8px #0000002e; }
+  .dark-set, .dark-set:root { --grok-base: #e6e5e3; --grok-canvas: #1d1c1c; --grok-elevated: #191919; --grok-base-wash: #fff; --grok-border-secondary: #383836; --grok-on-primary: #1d1c1c; --lift: 0 2px 8px #0000002e; }
+  :root, .light-set, .dark-set {
+    --grok-bg-canvas: var(--grok-canvas); --grok-bg-elevated: var(--grok-elevated); --grok-bg-primary: var(--grok-base); --grok-text-on-primary: var(--grok-on-primary);
+    --grok-text-primary: color-mix(in srgb, var(--grok-base) 100%, transparent); --grok-text-secondary: color-mix(in srgb, var(--grok-base) 64.7%, transparent); --grok-text-tertiary: color-mix(in srgb, var(--grok-base) 46.7%, transparent);
+    --grok-bg-tertiary: color-mix(in srgb, var(--grok-base-wash) 6%, transparent); --grok-bg-hover: color-mix(in srgb, var(--grok-base-wash) 8%, transparent);
+    --grok-purple: #9159fe; --grok-orange: #ff6700; --grok-green: #00c972; --grok-page-max-width: 800px; --grok-radius-composer: 28px; --grok-radius-xl: 24px; --grok-radius-lg: 12px; --grok-radius-xs: 4px; --grok-space-2: 8px; --grok-space-paragraph: 16px;
+  }
+}
+body { --fg-primary: #050505; --surface-base: #f9f8f7; }
+:root.dark body { --fg-primary: #fff; --surface-base: #131211; }
+@layer base {
+  *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid var(--grok-border-secondary); }
+  ol, ul { list-style: none; }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+  button { background: none; color: inherit; font: inherit; }
+  a { color: inherit; text-decoration: inherit; }
+  body { background: var(--surface-base); color: var(--fg-primary); }
+}
+[data-type-preset][data-theme] * { scrollbar-color: color-mix(in oklab, var(--grok-text-tertiary) 40%, transparent) transparent; }
+@layer stylex {
+  [data-theme] { background: var(--grok-bg-canvas); color: var(--grok-text-primary); font: 15px/24px "Universal Sans", sans-serif; }
+  aside { position: fixed; inset-block: 0; inset-inline-start: 0; width: 240px; padding: 60px 12px; border-inline-end: 1px solid var(--grok-border-secondary); background: var(--grok-bg-canvas); font-size: 14px; }
+  aside a { display: block; padding: 6px 12px; border-radius: 999px; }
+  aside a[aria-current] { background: var(--grok-bg-hover); }
+  header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; margin-inline-start: 240px; padding: 8px 16px; background: linear-gradient(var(--grok-bg-canvas), transparent); }
+  .pill { height: 36px; padding: 0 14px; border: 1px solid var(--grok-border-secondary); border-radius: 999px; font-size: 14px; }
+  .filled:disabled { border: 0; background-color: var(--grok-bg-tertiary); color: var(--grok-text-tertiary); }
+  main { margin-inline-start: 240px; padding-bottom: 160px; }
+  .greeting { margin: 40px 0; font-size: 28px; line-height: 36px; text-align: center; }
+  .page { width: calc(100% - 48px); max-width: calc(var(--grok-page-max-width) - 36px); margin: auto; padding-inline: var(--grok-conversation-text-inset, 17px); }
+  [data-plane-row] { margin-bottom: 16px; }
+
+  /* your message: its width is written on it */
+  [data-user-message-row], [data-user-message-row] > div, [data-user-message-row] > div > div { display: flex; flex-direction: column; }
+  [data-user-message-row] > div > div { align-items: flex-end; gap: 6px; }
+  [data-testid="user-message"] { position: relative; width: fit-content; max-width: 80%; padding: 12px 16px; border-radius: var(--grok-radius-xl); background-color: var(--grok-bg-tertiary); color: var(--grok-text-primary); letter-spacing: .0027em; }
+  [data-bubble-text] { white-space: pre-wrap; }
+  [data-no-copy] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-testid="user-message-actions"] { position: absolute; top: 50%; right: 100%; margin-right: 6px; transform: translateY(-50%); }
+  [data-testid="user-message-actions"] button { width: 20px; height: 20px; }
+  [data-testid="user-message"] > button { display: block; margin: 4px 0 0 -6px; padding: 1px 4px 1px 8px; border-radius: 6px; color: var(--grok-text-tertiary); font-size: 14px; line-height: 14px; }
+  [data-testid="user-message"] > button:hover { background: var(--grok-bg-hover); }
+  /* a file that you gave with it: a card with a sheet of paper, whose lines are elements */
+  [data-variant="file"] { position: relative; display: flex; align-items: center; gap: 8px; width: 240px; height: 64px; padding: 10px; border-radius: var(--grok-radius-xl); overflow: hidden; background-color: var(--grok-bg-elevated); box-shadow: 0 0 0 .5px var(--grok-border-secondary), var(--lift); }
+  [data-attachment-icon] { display: flex; justify-content: center; width: 44px; }
+  [data-attachment-icon] > span { position: relative; width: 32px; height: 40px; border-radius: var(--grok-radius-xs); background-color: var(--grok-bg-elevated); box-shadow: 0 0 0 .5px var(--grok-border-secondary); }
+  [data-attachment-icon] > span > span { position: absolute; left: var(--x-left); top: var(--x-top); width: var(--x-width); height: var(--x-height); border-radius: 2px; background-color: var(--grok-bg-hover); }
+  [data-variant="file"] > [dir] { flex: 1; min-width: 0; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-variant="file"] > button { position: absolute; inset: 0; border-radius: inherit; }
+
+  /* the answer, and below it two small buttons */
+  .answer { display: flex; flex-direction: column; gap: 12px; }
+  [data-testid="response-footer-actions"] { display: flex; gap: 2px; height: 20px; }
+  [data-testid="response-footer-actions"] button { width: 20px; height: 20px; border-radius: 6px; }
+  [data-response-markdown] {
+    letter-spacing: .0027em;
+    & [data-streamdown-chat-markdown] > div { font-size: 15px; line-height: 24px; }
+    & p { margin-bottom: 16px; }
+    & :is(h1, h2, h3, h4, h5, h6) { margin: 32px 0 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+    & :is(ul, ol) { margin-bottom: var(--grok-space-paragraph) !important; padding-inline-start: 20px; }
+    & ul { list-style: disc; }
+    & ol { list-style: decimal; }
+    & :is(ul, ol) :is(ul, ol) { margin-top: var(--grok-space-2) !important; margin-bottom: var(--grok-space-2) !important; }
+    & li { margin-inline-start: 4px; margin-bottom: 8px; padding-inline-start: 4px; }
+    & li > p { margin-bottom: 8px; }
+    & li::marker { color: var(--grok-text-secondary); }
+    & code { padding-inline: 4px; border-radius: var(--grok-radius-xs); background-color: var(--grok-bg-tertiary); font: .9em/1.5 "Universal Sans Mono", monospace; }
+    & a { padding: 1px 2px; border-radius: 6px; text-decoration: underline; }
+    & blockquote { margin-bottom: 16px; padding-inline-start: 16px; border-inline-start: 2px solid var(--grok-border-secondary); color: var(--grok-text-secondary); }
+    & [data-markdown-rule] { margin: 32px 0; }
+    & [data-slot="separator"] { width: 100%; height: 1px; background-color: var(--grok-border-secondary); }
+    & [data-markdown-table] { margin-bottom: 16px; }
+    & .card { width: fit-content; max-width: 100%; padding-top: 24px; border-radius: 16px; overflow: hidden; background-color: var(--grok-bg-elevated); box-shadow: 0 0 0 .5px var(--grok-border-secondary), var(--lift); }
+    & .card > [tabindex] { overflow-x: auto; }
+    & table { width: max-content; min-width: 100%; border-collapse: collapse; }
+    & :is(th, td) { max-width: 36ch; padding: 10px 16px; font-size: 14px; text-align: start; }
+    & tr + tr, & tbody tr { border-top: 1px solid var(--grok-border-secondary); }
+    & [data-markdown-table] { position: relative; }
+    & [data-markdown-table-controls] { position: absolute; inset: 6px 6px auto auto; display: flex; height: 24px; border-radius: 6px; background-color: var(--grok-bg-elevated); box-shadow: 0 0 0 .5px var(--grok-border-secondary), var(--lift); }
+  }
+  [data-code-card] { margin-bottom: 16px; border: 1px solid var(--grok-inset-outline, var(--grok-border-secondary)); border-radius: var(--grok-radius-lg); overflow: clip; background-color: var(--grok-inset-fill, var(--grok-bg-elevated)); }
+  [data-code-card] > div { position: sticky; top: 0; display: flex; justify-content: space-between; padding: 4px 4px 4px 12px; background-color: var(--grok-inset-fill, var(--grok-bg-elevated)); }
+  [data-code-card] > div > span { display: flex; align-items: center; gap: 6px; color: var(--grok-text-secondary); font-size: 14px; line-height: 20px; letter-spacing: .0071em; }
+  [data-code-card] pre { padding: 4px 12px 12px; white-space: pre-wrap; }
+  [data-response-markdown] [data-code-card] code { padding: 0; background: none; font: 13.5px/20.25px "Universal Sans Mono", monospace; }
+  .purple { color: var(--grok-purple); }
+  .orange { color: var(--grok-orange); }
+  .green { color: var(--grok-green); }
+  .grey { color: var(--grok-text-tertiary); }
+  .katex { font: 1.21em/1.2 KaTeX_Main, "Times New Roman", serif; }
+
+  /* the input: a grid whose first column is the plus sign */
+  .dock { position: fixed; inset-block-end: 0; inset-inline: 240px 0; padding-bottom: 24px; background: var(--grok-bg-canvas); }
+  form[data-composer] { position: relative; display: grid; align-items: center; padding: 12px; border: 1px solid var(--grok-border-secondary); border-radius: var(--grok-radius-composer); background-color: var(--grok-bg-elevated); }
+  form[data-composer]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 2px 6px #0000001f; pointer-events: none; }
+  form[data-composer-layout="inline"] { grid-template: "leading field actions" / auto minmax(0, 1fr) auto; }
+  form[data-composer-layout="stacked"] { grid-template: "field field" "leading actions" / 1fr auto; }
+  form > .field { grid-area: field; min-width: 0; }
+  form > .rest { display: contents; }
+  form .leading { grid-area: leading; }
+  form .actions { grid-area: actions; }
+  [data-composer-field] { padding: 0 8px; }
+  [data-testid="chat-input"] { position: relative; }
+  .ProseMirror { outline: none; white-space: pre-wrap; }
+  .ProseMirror p.is-empty::before { content: attr(data-placeholder); float: inline-start; height: 0; color: var(--grok-text-tertiary); pointer-events: none; }
+  form button { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; }
+  [data-composer-action="send"] { background-color: var(--grok-bg-primary); color: var(--grok-text-on-primary); }
+
+  [data-testid="transcript-scroll-to-bottom"] { position: fixed; right: 40px; bottom: 120px; }
+  [data-testid="transcript-scroll-to-bottom"] button { width: 32px; height: 32px; border-radius: 999px; background-color: var(--grok-bg-canvas); }
+  .tip { position: fixed; inset: 8px auto auto 8px; padding: 6px 12px; border-radius: 12px; background-color: var(--grok-bg-elevated); box-shadow: 0 4px 16px #0006, 0 1px 3px #0000004d; font-size: 14px; }
+  [role="menu"] { position: fixed; inset: 60px 20px auto auto; width: 220px; padding: 4px; border: 1px solid var(--grok-border-secondary); border-radius: 16px; background-color: var(--grok-bg-elevated); font-size: 14px; }
+  [role^="menuitem"] { padding: 6px 12px; border-radius: 12px; }
+  [role^="menuitem"][data-highlighted] { background-color: var(--grok-bg-hover); }
+  [role="dialog"] { position: fixed; inset: 260px 20px auto auto; width: 220px; padding: 16px; border: 1px solid var(--grok-border-secondary); border-radius: 24px; background-color: var(--grok-bg-elevated); }
+  [role="dialog"] textarea { display: block; width: 100%; border: 1px solid var(--grok-border-secondary); background: none; color: var(--grok-text-primary); font: 14px/20px "Universal Sans", sans-serif; }
+  [data-cookie-banner] { position: fixed; inset: auto auto 16px 16px; width: 208px; padding: 12px; border: 1px solid var(--grok-border-secondary); border-radius: 16px; background-color: var(--grok-bg-elevated); font-size: 12px; }
+  .filled { background-color: var(--grok-bg-primary); color: var(--grok-text-on-primary); }
+  .ring { box-shadow: 0 0 0 1px color-mix(in oklab, var(--grok-text-primary) 15%, transparent); }
+  @media (max-width: 900px) { aside, [data-cookie-banner] { display: none; } main, .dock, header { margin: 0; } .dock { inset-inline-start: 0; } .page { width: calc(100% - 34px); } [role="dialog"] { inset: auto 20px 100px auto; } }
+  @media (max-width: 500px) { .page { width: calc(100% - 10px); } }
+}
+</style>
+<script>
+var problems = [];
+addEventListener('error', event => problems.push(event.message));
+addEventListener('securitypolicyviolation', event => problems.push(event.violatedDirective + ' ' + event.blockedURI));
+/* the hint goes with the first letter */
+addEventListener('input', () => document.querySelector('.is-empty')?.removeAttribute('class'));
+/* how somebody chooses the light or the dark theme of the site */
+function choose(theme) {
+  const root = document.documentElement;
+  root.classList.toggle('dark', theme === 'dark'); root.classList.toggle('light', theme === 'light');
+  root.dataset.desktopUi = document.querySelector('[data-theme]').dataset.theme = root.style.colorScheme = theme;
+  for (const element of [root, document.querySelector('[data-theme]')]) element.classList.toggle('dark-set', theme === 'dark');
+}
+</script>
+</head>
+<body><div data-theme="dark" data-type-preset="default" data-chat-width="default" data-text-size="default" class="light-set dark-set">
+<aside><nav><a href="#" aria-current="page" id="nav-here">Light in the sea</a><a href="#" id="nav-other">Tides</a></nav></aside>
+<header id="top"><div data-context-tray-yield><button type="submit" class="pill filled" disabled id="locked">Continue</button> <button class="pill" id="button">Share</button></div></header>
+<main>
+  <h1 class="greeting" id="title">Ask about the sea</h1>
+  <div class="page"><div id="column"><div data-plane-row><div data-user-message-row><div><div>
+    <div data-testid="user-turn-attachments"><div data-attachment data-state="ready" data-variant="file" id="file"><span aria-hidden="true" data-attachment-icon="generic"><span id="paper"><span style="--x-height: 4px; --x-left: 4px; --x-top: 4px; --x-width: 11px;"></span><span style="--x-height: 4px; --x-left: 4px; --x-top: 11px; --x-width: 24px;"></span></span></span><span dir="auto" id="file-name">lamps-of-the-first-dive.txt</span><button type="button" aria-label="Open the lamps" id="file-open"></button></div></div>
+    <div dir="auto" role="article" data-testid="user-message" data-message-bubble style="max-width: 584px; width: 370px;" id="mine"><h2 dir="auto" tabindex="-1" data-no-copy="true">You said</h2><span data-bubble-text id="mine-words">Which colours go first on the way down? I have 3 lamps.
+- name the depth for each
+- how deep do plants live, 40 m?</span><div data-testid="user-message-actions" dir="ltr" id="mine-actions"><button aria-label="Copy" id="mine-copy">c</button></div></div>
+  </div></div></div></div>
+  <div data-plane-row><div class="answer"><div role="article" data-testid="assistant-message" data-message-bubble><div><div data-response-markdown="true" id="reply"><div data-streamdown-chat-markdown><div><div data-markdown-row><div id="blocks">
+    <h1 dir="auto" data-markdown-heading id="h1">Light in the sea</h1>
+    <p dir="auto" id="text">Most of the light is gone by 200 metres. On 2024-05-17 at 16:05 we measured 3.5% at 90 m, and <strong id="strong">none</strong> below 1,000 m; <em id="em">blue</em> goes deepest, <del id="del">green</del> <strong><em id="both">red</em></strong> goes first.</p>
+    <p dir="auto" id="label"><strong>Red:</strong> gone within 10 m. See <code dir="ltr" id="code-word">k = 0.03</code> in <code dir="ltr" id="path">src/light.py:12</code>, the <a href="https://example.org/tides" target="_blank" rel="noopener" id="link">tide tables</a> and <a href="https://example.org/sea" target="_blank" rel="noopener" id="link-bare">https://example.org/sea</a>.</p>
+    <h2 dir="auto" data-markdown-heading id="h2">What changes with depth</h2>
+    <ul dir="auto" id="bullets"><li id="bullet"><strong>Red:</strong> gone within 10 m</li><li id="holder"><p dir="auto">Blue goes 5 times as deep:</p><ol dir="auto" id="nested"><li id="nested-item">by day</li><li>by night, 0.1%</li></ol></li></ul>
+    <h3 dir="auto" data-markdown-heading id="h3">How to measure</h3>
+    <ol dir="auto" id="numbers"><li id="number">Lower the lamp by 5 m</li><li>Wait 30 seconds<ul dir="auto" id="nested-bullets"><li id="nested-bullet">the ship drifts</li></ul></li></ol>
+    <h4 dir="auto" data-markdown-heading id="h4">Still to do</h4>
+    <ul dir="auto" id="tasks"><li id="task"><input type="checkbox" disabled id="task-open"> calm water</li><li><input type="checkbox" disabled checked id="task-done"> lamp tested, 2 hours</li></ul>
+    <h5 dir="auto" data-markdown-heading id="h5">Numbers</h5>
+    <div data-markdown-table dir="auto"><div class="card" id="table-card"><div data-overflow-x-right tabindex="0"><table id="table"><thead id="table-head"><tr><th dir="auto" data-col-size="sm" id="head">Depth</th><th dir="auto" data-col-size="sm">10 m</th><th dir="auto" data-col-size="sm">90 m</th></tr></thead><tbody><tr><td dir="auto" data-col-size="sm" id="cell">Light</td><td dir="auto" data-col-size="sm">45%</td><td dir="auto" data-col-size="sm">3.5%</td></tr></tbody></table></div></div><span data-markdown-table-controls><button aria-label="Copy table" id="copy-table">c</button></span></div>
+    <h6 dir="auto" data-markdown-heading id="h6">In one sentence</h6>
+    <blockquote dir="auto" id="quote"><p dir="auto" id="quote-words">The sea keeps 0.1% for itself.</p></blockquote>
+    <div data-markdown-rule id="rule-room"><div role="separator" aria-orientation="horizontal" data-slot="separator" id="rule-line"></div></div>
+    <p dir="auto" id="formula-line">Light falls as <span class="katex" id="formula"><span class="katex-html" aria-hidden="true"><span class="mord">I</span><span class="mrel">=</span><span class="mord">90</span></span></span> says <a href="https://example.org/3" target="_blank" rel="noopener" id="chip"><span><span></span><span>Sea 3</span></span></a></p>
+    <p dir="auto" id="bold-line"><strong>In short, over 24 hours</strong></p>
+    <div data-markdown-code data-code-card dir="ltr" id="code"><div id="code-head"><span id="language-room"><svg width="16" height="16" aria-hidden="true"></svg><span id="language"><bdi>python</bdi></span></span><div data-pdf-exclude><button aria-label="Copy code" id="copy">c</button></div></div><pre><code id="code-words"><span class="purple" id="code-keyword">def</span><span> light(depth):</span>
+<span class="purple">    return</span> <span class="orange" id="code-number">0.97</span><span> ** depth  </span><span class="grey" id="code-comment"># 3% less each metre</span></code></pre></div>
+    <div data-markdown-code data-code-card dir="ltr" id="shell"><div><span><svg width="16" height="16" aria-hidden="true"></svg><span><bdi>bash</bdi></span></span></div><pre><code id="shell-words"><span>python3 src/light.py </span><span>--depth</span><span> 90 | tee </span><span class="green">"light today.txt"</span></code></pre></div>
+    <p dir="auto" id="last">Shall I draw it?</p>
+  </div></div></div></div></div></div></div>
+  <div data-testid="response-footer-actions" id="signs"><button aria-label="Copy answer">c</button><button aria-label="Read aloud">r</button></div></div></div>
+  <div data-plane-row><div data-user-message-row><div><div>
+    <div dir="auto" role="article" data-testid="user-message" data-message-bubble style="max-width: 584px; width: 370px;" id="next"><h2 dir="auto" tabindex="-1" data-no-copy="true">You said</h2><span data-bubble-text id="next-words">These are the lamps:</span><button type="button" aria-expanded="false" id="more">Show more</button></div>
+  </div></div></div></div>
+</div></div>
+</main>
+<div class="dock"><div class="page"><form data-composer data-composer-surface="true" data-composer-layout="inline" id="composer">
+  <div class="field"><div data-composer-surface="true" data-composer-field><div><div data-testid="chat-input" id="input-room"><div dir="ltr"><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message" class="tiptap ProseMirror" id="input"><p data-placeholder="Ask about the sea" class="is-empty"><br class="ProseMirror-trailingBreak"></p></div></div></div></div></div></div>
+  <div class="rest" data-composer-surface="true"><div class="leading"><button type="button" aria-label="Attach" data-testid="attach-button" id="plus">+</button></div><div class="actions"><button type="button" aria-label="Dictate" id="dictate">o</button><button type="submit" aria-label="Submit" data-testid="chat-submit" data-composer-action="send" id="send">u</button></div></div>
+</form></div></div>
+<div data-testid="transcript-scroll-to-bottom"><button type="button" aria-label="Scroll to bottom" data-icon-button id="arrow">v</button></div>
+<div role="presentation" data-side="bottom"><div class="tip" data-side="bottom" tabindex="-1" data-base-ui-focusable id="tip">Copy</div></div>
+<div role="menu" id="menu"><div role="menuitem" data-highlighted id="menu-item">Add a picture</div><div role="menuitemradio" aria-checked="true" id="menu-chosen">Think longer</div><div role="menuitemradio" aria-checked="false">Answer at once</div></div>
+<div role="dialog" aria-label="Share" id="dialog"><h2 id="dialog-title">Share this chat</h2><p>Anyone with the link can read it.</p><textarea rows="2" id="note">Only for the crew.</textarea><button class="pill" id="dialog-button">Copy the link</button></div>
+<div role="dialog" aria-label="Cookie notice" data-cookie-banner="true" id="cookies"><p>May this page remember you?</p><button class="pill ring" id="cookies-no">No</button> <button class="pill filled" id="cookies-yes">Yes</button></div>
+</div></body>
+</html>

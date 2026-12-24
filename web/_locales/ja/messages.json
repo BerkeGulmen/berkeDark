@@ -1,0 +1,44 @@
+{
+  "language": {
+    "message": "ja"
+  },
+  "name": {
+    "message": "berkeDark"
+  },
+  "summary": {
+    "message": "AI チャットと GitHub を berkeDark ターミナルの見た目に変えます。深い青の背景、等幅フォント、テキストの種類ごとに異なる色。"
+  },
+  "welcomeLook": {
+    "message": "claude.ai、ChatGPT、Gemini、Grok、Qwen、DeepSeek、Kimi、GitHub が berkeDark ターミナルの見た目になりました。この部分はすでに有効で、設定は必要ありません。"
+  },
+  "welcomeQuestion": {
+    "message": "返答の中の数字、日付、ファイルのパス、コマンドにもそれぞれの色を付けますか？"
+  },
+  "welcomeSample": {
+    "message": "[date 2026年12月23日] [date 16:05]、水深 [number 90] m では光の [number 3.5%] が残っていました。[path src/light.py:12] を参照してください。"
+  },
+  "welcomeReads": {
+    "message": "「はい」を選んだ場合のみ、berkeDark は、これらに加えてラベルとウェブアドレスを見つけるために、claude.ai、ChatGPT、Gemini、Grok、Qwen、DeepSeek、Kimi の返答のうち、画面に表示されている部分とその前後を読み取ります。claude.ai では、返答内のすべてのコードとツールの状態表示も読み取ります。ほかの6つのサイトでは、コードブロックの言語名を読み取り、Bash などのシェルが指定されている場合に限ってコードも読み取ります。読み取ったテキストはこの色付けだけに使います。入力欄とご自身のメッセージは読み取りません。GitHub では何も読み取りません。"
+  },
+  "welcomeKeeps": {
+    "message": "処理はお使いのコンピューター上で行われます。berkeDark が保存するのはこの質問への「はい」か「いいえ」だけで、どこにも何も送信しません。"
+  },
+  "welcomeYes": {
+    "message": "はい、色を付ける"
+  },
+  "welcomeNo": {
+    "message": "いいえ、見た目だけ"
+  },
+  "welcomeIsOn": {
+    "message": "色付けはオンです。7つのチャットサイトのいずれかを開いてご覧ください。"
+  },
+  "welcomeIsOnlyClaude": {
+    "message": "claude.ai では、以前の選択どおり色付けがオンです。今回の回答は、7つのチャットサイトすべてに適用されます。"
+  },
+  "welcomeIsOff": {
+    "message": "見た目の変更は有効ですが、この色付けはオフです。"
+  },
+  "welcomeLater": {
+    "message": "この選択はいつでも変更できます。ブラウザーのツールバーにある berkeDark のアイコンをクリックしてください。"
+  }
+}

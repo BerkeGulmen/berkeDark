@@ -1,0 +1,246 @@
+/*
+ * berkeDark 2.1: what Qwen needs besides chats.css
+ */
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  The site's variables */
+
+:root, body {
+  /* one flat ground */
+  --background-primary: var(--bd-ground) !important; --background-pc-sidebar: var(--bd-ground) !important; --background-light-gray: var(--bd-ground) !important;
+  --background-capsule: var(--bd-ground) !important; --background-toast: var(--bd-ground) !important; --background-gray-button-hover: var(--bd-ground) !important;
+  --bg-main: var(--bd-ground) !important; --background-white-50: var(--bd-ground) !important;
+  --background-white-80: var(--bd-ground) !important; --dark-bg: var(--bd-ground) !important; --dark-handler-bg: var(--bd-ground) !important;
+  --container-black-fill: var(--bd-ground) !important; --container-primary-bgapp: var(--bd-ground) !important; --container-primary-bgweb: var(--bd-ground) !important;
+  --container-primary-fill: var(--bd-ground) !important; --container-secondary-bgapp: var(--bd-ground) !important;
+  --container-secondary-bgweb: var(--bd-ground) !important; --container-secondary-fill: var(--bd-ground) !important; --container-tertiary-fill: var(--bd-ground) !important;
+  --input-primary-fill-active: var(--bd-ground) !important; --input-primary-fill-disabled: var(--bd-ground) !important;
+  --input-primary-fill-inactive: var(--bd-ground) !important;
+  --line-circle: var(--bd-ground) !important;
+  --background-option: transparent !important; --background-tag: transparent !important; --background-card: transparent !important;
+  --background-weaken: transparent !important; --container-transsecondary-fill: transparent !important;
+  --background-mask-03: var(--bd-veil) !important; --background-mask-05: var(--bd-veil) !important; --background-mask-10: var(--bd-veil) !important;
+  --background-mask-50: var(--bd-veil) !important; --background-mask-70: var(--bd-veil) !important; --container-primary-mask: var(--bd-veil) !important;
+  --container-secondary-mask: var(--bd-veil) !important; --container-tertiary-mask: var(--bd-veil) !important;
+  --container-transprimary-fill: var(--bd-veil) !important;
+  --background-area: var(--bd-hover) !important; --background-select: var(--bd-hover) !important; --background-option-on: var(--bd-hover) !important;
+  --shadow-3: transparent !important;
+  /* lines */
+  --line-border: var(--bd-line) !important; --line-parting: var(--bd-line) !important; --line-tag: var(--bd-line) !important; --line-capsule: var(--bd-line) !important;
+  --line-primary-border: var(--bd-line) !important; --line-secondary-border: var(--bd-line) !important; --btn-ghost-border: var(--bd-line) !important;
+  --btn-ghost-border-disabled: var(--bd-line) !important; --btn-tertiary-border-disabled: var(--bd-line) !important;
+  --line-heavier: var(--bd-edge) !important; --input-primary-border: var(--bd-edge) !important; --btn-ghost-border-hover: var(--bd-edge) !important;
+  --btn-ghost-border-clicked: var(--bd-edge) !important; --btn-tertiary-border: var(--bd-edge) !important; --btn-tertiary-border-hover: var(--bd-edge) !important;
+  --btn-tertiary-border-clicked: var(--bd-edge) !important;
+  --line-black: var(--bd-base-border-focus) !important; --line-theme-20: var(--bd-base-border-focus) !important; --line-theme-50: var(--bd-base-border-focus) !important;
+  --line-brandsecondary-border: var(--bd-base-border-focus) !important;
+  --line-theme: var(--bd-blue) !important; --line-brandprimary-border: var(--bd-blue) !important;
+  --line-dangerprimary-border: var(--bd-status-error) !important; --line-dangersecondary-border: var(--bd-status-error) !important;
+  /* words */
+  --text-primary: var(--bd-base-text) !important; --text-white: var(--bd-base-text) !important; --character-primary-text: var(--bd-base-text) !important;
+  --character-logoprimary-text: var(--bd-base-text) !important; --character-lightfont-text: var(--bd-base-text) !important; --title-color: var(--bd-base-text) !important;
+  --dark-title-color: var(--bd-base-text) !important; --input-primary-text-active: var(--bd-base-text) !important;
+  --input-primary-text-inactive: var(--bd-base-text) !important;
+  --text-secondary: var(--bd-base-muted) !important; --text-white-70: var(--bd-base-muted) !important; --character-secondary-text: var(--bd-base-muted) !important;
+  --text-opacity-60: var(--bd-quiet) !important; --text-caption: var(--bd-quiet) !important; --text-white-50: var(--bd-quiet) !important;
+  --character-tertiary-text: var(--bd-quiet) !important; --character-quaternary-text: var(--bd-quiet) !important; --character-quaternary-textqwen: var(--bd-quiet) !important;
+  --desc-color: var(--bd-quiet) !important; --dark-desc-color: var(--bd-quiet) !important; --dark-version-desc-color: var(--bd-quiet) !important;
+  --text-disabled: var(--bd-base-disabled) !important; --text-theme-disabled: var(--bd-base-disabled) !important;
+  --input-primary-text-disabled: var(--bd-base-disabled) !important; --input-primary-text-dummy: var(--bd-base-disabled) !important;
+  --text-theme: var(--bd-chat-brand) !important; --text-theme-50: var(--bd-chat-brand) !important; --character-brandprimary-text: var(--bd-chat-brand) !important;
+  --character-brandsecondary-text: var(--bd-chat-brand) !important; --character-brandtertiary-text: var(--bd-chat-brand) !important;
+  --character-infoprimary-text: var(--bd-chat-brand) !important;
+  --text-link: var(--bd-prose-link-text) !important;
+  --text-yellow: var(--bd-chat-mode-auto) !important; --character-cauationprimary-text: var(--bd-chat-mode-auto) !important;
+  --color-yellow: var(--bd-chat-mode-auto) !important;
+  --color-orange: var(--bd-chat-agent-6) !important; --color-earth: var(--bd-chat-agent-6) !important; --character-warningprimary-text: var(--bd-chat-agent-6) !important;
+  --color-red: var(--bd-status-error) !important; --color-danger-clicked: var(--bd-status-error) !important;
+  --character-dangerprimary-text: var(--bd-status-error) !important; --input-primary-text-error: var(--bd-status-error) !important;
+  --color-green: var(--bd-status-success) !important; --character-successprimary-text: var(--bd-status-success) !important;
+  --color-cyan: var(--bd-status-info) !important;
+  --color-cyan-10: transparent !important; --color-cyan-20: transparent !important; --color-orange-10: transparent !important; --color-orange-20: transparent !important;
+  --color-green-10: transparent !important; --color-green-20: transparent !important; --color-yellow-light: transparent !important;
+  --color-danger-background: transparent !important;
+  /* buttons: the main one is filled, the others have no box; indigo under the pointer */
+  --background-button: var(--bd-bg-ui-button) !important; --background-black-button: var(--bd-bg-ui-button) !important;
+  --btn-brandprimary-fill: var(--bd-bg-ui-button) !important; --btn-brandprimary-fill-clicked: var(--bd-bg-ui-button) !important;
+  --btn-primary-fill: var(--bd-bg-ui-button) !important; --btn-primary-fill-clicked: var(--bd-bg-ui-button) !important;
+  --container-senary-fill: var(--bd-bg-ui-button) !important;
+  --container-brandprimary-fill: var(--bd-bg-ui-button) !important;
+  --background-button-hover: var(--bd-press) !important; --btn-brandprimary-fill-hover: var(--bd-press) !important; --btn-primary-fill-hover: var(--bd-press) !important;
+  --btn-brandprimary-text: var(--bd-ui-button) !important; --btn-brandprimary-text-clicked: var(--bd-ui-button) !important;
+  --btn-brandprimary-text-hover: var(--bd-ui-button) !important; --btn-primary-text: var(--bd-ui-button) !important;
+  --btn-primary-text-clicked: var(--bd-ui-button) !important; --btn-primary-text-hover: var(--bd-ui-button) !important;
+  --btn-brandprimary-fill-disabled: transparent !important; --btn-primary-fill-disabled: transparent !important; --btn-secondary-fill: transparent !important;
+  --btn-secondary-fill-disabled: transparent !important; --btn-brandsecondary-fill: transparent !important; --btn-brandsecondary-fill-disabled: transparent !important;
+  --btn-tertiary-fill: transparent !important; --btn-all-in-one-fill: transparent !important; --btn-all-in-one-fill-disabled: transparent !important;
+  --btn-secondary-fill-hover: var(--bd-hover) !important; --btn-secondary-fill-clicked: var(--bd-hover) !important;
+  --btn-brandsecondary-fill-hover: var(--bd-hover) !important; --btn-brandsecondary-fill-clicked: var(--bd-hover) !important;
+  --btn-tertiary-fill-hover: var(--bd-hover) !important; --btn-tertiary-fill-clicked: var(--bd-hover) !important;
+  --btn-ghost-fill-hover: var(--bd-hover) !important; --btn-ghost-fill-clicked: var(--bd-hover) !important; --btn-textonly-fill-hover: var(--bd-hover) !important;
+  --btn-textonly-fill-clicked: var(--bd-hover) !important; --btn-brandghost-fill-hover: var(--bd-hover) !important; --btn-brandghost-fill-clicked: var(--bd-hover) !important;
+  --btn-brandtertiary-fill-hover: var(--bd-hover) !important;
+  --btn-brandtertiary-fill-clicked: var(--bd-hover) !important; --btn-brandtextonly-fill-hover: var(--bd-hover) !important;
+  --btn-brandtextonly-fill-clicked: var(--bd-hover) !important; --btn-all-in-one-fill-hover: var(--bd-hover) !important;
+  --btn-all-in-one-fill-clicked: var(--bd-hover) !important;
+  --btn-secondary-text: var(--bd-base-text) !important; --btn-secondary-text-hover: var(--bd-base-text) !important;
+  --btn-secondary-text-clicked: var(--bd-base-text) !important; --btn-tertiary-text: var(--bd-base-text) !important;
+  --btn-tertiary-text-hover: var(--bd-base-text) !important; --btn-tertiary-text-clicked: var(--bd-base-text) !important; --btn-ghost-text: var(--bd-base-text) !important;
+  --btn-ghost-text-hover: var(--bd-base-text) !important; --btn-ghost-text-clicked: var(--bd-base-text) !important; --btn-textonly-text: var(--bd-base-text) !important;
+  --btn-textonly-text-hover: var(--bd-base-text) !important; --btn-textonly-text-clicked: var(--bd-base-text) !important; --btn-link-text: var(--bd-base-text) !important;
+  --btn-link-text-hover: var(--bd-base-text) !important; --btn-link-text-clicked: var(--bd-base-text) !important;
+  --btn-brandghost-text: var(--bd-chat-brand) !important; --btn-brandghost-text-hover: var(--bd-chat-brand) !important;
+  --btn-brandghost-text-clicked: var(--bd-chat-brand) !important; --btn-brandlink-text: var(--bd-chat-brand) !important;
+  --btn-brandlink-text-hover: var(--bd-chat-brand) !important; --btn-brandlink-text-clicked: var(--bd-chat-brand) !important;
+  --btn-brandsecondary-text: var(--bd-chat-brand) !important;
+  --btn-brandsecondary-text-hover: var(--bd-chat-brand) !important; --btn-brandsecondary-text-clicked: var(--bd-chat-brand) !important;
+  --btn-brandtertiary-text: var(--bd-chat-brand) !important; --btn-brandtertiary-text-hover: var(--bd-chat-brand) !important;
+  --btn-brandtertiary-text-clicked: var(--bd-chat-brand) !important; --btn-brandtextonly-text: var(--bd-chat-brand) !important;
+  --btn-brandtextonly-text-hover: var(--bd-chat-brand) !important; --btn-brandtextonly-text-clicked: var(--bd-chat-brand) !important;
+  --btn-brandghost-border: var(--bd-blue) !important; --btn-brandghost-border-hover: var(--bd-blue) !important; --btn-brandghost-border-clicked: var(--bd-blue) !important;
+  --btn-brandtertiary-border: var(--bd-blue) !important; --btn-brandtertiary-border-hover: var(--bd-blue) !important;
+  --btn-brandtertiary-border-clicked: var(--bd-blue) !important;
+  --btn-brandprimary-text-disabled: var(--bd-base-disabled) !important; --btn-primary-text-disabled: var(--bd-base-disabled) !important;
+  --btn-secondary-text-disabled: var(--bd-base-disabled) !important; --btn-brandsecondary-text-disabled: var(--bd-base-disabled) !important;
+  --btn-tertiary-text-disabled: var(--bd-base-disabled) !important; --btn-ghost-text-disabled: var(--bd-base-disabled) !important;
+  --btn-textonly-text-disabled: var(--bd-base-disabled) !important; --btn-link-text-disabled: var(--bd-base-disabled) !important;
+  --btn-brandghost-text-disabled: var(--bd-base-disabled) !important; --btn-brandlink-text-disabled: var(--bd-base-disabled) !important;
+  --btn-brandtertiary-text-disabled: var(--bd-base-disabled) !important; --btn-brandtextonly-text-disabled: var(--bd-base-disabled) !important;
+  --btn-dangersecondary-text: var(--bd-status-error) !important; --btn-dangersecondary-text-hover: var(--bd-status-error) !important;
+  --btn-dangersecondary-text-clicked: var(--bd-status-error) !important; --btn-dangertertiary-text: var(--bd-status-error) !important;
+  --btn-dangertertiary-text-hover: var(--bd-status-error) !important; --btn-dangertertiary-text-clicked: var(--bd-status-error) !important;
+  --btn-dangertertiary-border: var(--bd-status-error) !important; --btn-dangertertiary-border-hover: var(--bd-status-error) !important;
+  --btn-dangertertiary-border-clicked: var(--bd-status-error) !important; --btn-dangerprimary-fill: var(--bd-status-error) !important;
+  --btn-dangerprimary-fill-hover: var(--bd-status-error) !important; --btn-dangerprimary-fill-clicked: var(--bd-status-error) !important;
+  --btn-dangerprimary-text: var(--bd-ground) !important; --btn-dangerprimary-text-hover: var(--bd-ground) !important;
+  --btn-dangerprimary-text-clicked: var(--bd-ground) !important;
+  --btn-dangersecondary-fill: var(--bd-error-far) !important; --btn-dangersecondary-fill-hover: var(--bd-error-far) !important;
+  --btn-dangersecondary-fill-clicked: var(--bd-error-far) !important; --btn-dangertertiary-fill-hover: var(--bd-error-far) !important;
+  --btn-dangertertiary-fill-clicked: var(--bd-error-far) !important; --container-dangerprimary-fill: var(--bd-error-far) !important;
+  --container-dangersenary-fill: var(--bd-error-far) !important; --container-dangerquaternary-fill: var(--bd-error-far) !important;
+  --container-dangerquinary-fill: var(--bd-error-far) !important;
+  --container-successprimary-fill: var(--bd-success-far) !important;
+  --container-cauationprimary-fill: var(--bd-warning-far) !important; --container-warningprimary-fill: var(--bd-warning-far) !important;
+  --container-infoprimary-fill: var(--bd-info-far) !important; --container-brandquaternary-fill: var(--bd-info-far) !important;
+  --container-brandquinary-fill: var(--bd-info-far) !important;
+  /* your message */
+  --background-user-query: var(--bd-bg-chat-user-message) !important;
+}
+
+/* ------------------------------------------------------------------ 2  The conversation */
+
+:root, body, [class*="css-var-"] { --ant-font-family: var(--bd-mono) !important; --ant-font-family-code: var(--bd-mono) !important; }
+.qwen-chat-message { box-sizing: border-box; width: 100% !important; max-width: calc(var(--bd-column) + 64px) !important; margin-inline: auto !important; }
+.chat-user-message-container-wrapper { align-items: stretch !important; }
+/* the title of a shared page stands in the columns of the conversation: that one has a scrollbar beside it, so the place of
+   a scrollbar is kept free here too */
+.share-page-header {
+  max-width: none !important; margin: 0 !important; padding-inline: 52px !important; overflow: hidden; scrollbar-gutter: stable;
+  .share-layout-mobile & { padding-inline: 32px !important; }
+  & > * { box-sizing: border-box; max-width: var(--bd-column); margin-inline: auto !important; }
+  & > div { padding-inline-start: var(--bd-gutter); }
+}
+/* a long message of yours fades at its foot into its own ground; what the site did before an answer is grey when it is done */
+.chunked-text-renderer-root-expand-toggle-mask { background: linear-gradient(transparent, color-mix(in srgb, var(--bd-bg-chat-user-message) 60%, transparent)) !important; }
+.qwen-chat-thinking-status-card-completed :is(.qwen-chat-thinking-status-card-title-text, .qwen-chat-thinking-status-card-icon) { color: var(--bd-quiet) !important; }
+.qwen-markdown-space { display: none !important; }
+.qwen-markdown-hr { padding: 0 !important; }
+.qwen-markdown-hr > hr { height: 1px !important; border: 0 !important; background: var(--bd-prose-rule) !important; }
+.qwen-markdown .qwen-markdown-code-body { margin: 0 !important; padding: 0 var(--bd-cell) var(--bd-size) !important; }
+/* the site draws a line of its own around the language and another around the code: the one around both is enough */
+.qwen-markdown-code-header-wrapper { margin: 0 !important; }
+.qwen-markdown-code-header { padding: 2px var(--bd-cell) !important; }
+.qwen-markdown-code-header, .qwen-markdown-code-body { border: 0 !important; }
+/* the same for tables; their buttons stand at the end of the empty line above, so that they cover no words */
+.qwen-markdown-table-wrapper { overflow: visible !important; border: 0 !important; border-radius: 0 !important; }
+.qwen-markdown-table-header { top: calc(var(--bd-row) * -1) !important; height: var(--bd-row) !important; padding: 0 !important; }
+
+/* Code is shown in an editor (Monaco), whose lines have fixed places: its letters keep their size. The site gives every
+   kind of word a number, always in the same order; with its light setting (.vs) the order is another one. */
+.monaco-editor {
+  --vscode-editor-background: var(--bd-ground) !important; --vscode-editorGutter-background: var(--bd-ground) !important; --vscode-editor-foreground: var(--bd-code-text) !important;
+  --vscode-editorLineNumber-foreground: var(--bd-diff-gutter) !important; --vscode-editorLineNumber-activeForeground: var(--bd-base-text) !important; --vscode-editor-selectionBackground: var(--bd-hover) !important;
+  --vscode-editor-inactiveSelectionBackground: var(--bd-hover) !important; --vscode-scrollbarSlider-background: var(--bd-slide) !important; --vscode-scrollbarSlider-hoverBackground: var(--bd-ui-scrollbar) !important; --vscode-scrollbarSlider-activeBackground: var(--bd-ui-scrollbar) !important;
+}
+.monaco-editor, .monaco-editor :is(.margin, .monaco-editor-background, .inputarea.ime-input) { background-color: var(--bd-ground) !important; }
+.monaco-editor :is(.current-line, .current-line-margin) { border: 0 !important; background: none !important; }
+/* an important rule of the site colours the slider: only a layer is stronger */
+@layer berkedark {
+  .monaco-editor .slider { border-color: transparent !important; border-radius: 0 !important; background-color: var(--bd-slide) !important; }
+  .monaco-editor .slider:hover { background-color: var(--bd-ui-scrollbar) !important; }
+}
+.monaco-editor .line-numbers { color: var(--bd-diff-gutter) !important; }
+.monaco-editor .view-line [class*="mtk"] { color: var(--bd-code-text) !important; }
+.monaco-editor:not(.vs) .view-line {
+  & :is(.mtk10, .mtk12, .mtk13) { color: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important; }
+  & :is(.mtk14, .mtk17, .mtk23, .mtk25, .mtk33, .mtk36) { color: var(--bd-code-keyword) !important; }
+  & :is(.mtk6, .mtk11) { color: var(--bd-code-string) !important; }
+  & :is(.mtk8, .mtk24) { color: var(--bd-code-number) !important; }
+  & .mtk15 { color: var(--bd-code-constant-language) !important; }
+  & :is(.mtk3, .mtk31) { color: var(--bd-code-function-call) !important; }
+  & .mtk21 { color: var(--bd-code-class) !important; }
+  & :is(.mtk26, .mtk34, .mtk35) { color: var(--bd-code-type) !important; }
+  & .mtk5 { color: var(--bd-code-variable) !important; }
+  & :is(.mtk4, .mtk9) { color: var(--bd-code-property-key) !important; }
+  & :is(.mtk7, .mtk16, .mtk19, .mtk20, .mtk27, .mtk28) { color: var(--bd-code-punctuation) !important; }
+  & :is(.mtk22, .mtk29, .mtk30, .mtk32) { color: var(--bd-status-error) !important; }
+}
+.monaco-editor.vs .view-line {
+  & :is(.mtk9, .mtk10) { color: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important; }
+  & :is(.mtk6, .mtk23, .mtk24, .mtk25) { color: var(--bd-code-keyword) !important; }
+  & :is(.mtk5, .mtk18, .mtk33) { color: var(--bd-code-string) !important; }
+  & .mtk7 { color: var(--bd-code-number) !important; }
+  & .mtk12 { color: var(--bd-code-constant-language) !important; }
+  & .mtk17 { color: var(--bd-code-function-call) !important; }
+  & .mtk16 { color: var(--bd-code-class) !important; }
+  & .mtk35 { color: var(--bd-code-type) !important; }
+  & :is(.mtk4, .mtk22, .mtk36) { color: var(--bd-code-variable) !important; }
+  & .mtk8 { color: var(--bd-code-property-key) !important; }
+  & :is(.mtk3, .mtk13, .mtk14, .mtk15, .mtk29, .mtk30, .mtk32) { color: var(--bd-code-punctuation) !important; }
+  & :is(.mtk19, .mtk20, .mtk21, .mtk26) { color: var(--bd-status-error) !important; }
+}
+
+/* with the site's light setting its own signs are black pictures: here white ones */
+html.light img:is([src*="logo-light"], [src*="icon-light"]) { filter: brightness(0) invert(1); }
+
+/* the list of sources beside a shared page lies on a white ground that looks out at its corners */
+.share-layout-right { background: none !important; }
+
+/* ------------------------------------------------------------------ 3  The start page and the input */
+
+.placeholder-logo-text, .placeholder-logo-text p { color: var(--bd-chat-brand) !important; }
+.message-input-wrapper { max-width: var(--bd-column) !important; }
+.message-input-editor { --bd-first: 3px; }
+:is(.message-input-textarea, .message-input-highlight) { padding-inline: 0 8px !important; }
+/* while a word in the field has a colour of its own, a layer over the field shows all of them, and the field's own letters are hidden */
+.message-input-highlight { inset-inline-start: var(--bd-gutter) !important; width: auto !important; color: var(--bd-chat-user-input-text) !important; font: italic 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; }
+/* as long as you write a single line, the plus sign stands after your words */
+.message-input-container-area > .mode-select { order: 1; }
+.message-input-container-area > .message-input-right-button { order: 2; }
+
+/* The site's scrollbars are narrow; once they have our colour, the browser would make them as wide as its own. Those of
+   menus and of long lines of code have another colour there. */
+@layer berkedark {
+  * { scrollbar-width: thin; }
+}
+:root:root:root * { scrollbar-color: var(--bd-slide) transparent; }
+
+/* What lies under the pointer gets its ground from variables that give one to boxes too, and those have none here. So they
+   are set anew there. */
+:is(a, button, [role="button"], [role="option"], [class*="item"], [class*="-submenu"], [class*="-trigger"], [class*="-select-button"], [class*="-select-text"]):not(.qwen-markdown *):hover {
+  --background-option: var(--bd-hover) !important; --background-gray-button-hover: var(--bd-hover) !important; --container-secondary-fill: var(--bd-hover) !important;
+}
+
+/* the site takes the line away from what the keyboard has reached: nobody would see where that is */
+:is(a, button, [role="button"], [tabindex]):focus-visible { outline: 2px solid var(--bd-blue) !important; outline-offset: -2px !important; }
+
+/* menus and what hangs over the page; the box of a dialog is a part inside of it. The site rounds them with important rules,
+   so ours stand in the layer; and two of its menus have no line around them. */
+@layer berkedark {
+  :is(.ant-modal-container, .qwen-chat-v2-modal-container, .qwen-chat-v2-dialog-container, .qwen-modal-content) { border: 1px solid var(--bd-blue) !important; }
+  :is(.chat-menu-content, .project-operation-menu-content) { border: 1px solid var(--bd-edge) !important; }
+  :is(.wms-popup, [class*="-dropdown-menu"], [class*="-menu-content"], [class*="-menu-item"], [class*="-popover-inner"], [class*="-popover-container"], [class*="-modal-content"], [class*="-modal-container"], [class*="-dialog-container"], [class*="-select-dropdown"], [class*="-tooltip-inner"], [class*="-tooltip-container"], [class*="-segmented"]) { border-radius: 2px !important; }
+}
+
+}

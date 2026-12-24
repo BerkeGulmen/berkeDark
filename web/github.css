@@ -1,0 +1,962 @@
+/*
+ * berkeDark 2.1 for GitHub
+ *
+ * github.com and gist.github.com as berkeDark looks in the terminal: one flat ground, thin blue lines, cream words, and
+ * the same colour for the same kind of thing. This is a stylesheet and nothing else: no script runs on GitHub.
+ *
+ * GitHub takes nearly all its colours from variables. Here each of them has a colour of berkeDark, whatever theme you have
+ * chosen in GitHub's settings. Elements are named only where there is no variable, or where GitHub's own marks say what
+ * a thing is: a date, a branch, a person. If the site renames one, that part goes back to the site's own look.
+ *
+ *   1  Type: what you may want to change
+ *   2  Colours and tones
+ *   3  The site's hues: labels, charts, blame
+ *   4  The site's other variables: grounds, lines, text, buttons, states, code
+ *   5  Around the page: frame, header, tabs, side lists, footer
+ *   6  The same colour for the same kind of thing: dates, numbers, files, commits, branches, people, states, labels
+ *   7  Reading: headings, lists, tables, quotes, code words, links, alerts
+ *   8  Code and diffs
+ *   9  What you type
+ *  10  Buttons, menus, dialogs, notices
+ *  11  Cursor, selection, scrollbars
+ *  12  Colours that the site names itself, and its light themes
+ *  13  Words and lines of code
+ *
+ * Printing and the high contrast mode of Windows ("forced colors") are left as GitHub made them.
+ */
+
+/* The type comes with the package: JetBrains Mono, cut down to its letters and signs (see fonts/OFL.txt). */
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: normal; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: italic; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 700; font-style: normal; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 700; font-style: italic; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700-italic.woff2") format("woff2"); }
+
+/* type faces: begin */
+/* The same four files once more, a little smaller: see "Type" below. */
+@font-face { font-family: "berkeDark Mono Interface"; font-weight: 400; font-style: normal; font-display: block; size-adjust: 90%; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono Interface"; font-weight: 400; font-style: italic; font-display: block; size-adjust: 90%; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono Interface"; font-weight: 700; font-style: normal; font-display: block; size-adjust: 90%; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono Interface"; font-weight: 700; font-style: italic; font-display: block; size-adjust: 90%; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700-italic.woff2") format("woff2"); }
+/* type faces: end */
+
+@media screen and (forced-colors: none) {
+
+/* An extension's stylesheet is read before those of the site, so this layer is the first one of the page. In the first
+   layer a line with "!important" holds against every rule of the site; a line without it only fills in where the site
+   says nothing. */
+@layer berkedark {
+
+/* The look is for pages that carry GitHub's setting of the theme on their <html> (":scope"). Plain text, feeds and error pages
+   do not and stay as they are. So do GitHub's pages about itself (the start page when you are signed out, features, prices),
+   which are designed one by one and are known by a class of the body: the scope ends there. The <html> itself is above that
+   end, so its rules ask for the class with ":has()". In the line of the scope the same question would make the browser look
+   at the whole page again after every small change. */
+@scope (:root[data-color-mode]) to (body.marketing-stack) {
+
+/* ------------------------------------------------------------------ 1  Type */
+
+/* type: begin */
+/* Everything is set in the package's type, as in the terminal. Its letters are taller and wider than those of the type that
+   GitHub's columns were made for, so words have it in 90 % of the size: the small letters are then as tall as before, and
+   everything keeps its place. Where GitHub ends a long title with dots, it ends a few letters sooner. Code has the full size.
+   For other widths change the four "size-adjust" above. */
+:scope:not(:has(> body.marketing-stack)) {
+  --bd-interface: "berkeDark Mono Interface", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+  --fontStack-monospace: var(--bd-mono) !important; --fontFamily-mono: var(--bd-mono) !important;
+  --fontStack-sansSerif: var(--bd-interface) !important; --fontStack-sansSerifDisplay: var(--bd-interface) !important; --fontStack-system: var(--bd-interface) !important;
+  --BaseStyles-fontFamily: var(--bd-interface) !important; --brand-body-fontFamily: var(--bd-interface) !important; --brand-heading-fontFamily: var(--bd-interface) !important;
+  --brand-fontStack-monospace: var(--bd-mono) !important; --brand-fontStack-sansSerif: var(--bd-interface) !important; --brand-fontStack-sansSerifAlt: var(--bd-interface) !important; --brand-fontStack-system: var(--bd-interface) !important;
+  --bd-first-title: 1.25em;
+}
+body, button, input, select, textarea { font-family: var(--bd-interface); }
+/* a code word inside of a text or a title is as large as the words around it */
+:is(.markdown-body, .markdown-title, h1, h2, h3, h4, bdi, .protip, [data-testid="issue-listitem-title-link"]) code:not(.diff-text, .diff-line-number > *, pre *, a[data-hovercard-type="commit"] *, a[href^="#diff-"] *), .markdown-body tt:not(pre *) { font-family: var(--bd-interface) !important; font-size: 1em !important; }
+:is(h1, h2) .text-mono, .font-mktg, .font-mktg .text-bold, .font-mktg .font-alt-mktg { font-family: var(--bd-interface) !important; }   /* the second one is the page "not found" */
+/* type: end */
+
+/* arrows and comparison signs stay the characters they are: "->" and "!=" are two each */
+body, button, input, select, textarea { font-variant-ligatures: no-contextual; }
+
+/* ------------------------------------------------------------------ 2  Colours and tones */
+
+/* Every colour of this file stands here or, for the 19 hues of labels and charts, in section 3, once. The names are the
+   classes of berkeDark's pool, the list from which all berkeDark themes are written: prose.number is --bd-prose-number,
+   and a ground begins with --bd-bg-. */
+:scope:not(:has(> body.marketing-stack)) {
+  /* the page */
+  --bd-bg-base-background: #070f1f;  --bd-base-text: #ffe8c2;          --bd-base-bright: #fafcff;
+  --bd-base-muted: #8f95a0;          --bd-base-faint: #6e7380;         --bd-base-disabled: #585c66;
+  --bd-base-cursor: #ff9e60;         --bd-bg-base-selection: #252261;  --bd-base-border-focus: #57bfff;
+  --bd-bg-base-band: #260307;      --bd-bg-base-match: #5a5033;     --bd-bg-base-match-other: #39362b;
+  --bd-blue: #3f7fff;   /* no class but colours of the palette: the window's frame and what has the focus, */
+  --bd-panel: #0e1c2e;   /* and the ground of panels, which the browser theme has for its address bar */
+
+  /* words to read */
+  --bd-prose-text: #ffe8c2;          --bd-prose-strong: #fafcff;        --bd-prose-emphasis: #ffd25c;
+  --bd-prose-heading-1: #ffff00;     --bd-prose-heading-2: #ffbf1f;     --bd-prose-heading-3: #ff9e60;
+  --bd-prose-heading-4: #ff8800;     --bd-prose-heading-5: #ff8800;     --bd-prose-heading-6: #8f95a0;
+  --bd-prose-label: #f38ba8;         --bd-prose-strong-emphasis: #fff9c4;  --bd-prose-strike: #f5ebd0;
+  --bd-prose-code-inline: #a3a5f5;   --bd-prose-code-block-border: #6e7380;  --bd-prose-path: #ffd25c;
+  --bd-prose-number: #ff00ff;        --bd-prose-date: #e87fe0;          --bd-prose-rule: #6e7380;
+  --bd-prose-link-text: #57bfff;     --bd-prose-link-bare: #6fdcf0;     --bd-prose-list-bullet: #ff0000;
+  --bd-prose-list-number: #ff0000;   --bd-prose-task-open: #ff9e60;     --bd-prose-task-done: #a9ec76;
+  --bd-prose-table-header: #b2d9ff;  --bd-prose-table-border: #6e7380;  --bd-prose-quote-text: #f5c2e7;
+  --bd-prose-quote-bar: #6e7380;     --bd-prose-key: #fafcff;           --bd-bg-prose-key: #292d37;
+
+  /* what the terminal shows: folders, people, branches */
+  --bd-shell-file-directory: #57bfff;  --bd-shell-file-link: #6fdcf0;  --bd-shell-prompt-user: #57bfff;
+  --bd-shell-prompt-branch: #6fdcf0;   --bd-command-name: #3fff7f;    --bd-command-variable: #ffdf9f;
+
+  /* states, titles, what is chosen */
+  --bd-status-error: #ff5c7c;       --bd-status-warning: #ff9e60;     --bd-status-success: #a9ec76;
+  --bd-status-info: #6fdcf0;        --bd-chat-brand: #57bfff;         --bd-chat-suggestion: #6fdcf0;
+  --bd-chat-dialog-title: #fafcff;  --bd-chat-dialog-option-selected: #a3a5f5;  --bd-chat-user-input-text: #3fff7f;
+  --bd-chat-user-message-border: #000000;  --bd-chat-tool-summary: #6e7380;  --bd-chat-mode-auto: #ffd25c;
+  --bd-chat-agent-7: #f38ba8;
+
+  /* code */
+  --bd-code-text: #ffe8c2;               --bd-code-comment: #707070;              --bd-code-keyword: #57bfff;
+  --bd-code-string: #ffff00;             --bd-code-string-escape: #ff00ff;        --bd-code-string-regex: #ab2980;
+  --bd-code-constant-language: #b2d9ff;  --bd-code-constant-user: #b2d9ff;  --bd-code-function-call: #ffaf1f;
+  --bd-code-function-definition: #3f7fff;  --bd-code-class: #57ab64;   --bd-code-type: #3fff7f;
+  --bd-code-variable: #ffdf9f;           --bd-code-property-key: #ffbf1f;         --bd-code-punctuation: #b2d9ff;
+  --bd-code-bracket-angle: #9da2a6;      --bd-code-tag: #1f1fff;                  --bd-code-attribute: #004182;
+  --bd-code-markup-heading: #3f7fff;     --bd-code-markup-bold: #ff5f07;          --bd-code-markup-italic: #ffff00;
+  --bd-code-markup-list: #ff0000;        --bd-code-markup-link: #57bfff;          --bd-code-invalid: #e52222;
+  --bd-code-namespace: #12ab7f;
+
+  /* changes in files */
+  --bd-bg-diff-added: #1d2a2b;    --bd-bg-diff-added-word: #384c39;    --bd-diff-added-mark: #3fff7f;
+  --bd-bg-diff-removed: #281a2d;  --bd-bg-diff-removed-word: #51283e;  --bd-diff-removed-mark: #ff5c7c;
+  --bd-diff-gutter: #6e7380;       --bd-diff-hunk: #6e7380;           --bd-vcs-modified: #ffd25c;
+
+  /* what is pressed */
+  --bd-ui-button: #001144;    --bd-bg-ui-button: #ff8800;   --bd-ui-tab-active: #aaff99;
+  --bd-ui-badge: #ffffff;     --bd-bg-ui-badge: #ff5500;    --bd-ui-scrollbar: #5bf95c;
+
+  /* the sixteen colours of the terminal, for the logs of Actions */
+  --bd-ansi-black: #070f1f;     --bd-ansi-red: #ff4455;         --bd-ansi-green: #a9ec76;      --bd-ansi-yellow: #ffd25c;
+  --bd-ansi-blue: #3f7fff;      --bd-ansi-magenta: #a3a5f5;     --bd-ansi-cyan: #12ab7f;       --bd-ansi-white: #ffe8c2;
+  --bd-ansi-bright-black: #6e7380;  --bd-ansi-bright-red: #ff5c7c;  --bd-ansi-bright-green: #3fff7f;  --bd-ansi-bright-yellow: #ffff00;
+  --bd-ansi-bright-blue: #57bfff;  --bd-ansi-bright-magenta: #ff00ff;  --bd-ansi-bright-cyan: #6fdcf0;  --bd-ansi-bright-white: #fafcff;
+
+  /* Tones between two colours, as on claude.ai: a grey for quiet words, and the blue of the lines in three strengths:
+     between the rows of a list, between two areas, around a thing that can be pressed. */
+  --bd-ground: var(--bd-bg-base-background);
+  --bd-quiet: color-mix(in srgb, var(--bd-chat-tool-summary) 85%, var(--bd-base-bright));
+  --bd-hair: color-mix(in srgb, var(--bd-base-border-focus) 20%, var(--bd-ground));
+  --bd-line: color-mix(in srgb, var(--bd-base-border-focus) 35%, var(--bd-ground));
+  --bd-edge: color-mix(in srgb, var(--bd-base-border-focus) 54%, var(--bd-ground));
+  /* Five colours of the code are too dark to read on this ground as they are. */
+  --bd-comment: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright));
+  --bd-invalid: color-mix(in srgb, var(--bd-code-invalid) 82%, var(--bd-base-bright));
+  --bd-regex: color-mix(in srgb, var(--bd-code-string-regex) 75%, var(--bd-base-bright));
+  --bd-tag: color-mix(in srgb, var(--bd-code-tag) 50%, var(--bd-base-bright));
+  --bd-attribute: color-mix(in srgb, var(--bd-code-attribute) 50%, var(--bd-base-bright));
+
+  --bd-slanted: italic;
+  --bd-mono: "berkeDark Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* GitHub has themes for people who see red and green as one colour: what was added is blue there, what was removed orange.
+   Who has chosen one of them keeps these two, in berkeDark's tones. With every other theme the look is the same. */
+:scope:is([data-color-mode="dark"][data-dark-theme*="colorblind"], [data-color-mode="light"][data-light-theme*="colorblind"],
+  [data-color-mode="auto"]:is([data-dark-theme*="colorblind"], [data-light-theme*="colorblind"])):not(:has(> body.marketing-stack)) {
+  --bd-diff-added-mark: #57bfff;       --bd-bg-diff-added: color-mix(in srgb, var(--bd-blue) 22%, var(--bd-ground));      --bd-bg-diff-added-word: color-mix(in srgb, var(--bd-blue) 44%, var(--bd-ground));
+  --bd-diff-removed-mark: #ff9e60;  --bd-bg-diff-removed: color-mix(in srgb, #ff8800 15%, var(--bd-ground));  --bd-bg-diff-removed-word: color-mix(in srgb, #ff8800 30%, var(--bd-ground));
+  .diffstat .color-fg-success, .fgColor-success.text-bold { color: var(--bd-diff-added-mark) !important; }
+  .diffstat .color-fg-danger, .fgColor-danger.text-bold { color: var(--bd-diff-removed-mark) !important; }
+  .diffstat-block-added, [data-testid="addition diffstat"] { background-color: var(--bd-diff-added-mark) !important; border-color: var(--bd-diff-added-mark) !important; }
+  .diffstat-block-deleted, [data-testid="deletion diffstat"] { background-color: var(--bd-diff-removed-mark) !important; border-color: var(--bd-diff-removed-mark) !important; }
+}
+
+/* ------------------------------------------------------------------ 3  The site's hues */
+
+/* GitHub has 19 hues for labels, charts and the age of lines (blame), each in ten steps. Here a hue is a colour of the
+   palette; its steps run from near the ground (0) over the colour itself (6) to near white (9). Nested parts of a page
+   carry a theme of their own ("data-color-mode"), so the mapping stands on those too. */
+:scope:not(:has(> body.marketing-stack)), :scope [data-color-mode] {
+  --bd-hue-auburn: #cea686;
+  --display-auburn-scale-0: color-mix(in srgb, var(--bd-hue-auburn) 14%, var(--bd-ground)) !important; --display-auburn-scale-1: color-mix(in srgb, var(--bd-hue-auburn) 22%, var(--bd-ground)) !important; --display-auburn-scale-2: color-mix(in srgb, var(--bd-hue-auburn) 34%, var(--bd-ground)) !important;
+  --display-auburn-scale-3: color-mix(in srgb, var(--bd-hue-auburn) 46%, var(--bd-ground)) !important; --display-auburn-scale-4: color-mix(in srgb, var(--bd-hue-auburn) 60%, var(--bd-ground)) !important; --display-auburn-scale-5: color-mix(in srgb, var(--bd-hue-auburn) 78%, var(--bd-ground)) !important;
+  --display-auburn-scale-6: var(--bd-hue-auburn) !important; --display-auburn-scale-7: color-mix(in srgb, var(--bd-hue-auburn) 85%, var(--bd-base-bright)) !important; --display-auburn-scale-8: color-mix(in srgb, var(--bd-hue-auburn) 70%, var(--bd-base-bright)) !important;
+  --display-auburn-scale-9: color-mix(in srgb, var(--bd-hue-auburn) 55%, var(--bd-base-bright)) !important; --display-auburn-bgColor-muted: var(--display-auburn-scale-0) !important; --display-auburn-bgColor-emphasis: var(--display-auburn-scale-6) !important;
+  --display-auburn-borderColor-muted: var(--display-auburn-scale-2) !important; --display-auburn-borderColor-emphasis: var(--display-auburn-scale-5) !important; --display-auburn-fgColor: var(--display-auburn-scale-6) !important;
+  --label-auburn-bgColor-rest: var(--display-auburn-scale-0) !important; --label-auburn-bgColor-hover: var(--display-auburn-scale-1) !important; --label-auburn-bgColor-active: var(--display-auburn-scale-2) !important;
+  --label-auburn-fgColor-rest: var(--display-auburn-scale-6) !important; --label-auburn-fgColor-hover: var(--display-auburn-scale-7) !important; --label-auburn-fgColor-active: var(--display-auburn-scale-8) !important;
+  --label-auburn-borderColor: var(--display-auburn-scale-2) !important; --data-auburn-color-emphasis: var(--display-auburn-scale-5) !important; --data-auburn-color-muted: var(--display-auburn-scale-0) !important;
+  --bd-hue-blue: #57bfff;
+  --display-blue-scale-0: color-mix(in srgb, var(--bd-hue-blue) 14%, var(--bd-ground)) !important; --display-blue-scale-1: color-mix(in srgb, var(--bd-hue-blue) 22%, var(--bd-ground)) !important; --display-blue-scale-2: color-mix(in srgb, var(--bd-hue-blue) 34%, var(--bd-ground)) !important;
+  --display-blue-scale-3: color-mix(in srgb, var(--bd-hue-blue) 46%, var(--bd-ground)) !important; --display-blue-scale-4: color-mix(in srgb, var(--bd-hue-blue) 60%, var(--bd-ground)) !important; --display-blue-scale-5: color-mix(in srgb, var(--bd-hue-blue) 78%, var(--bd-ground)) !important;
+  --display-blue-scale-6: var(--bd-hue-blue) !important; --display-blue-scale-7: color-mix(in srgb, var(--bd-hue-blue) 85%, var(--bd-base-bright)) !important; --display-blue-scale-8: color-mix(in srgb, var(--bd-hue-blue) 70%, var(--bd-base-bright)) !important;
+  --display-blue-scale-9: color-mix(in srgb, var(--bd-hue-blue) 55%, var(--bd-base-bright)) !important; --display-blue-bgColor-muted: var(--display-blue-scale-0) !important; --display-blue-bgColor-emphasis: var(--display-blue-scale-6) !important;
+  --display-blue-borderColor-muted: var(--display-blue-scale-2) !important; --display-blue-borderColor-emphasis: var(--display-blue-scale-5) !important; --display-blue-fgColor: var(--display-blue-scale-6) !important;
+  --label-blue-bgColor-rest: var(--display-blue-scale-0) !important; --label-blue-bgColor-hover: var(--display-blue-scale-1) !important; --label-blue-bgColor-active: var(--display-blue-scale-2) !important;
+  --label-blue-fgColor-rest: var(--display-blue-scale-6) !important; --label-blue-fgColor-hover: var(--display-blue-scale-7) !important; --label-blue-fgColor-active: var(--display-blue-scale-8) !important;
+  --label-blue-borderColor: var(--display-blue-scale-2) !important; --data-blue-color-emphasis: var(--display-blue-scale-5) !important; --data-blue-color-muted: var(--display-blue-scale-0) !important;
+  --bd-hue-brown: #967c66;
+  --display-brown-scale-0: color-mix(in srgb, var(--bd-hue-brown) 14%, var(--bd-ground)) !important; --display-brown-scale-1: color-mix(in srgb, var(--bd-hue-brown) 22%, var(--bd-ground)) !important; --display-brown-scale-2: color-mix(in srgb, var(--bd-hue-brown) 34%, var(--bd-ground)) !important;
+  --display-brown-scale-3: color-mix(in srgb, var(--bd-hue-brown) 46%, var(--bd-ground)) !important; --display-brown-scale-4: color-mix(in srgb, var(--bd-hue-brown) 60%, var(--bd-ground)) !important; --display-brown-scale-5: color-mix(in srgb, var(--bd-hue-brown) 78%, var(--bd-ground)) !important;
+  --display-brown-scale-6: var(--bd-hue-brown) !important; --display-brown-scale-7: color-mix(in srgb, var(--bd-hue-brown) 85%, var(--bd-base-bright)) !important; --display-brown-scale-8: color-mix(in srgb, var(--bd-hue-brown) 70%, var(--bd-base-bright)) !important;
+  --display-brown-scale-9: color-mix(in srgb, var(--bd-hue-brown) 55%, var(--bd-base-bright)) !important; --display-brown-bgColor-muted: var(--display-brown-scale-0) !important; --display-brown-bgColor-emphasis: var(--display-brown-scale-6) !important;
+  --display-brown-borderColor-muted: var(--display-brown-scale-2) !important; --display-brown-borderColor-emphasis: var(--display-brown-scale-5) !important; --display-brown-fgColor: var(--display-brown-scale-6) !important;
+  --label-brown-bgColor-rest: var(--display-brown-scale-0) !important; --label-brown-bgColor-hover: var(--display-brown-scale-1) !important; --label-brown-bgColor-active: var(--display-brown-scale-2) !important;
+  --label-brown-fgColor-rest: var(--display-brown-scale-6) !important; --label-brown-fgColor-hover: var(--display-brown-scale-7) !important; --label-brown-fgColor-active: var(--display-brown-scale-8) !important;
+  --label-brown-borderColor: var(--display-brown-scale-2) !important; --data-brown-color-emphasis: var(--display-brown-scale-5) !important; --data-brown-color-muted: var(--display-brown-scale-0) !important;
+  --bd-hue-coral: #ff6644;
+  --display-coral-scale-0: color-mix(in srgb, var(--bd-hue-coral) 14%, var(--bd-ground)) !important; --display-coral-scale-1: color-mix(in srgb, var(--bd-hue-coral) 22%, var(--bd-ground)) !important; --display-coral-scale-2: color-mix(in srgb, var(--bd-hue-coral) 34%, var(--bd-ground)) !important;
+  --display-coral-scale-3: color-mix(in srgb, var(--bd-hue-coral) 46%, var(--bd-ground)) !important; --display-coral-scale-4: color-mix(in srgb, var(--bd-hue-coral) 60%, var(--bd-ground)) !important; --display-coral-scale-5: color-mix(in srgb, var(--bd-hue-coral) 78%, var(--bd-ground)) !important;
+  --display-coral-scale-6: var(--bd-hue-coral) !important; --display-coral-scale-7: color-mix(in srgb, var(--bd-hue-coral) 85%, var(--bd-base-bright)) !important; --display-coral-scale-8: color-mix(in srgb, var(--bd-hue-coral) 70%, var(--bd-base-bright)) !important;
+  --display-coral-scale-9: color-mix(in srgb, var(--bd-hue-coral) 55%, var(--bd-base-bright)) !important; --display-coral-bgColor-muted: var(--display-coral-scale-0) !important; --display-coral-bgColor-emphasis: var(--display-coral-scale-6) !important;
+  --display-coral-borderColor-muted: var(--display-coral-scale-2) !important; --display-coral-borderColor-emphasis: var(--display-coral-scale-5) !important; --display-coral-fgColor: var(--display-coral-scale-6) !important;
+  --label-coral-bgColor-rest: var(--display-coral-scale-0) !important; --label-coral-bgColor-hover: var(--display-coral-scale-1) !important; --label-coral-bgColor-active: var(--display-coral-scale-2) !important;
+  --label-coral-fgColor-rest: var(--display-coral-scale-6) !important; --label-coral-fgColor-hover: var(--display-coral-scale-7) !important; --label-coral-fgColor-active: var(--display-coral-scale-8) !important;
+  --label-coral-borderColor: var(--display-coral-scale-2) !important; --data-coral-color-emphasis: var(--display-coral-scale-5) !important; --data-coral-color-muted: var(--display-coral-scale-0) !important;
+  --bd-hue-cyan: #6fdcf0;
+  --display-cyan-scale-0: color-mix(in srgb, var(--bd-hue-cyan) 14%, var(--bd-ground)) !important; --display-cyan-scale-1: color-mix(in srgb, var(--bd-hue-cyan) 22%, var(--bd-ground)) !important; --display-cyan-scale-2: color-mix(in srgb, var(--bd-hue-cyan) 34%, var(--bd-ground)) !important;
+  --display-cyan-scale-3: color-mix(in srgb, var(--bd-hue-cyan) 46%, var(--bd-ground)) !important; --display-cyan-scale-4: color-mix(in srgb, var(--bd-hue-cyan) 60%, var(--bd-ground)) !important; --display-cyan-scale-5: color-mix(in srgb, var(--bd-hue-cyan) 78%, var(--bd-ground)) !important;
+  --display-cyan-scale-6: var(--bd-hue-cyan) !important; --display-cyan-scale-7: color-mix(in srgb, var(--bd-hue-cyan) 85%, var(--bd-base-bright)) !important; --display-cyan-scale-8: color-mix(in srgb, var(--bd-hue-cyan) 70%, var(--bd-base-bright)) !important;
+  --display-cyan-scale-9: color-mix(in srgb, var(--bd-hue-cyan) 55%, var(--bd-base-bright)) !important; --display-cyan-bgColor-muted: var(--display-cyan-scale-0) !important; --display-cyan-bgColor-emphasis: var(--display-cyan-scale-6) !important;
+  --display-cyan-borderColor-muted: var(--display-cyan-scale-2) !important; --display-cyan-borderColor-emphasis: var(--display-cyan-scale-5) !important; --display-cyan-fgColor: var(--display-cyan-scale-6) !important;
+  --label-cyan-bgColor-rest: var(--display-cyan-scale-0) !important; --label-cyan-bgColor-hover: var(--display-cyan-scale-1) !important; --label-cyan-bgColor-active: var(--display-cyan-scale-2) !important;
+  --label-cyan-fgColor-rest: var(--display-cyan-scale-6) !important; --label-cyan-fgColor-hover: var(--display-cyan-scale-7) !important; --label-cyan-fgColor-active: var(--display-cyan-scale-8) !important;
+  --label-cyan-borderColor: var(--display-cyan-scale-2) !important;
+  --bd-hue-gray: #8f95a0;
+  --display-gray-scale-0: color-mix(in srgb, var(--bd-hue-gray) 14%, var(--bd-ground)) !important; --display-gray-scale-1: color-mix(in srgb, var(--bd-hue-gray) 22%, var(--bd-ground)) !important; --display-gray-scale-2: color-mix(in srgb, var(--bd-hue-gray) 34%, var(--bd-ground)) !important;
+  --display-gray-scale-3: color-mix(in srgb, var(--bd-hue-gray) 46%, var(--bd-ground)) !important; --display-gray-scale-4: color-mix(in srgb, var(--bd-hue-gray) 60%, var(--bd-ground)) !important; --display-gray-scale-5: color-mix(in srgb, var(--bd-hue-gray) 78%, var(--bd-ground)) !important;
+  --display-gray-scale-6: var(--bd-hue-gray) !important; --display-gray-scale-7: color-mix(in srgb, var(--bd-hue-gray) 85%, var(--bd-base-bright)) !important; --display-gray-scale-8: color-mix(in srgb, var(--bd-hue-gray) 70%, var(--bd-base-bright)) !important;
+  --display-gray-scale-9: color-mix(in srgb, var(--bd-hue-gray) 55%, var(--bd-base-bright)) !important; --display-gray-bgColor-muted: var(--display-gray-scale-0) !important; --display-gray-bgColor-emphasis: var(--display-gray-scale-6) !important;
+  --display-gray-borderColor-muted: var(--display-gray-scale-2) !important; --display-gray-borderColor-emphasis: var(--display-gray-scale-5) !important; --display-gray-fgColor: var(--display-gray-scale-6) !important;
+  --label-gray-bgColor-rest: var(--display-gray-scale-0) !important; --label-gray-bgColor-hover: var(--display-gray-scale-1) !important; --label-gray-bgColor-active: var(--display-gray-scale-2) !important;
+  --label-gray-fgColor-rest: var(--display-gray-scale-6) !important; --label-gray-fgColor-hover: var(--display-gray-scale-7) !important; --label-gray-fgColor-active: var(--display-gray-scale-8) !important;
+  --label-gray-borderColor: var(--display-gray-scale-2) !important; --data-gray-color-emphasis: var(--display-gray-scale-5) !important; --data-gray-color-muted: var(--display-gray-scale-0) !important;
+  --bd-hue-green: #a9ec76;
+  --display-green-scale-0: color-mix(in srgb, var(--bd-hue-green) 14%, var(--bd-ground)) !important; --display-green-scale-1: color-mix(in srgb, var(--bd-hue-green) 22%, var(--bd-ground)) !important; --display-green-scale-2: color-mix(in srgb, var(--bd-hue-green) 34%, var(--bd-ground)) !important;
+  --display-green-scale-3: color-mix(in srgb, var(--bd-hue-green) 46%, var(--bd-ground)) !important; --display-green-scale-4: color-mix(in srgb, var(--bd-hue-green) 60%, var(--bd-ground)) !important; --display-green-scale-5: color-mix(in srgb, var(--bd-hue-green) 78%, var(--bd-ground)) !important;
+  --display-green-scale-6: var(--bd-hue-green) !important; --display-green-scale-7: color-mix(in srgb, var(--bd-hue-green) 85%, var(--bd-base-bright)) !important; --display-green-scale-8: color-mix(in srgb, var(--bd-hue-green) 70%, var(--bd-base-bright)) !important;
+  --display-green-scale-9: color-mix(in srgb, var(--bd-hue-green) 55%, var(--bd-base-bright)) !important; --display-green-bgColor-muted: var(--display-green-scale-0) !important; --display-green-bgColor-emphasis: var(--display-green-scale-6) !important;
+  --display-green-borderColor-muted: var(--display-green-scale-2) !important; --display-green-borderColor-emphasis: var(--display-green-scale-5) !important; --display-green-fgColor: var(--display-green-scale-6) !important;
+  --label-green-bgColor-rest: var(--display-green-scale-0) !important; --label-green-bgColor-hover: var(--display-green-scale-1) !important; --label-green-bgColor-active: var(--display-green-scale-2) !important;
+  --label-green-fgColor-rest: var(--display-green-scale-6) !important; --label-green-fgColor-hover: var(--display-green-scale-7) !important; --label-green-fgColor-active: var(--display-green-scale-8) !important;
+  --label-green-borderColor: var(--display-green-scale-2) !important; --data-green-color-emphasis: var(--display-green-scale-5) !important; --data-green-color-muted: var(--display-green-scale-0) !important;
+  --bd-hue-indigo: #8090cc;
+  --display-indigo-scale-0: color-mix(in srgb, var(--bd-hue-indigo) 14%, var(--bd-ground)) !important; --display-indigo-scale-1: color-mix(in srgb, var(--bd-hue-indigo) 22%, var(--bd-ground)) !important; --display-indigo-scale-2: color-mix(in srgb, var(--bd-hue-indigo) 34%, var(--bd-ground)) !important;
+  --display-indigo-scale-3: color-mix(in srgb, var(--bd-hue-indigo) 46%, var(--bd-ground)) !important; --display-indigo-scale-4: color-mix(in srgb, var(--bd-hue-indigo) 60%, var(--bd-ground)) !important; --display-indigo-scale-5: color-mix(in srgb, var(--bd-hue-indigo) 78%, var(--bd-ground)) !important;
+  --display-indigo-scale-6: var(--bd-hue-indigo) !important; --display-indigo-scale-7: color-mix(in srgb, var(--bd-hue-indigo) 85%, var(--bd-base-bright)) !important; --display-indigo-scale-8: color-mix(in srgb, var(--bd-hue-indigo) 70%, var(--bd-base-bright)) !important;
+  --display-indigo-scale-9: color-mix(in srgb, var(--bd-hue-indigo) 55%, var(--bd-base-bright)) !important; --display-indigo-bgColor-muted: var(--display-indigo-scale-0) !important; --display-indigo-bgColor-emphasis: var(--display-indigo-scale-6) !important;
+  --display-indigo-borderColor-muted: var(--display-indigo-scale-2) !important; --display-indigo-borderColor-emphasis: var(--display-indigo-scale-5) !important; --display-indigo-fgColor: var(--display-indigo-scale-6) !important;
+  --label-indigo-bgColor-rest: var(--display-indigo-scale-0) !important; --label-indigo-bgColor-hover: var(--display-indigo-scale-1) !important; --label-indigo-bgColor-active: var(--display-indigo-scale-2) !important;
+  --label-indigo-fgColor-rest: var(--display-indigo-scale-6) !important; --label-indigo-fgColor-hover: var(--display-indigo-scale-7) !important; --label-indigo-fgColor-active: var(--display-indigo-scale-8) !important;
+  --label-indigo-borderColor: var(--display-indigo-scale-2) !important;
+  --bd-hue-lemon: #ffff00;
+  --display-lemon-scale-0: color-mix(in srgb, var(--bd-hue-lemon) 14%, var(--bd-ground)) !important; --display-lemon-scale-1: color-mix(in srgb, var(--bd-hue-lemon) 22%, var(--bd-ground)) !important; --display-lemon-scale-2: color-mix(in srgb, var(--bd-hue-lemon) 34%, var(--bd-ground)) !important;
+  --display-lemon-scale-3: color-mix(in srgb, var(--bd-hue-lemon) 46%, var(--bd-ground)) !important; --display-lemon-scale-4: color-mix(in srgb, var(--bd-hue-lemon) 60%, var(--bd-ground)) !important; --display-lemon-scale-5: color-mix(in srgb, var(--bd-hue-lemon) 78%, var(--bd-ground)) !important;
+  --display-lemon-scale-6: var(--bd-hue-lemon) !important; --display-lemon-scale-7: color-mix(in srgb, var(--bd-hue-lemon) 85%, var(--bd-base-bright)) !important; --display-lemon-scale-8: color-mix(in srgb, var(--bd-hue-lemon) 70%, var(--bd-base-bright)) !important;
+  --display-lemon-scale-9: color-mix(in srgb, var(--bd-hue-lemon) 55%, var(--bd-base-bright)) !important; --display-lemon-bgColor-muted: var(--display-lemon-scale-0) !important; --display-lemon-bgColor-emphasis: var(--display-lemon-scale-6) !important;
+  --display-lemon-borderColor-muted: var(--display-lemon-scale-2) !important; --display-lemon-borderColor-emphasis: var(--display-lemon-scale-5) !important; --display-lemon-fgColor: var(--display-lemon-scale-6) !important;
+  --label-lemon-bgColor-rest: var(--display-lemon-scale-0) !important; --label-lemon-bgColor-hover: var(--display-lemon-scale-1) !important; --label-lemon-bgColor-active: var(--display-lemon-scale-2) !important;
+  --label-lemon-fgColor-rest: var(--display-lemon-scale-6) !important; --label-lemon-fgColor-hover: var(--display-lemon-scale-7) !important; --label-lemon-fgColor-active: var(--display-lemon-scale-8) !important;
+  --label-lemon-borderColor: var(--display-lemon-scale-2) !important; --data-lemon-color-emphasis: var(--display-lemon-scale-5) !important; --data-lemon-color-muted: var(--display-lemon-scale-0) !important;
+  --bd-hue-lime: #aaff99;
+  --display-lime-scale-0: color-mix(in srgb, var(--bd-hue-lime) 14%, var(--bd-ground)) !important; --display-lime-scale-1: color-mix(in srgb, var(--bd-hue-lime) 22%, var(--bd-ground)) !important; --display-lime-scale-2: color-mix(in srgb, var(--bd-hue-lime) 34%, var(--bd-ground)) !important;
+  --display-lime-scale-3: color-mix(in srgb, var(--bd-hue-lime) 46%, var(--bd-ground)) !important; --display-lime-scale-4: color-mix(in srgb, var(--bd-hue-lime) 60%, var(--bd-ground)) !important; --display-lime-scale-5: color-mix(in srgb, var(--bd-hue-lime) 78%, var(--bd-ground)) !important;
+  --display-lime-scale-6: var(--bd-hue-lime) !important; --display-lime-scale-7: color-mix(in srgb, var(--bd-hue-lime) 85%, var(--bd-base-bright)) !important; --display-lime-scale-8: color-mix(in srgb, var(--bd-hue-lime) 70%, var(--bd-base-bright)) !important;
+  --display-lime-scale-9: color-mix(in srgb, var(--bd-hue-lime) 55%, var(--bd-base-bright)) !important; --display-lime-bgColor-muted: var(--display-lime-scale-0) !important; --display-lime-bgColor-emphasis: var(--display-lime-scale-6) !important;
+  --display-lime-borderColor-muted: var(--display-lime-scale-2) !important; --display-lime-borderColor-emphasis: var(--display-lime-scale-5) !important; --display-lime-fgColor: var(--display-lime-scale-6) !important;
+  --label-lime-bgColor-rest: var(--display-lime-scale-0) !important; --label-lime-bgColor-hover: var(--display-lime-scale-1) !important; --label-lime-bgColor-active: var(--display-lime-scale-2) !important;
+  --label-lime-fgColor-rest: var(--display-lime-scale-6) !important; --label-lime-fgColor-hover: var(--display-lime-scale-7) !important; --label-lime-fgColor-active: var(--display-lime-scale-8) !important;
+  --label-lime-borderColor: var(--display-lime-scale-2) !important; --data-lime-color-emphasis: var(--display-lime-scale-5) !important; --data-lime-color-muted: var(--display-lime-scale-0) !important;
+  --bd-hue-olive: #ffdf9f;
+  --display-olive-scale-0: color-mix(in srgb, var(--bd-hue-olive) 14%, var(--bd-ground)) !important; --display-olive-scale-1: color-mix(in srgb, var(--bd-hue-olive) 22%, var(--bd-ground)) !important; --display-olive-scale-2: color-mix(in srgb, var(--bd-hue-olive) 34%, var(--bd-ground)) !important;
+  --display-olive-scale-3: color-mix(in srgb, var(--bd-hue-olive) 46%, var(--bd-ground)) !important; --display-olive-scale-4: color-mix(in srgb, var(--bd-hue-olive) 60%, var(--bd-ground)) !important; --display-olive-scale-5: color-mix(in srgb, var(--bd-hue-olive) 78%, var(--bd-ground)) !important;
+  --display-olive-scale-6: var(--bd-hue-olive) !important; --display-olive-scale-7: color-mix(in srgb, var(--bd-hue-olive) 85%, var(--bd-base-bright)) !important; --display-olive-scale-8: color-mix(in srgb, var(--bd-hue-olive) 70%, var(--bd-base-bright)) !important;
+  --display-olive-scale-9: color-mix(in srgb, var(--bd-hue-olive) 55%, var(--bd-base-bright)) !important; --display-olive-bgColor-muted: var(--display-olive-scale-0) !important; --display-olive-bgColor-emphasis: var(--display-olive-scale-6) !important;
+  --display-olive-borderColor-muted: var(--display-olive-scale-2) !important; --display-olive-borderColor-emphasis: var(--display-olive-scale-5) !important; --display-olive-fgColor: var(--display-olive-scale-6) !important;
+  --label-olive-bgColor-rest: var(--display-olive-scale-0) !important; --label-olive-bgColor-hover: var(--display-olive-scale-1) !important; --label-olive-bgColor-active: var(--display-olive-scale-2) !important;
+  --label-olive-fgColor-rest: var(--display-olive-scale-6) !important; --label-olive-fgColor-hover: var(--display-olive-scale-7) !important; --label-olive-fgColor-active: var(--display-olive-scale-8) !important;
+  --label-olive-borderColor: var(--display-olive-scale-2) !important; --data-olive-color-emphasis: var(--display-olive-scale-5) !important; --data-olive-color-muted: var(--display-olive-scale-0) !important;
+  --bd-hue-orange: #ff9e60;
+  --display-orange-scale-0: color-mix(in srgb, var(--bd-hue-orange) 14%, var(--bd-ground)) !important; --display-orange-scale-1: color-mix(in srgb, var(--bd-hue-orange) 22%, var(--bd-ground)) !important; --display-orange-scale-2: color-mix(in srgb, var(--bd-hue-orange) 34%, var(--bd-ground)) !important;
+  --display-orange-scale-3: color-mix(in srgb, var(--bd-hue-orange) 46%, var(--bd-ground)) !important; --display-orange-scale-4: color-mix(in srgb, var(--bd-hue-orange) 60%, var(--bd-ground)) !important; --display-orange-scale-5: color-mix(in srgb, var(--bd-hue-orange) 78%, var(--bd-ground)) !important;
+  --display-orange-scale-6: var(--bd-hue-orange) !important; --display-orange-scale-7: color-mix(in srgb, var(--bd-hue-orange) 85%, var(--bd-base-bright)) !important; --display-orange-scale-8: color-mix(in srgb, var(--bd-hue-orange) 70%, var(--bd-base-bright)) !important;
+  --display-orange-scale-9: color-mix(in srgb, var(--bd-hue-orange) 55%, var(--bd-base-bright)) !important; --display-orange-bgColor-muted: var(--display-orange-scale-0) !important; --display-orange-bgColor-emphasis: var(--display-orange-scale-6) !important;
+  --display-orange-borderColor-muted: var(--display-orange-scale-2) !important; --display-orange-borderColor-emphasis: var(--display-orange-scale-5) !important; --display-orange-fgColor: var(--display-orange-scale-6) !important;
+  --label-orange-bgColor-rest: var(--display-orange-scale-0) !important; --label-orange-bgColor-hover: var(--display-orange-scale-1) !important; --label-orange-bgColor-active: var(--display-orange-scale-2) !important;
+  --label-orange-fgColor-rest: var(--display-orange-scale-6) !important; --label-orange-fgColor-hover: var(--display-orange-scale-7) !important; --label-orange-fgColor-active: var(--display-orange-scale-8) !important;
+  --label-orange-borderColor: var(--display-orange-scale-2) !important; --data-orange-color-emphasis: var(--display-orange-scale-5) !important; --data-orange-color-muted: var(--display-orange-scale-0) !important;
+  --bd-hue-pine: #57ab64;
+  --display-pine-scale-0: color-mix(in srgb, var(--bd-hue-pine) 14%, var(--bd-ground)) !important; --display-pine-scale-1: color-mix(in srgb, var(--bd-hue-pine) 22%, var(--bd-ground)) !important; --display-pine-scale-2: color-mix(in srgb, var(--bd-hue-pine) 34%, var(--bd-ground)) !important;
+  --display-pine-scale-3: color-mix(in srgb, var(--bd-hue-pine) 46%, var(--bd-ground)) !important; --display-pine-scale-4: color-mix(in srgb, var(--bd-hue-pine) 60%, var(--bd-ground)) !important; --display-pine-scale-5: color-mix(in srgb, var(--bd-hue-pine) 78%, var(--bd-ground)) !important;
+  --display-pine-scale-6: var(--bd-hue-pine) !important; --display-pine-scale-7: color-mix(in srgb, var(--bd-hue-pine) 85%, var(--bd-base-bright)) !important; --display-pine-scale-8: color-mix(in srgb, var(--bd-hue-pine) 70%, var(--bd-base-bright)) !important;
+  --display-pine-scale-9: color-mix(in srgb, var(--bd-hue-pine) 55%, var(--bd-base-bright)) !important; --display-pine-bgColor-muted: var(--display-pine-scale-0) !important; --display-pine-bgColor-emphasis: var(--display-pine-scale-6) !important;
+  --display-pine-borderColor-muted: var(--display-pine-scale-2) !important; --display-pine-borderColor-emphasis: var(--display-pine-scale-5) !important; --display-pine-fgColor: var(--display-pine-scale-6) !important;
+  --label-pine-bgColor-rest: var(--display-pine-scale-0) !important; --label-pine-bgColor-hover: var(--display-pine-scale-1) !important; --label-pine-bgColor-active: var(--display-pine-scale-2) !important;
+  --label-pine-fgColor-rest: var(--display-pine-scale-6) !important; --label-pine-fgColor-hover: var(--display-pine-scale-7) !important; --label-pine-fgColor-active: var(--display-pine-scale-8) !important;
+  --label-pine-borderColor: var(--display-pine-scale-2) !important; --data-pine-color-emphasis: var(--display-pine-scale-5) !important; --data-pine-color-muted: var(--display-pine-scale-0) !important;
+  --bd-hue-pink: #f38ba8;
+  --display-pink-scale-0: color-mix(in srgb, var(--bd-hue-pink) 14%, var(--bd-ground)) !important; --display-pink-scale-1: color-mix(in srgb, var(--bd-hue-pink) 22%, var(--bd-ground)) !important; --display-pink-scale-2: color-mix(in srgb, var(--bd-hue-pink) 34%, var(--bd-ground)) !important;
+  --display-pink-scale-3: color-mix(in srgb, var(--bd-hue-pink) 46%, var(--bd-ground)) !important; --display-pink-scale-4: color-mix(in srgb, var(--bd-hue-pink) 60%, var(--bd-ground)) !important; --display-pink-scale-5: color-mix(in srgb, var(--bd-hue-pink) 78%, var(--bd-ground)) !important;
+  --display-pink-scale-6: var(--bd-hue-pink) !important; --display-pink-scale-7: color-mix(in srgb, var(--bd-hue-pink) 85%, var(--bd-base-bright)) !important; --display-pink-scale-8: color-mix(in srgb, var(--bd-hue-pink) 70%, var(--bd-base-bright)) !important;
+  --display-pink-scale-9: color-mix(in srgb, var(--bd-hue-pink) 55%, var(--bd-base-bright)) !important; --display-pink-bgColor-muted: var(--display-pink-scale-0) !important; --display-pink-bgColor-emphasis: var(--display-pink-scale-6) !important;
+  --display-pink-borderColor-muted: var(--display-pink-scale-2) !important; --display-pink-borderColor-emphasis: var(--display-pink-scale-5) !important; --display-pink-fgColor: var(--display-pink-scale-6) !important;
+  --label-pink-bgColor-rest: var(--display-pink-scale-0) !important; --label-pink-bgColor-hover: var(--display-pink-scale-1) !important; --label-pink-bgColor-active: var(--display-pink-scale-2) !important;
+  --label-pink-fgColor-rest: var(--display-pink-scale-6) !important; --label-pink-fgColor-hover: var(--display-pink-scale-7) !important; --label-pink-fgColor-active: var(--display-pink-scale-8) !important;
+  --label-pink-borderColor: var(--display-pink-scale-2) !important; --data-pink-color-emphasis: var(--display-pink-scale-5) !important; --data-pink-color-muted: var(--display-pink-scale-0) !important;
+  --bd-hue-plum: #e87fe0;
+  --display-plum-scale-0: color-mix(in srgb, var(--bd-hue-plum) 14%, var(--bd-ground)) !important; --display-plum-scale-1: color-mix(in srgb, var(--bd-hue-plum) 22%, var(--bd-ground)) !important; --display-plum-scale-2: color-mix(in srgb, var(--bd-hue-plum) 34%, var(--bd-ground)) !important;
+  --display-plum-scale-3: color-mix(in srgb, var(--bd-hue-plum) 46%, var(--bd-ground)) !important; --display-plum-scale-4: color-mix(in srgb, var(--bd-hue-plum) 60%, var(--bd-ground)) !important; --display-plum-scale-5: color-mix(in srgb, var(--bd-hue-plum) 78%, var(--bd-ground)) !important;
+  --display-plum-scale-6: var(--bd-hue-plum) !important; --display-plum-scale-7: color-mix(in srgb, var(--bd-hue-plum) 85%, var(--bd-base-bright)) !important; --display-plum-scale-8: color-mix(in srgb, var(--bd-hue-plum) 70%, var(--bd-base-bright)) !important;
+  --display-plum-scale-9: color-mix(in srgb, var(--bd-hue-plum) 55%, var(--bd-base-bright)) !important; --display-plum-bgColor-muted: var(--display-plum-scale-0) !important; --display-plum-bgColor-emphasis: var(--display-plum-scale-6) !important;
+  --display-plum-borderColor-muted: var(--display-plum-scale-2) !important; --display-plum-borderColor-emphasis: var(--display-plum-scale-5) !important; --display-plum-fgColor: var(--display-plum-scale-6) !important;
+  --label-plum-bgColor-rest: var(--display-plum-scale-0) !important; --label-plum-bgColor-hover: var(--display-plum-scale-1) !important; --label-plum-bgColor-active: var(--display-plum-scale-2) !important;
+  --label-plum-fgColor-rest: var(--display-plum-scale-6) !important; --label-plum-fgColor-hover: var(--display-plum-scale-7) !important; --label-plum-fgColor-active: var(--display-plum-scale-8) !important;
+  --label-plum-borderColor: var(--display-plum-scale-2) !important; --data-plum-color-emphasis: var(--display-plum-scale-5) !important; --data-plum-color-muted: var(--display-plum-scale-0) !important;
+  --bd-hue-purple: #a3a5f5;
+  --display-purple-scale-0: color-mix(in srgb, var(--bd-hue-purple) 14%, var(--bd-ground)) !important; --display-purple-scale-1: color-mix(in srgb, var(--bd-hue-purple) 22%, var(--bd-ground)) !important; --display-purple-scale-2: color-mix(in srgb, var(--bd-hue-purple) 34%, var(--bd-ground)) !important;
+  --display-purple-scale-3: color-mix(in srgb, var(--bd-hue-purple) 46%, var(--bd-ground)) !important; --display-purple-scale-4: color-mix(in srgb, var(--bd-hue-purple) 60%, var(--bd-ground)) !important; --display-purple-scale-5: color-mix(in srgb, var(--bd-hue-purple) 78%, var(--bd-ground)) !important;
+  --display-purple-scale-6: var(--bd-hue-purple) !important; --display-purple-scale-7: color-mix(in srgb, var(--bd-hue-purple) 85%, var(--bd-base-bright)) !important; --display-purple-scale-8: color-mix(in srgb, var(--bd-hue-purple) 70%, var(--bd-base-bright)) !important;
+  --display-purple-scale-9: color-mix(in srgb, var(--bd-hue-purple) 55%, var(--bd-base-bright)) !important; --display-purple-bgColor-muted: var(--display-purple-scale-0) !important; --display-purple-bgColor-emphasis: var(--display-purple-scale-6) !important;
+  --display-purple-borderColor-muted: var(--display-purple-scale-2) !important; --display-purple-borderColor-emphasis: var(--display-purple-scale-5) !important; --display-purple-fgColor: var(--display-purple-scale-6) !important;
+  --label-purple-bgColor-rest: var(--display-purple-scale-0) !important; --label-purple-bgColor-hover: var(--display-purple-scale-1) !important; --label-purple-bgColor-active: var(--display-purple-scale-2) !important;
+  --label-purple-fgColor-rest: var(--display-purple-scale-6) !important; --label-purple-fgColor-hover: var(--display-purple-scale-7) !important; --label-purple-fgColor-active: var(--display-purple-scale-8) !important;
+  --label-purple-borderColor: var(--display-purple-scale-2) !important; --data-purple-color-emphasis: var(--display-purple-scale-5) !important; --data-purple-color-muted: var(--display-purple-scale-0) !important;
+  --bd-hue-red: #ff5c7c;
+  --display-red-scale-0: color-mix(in srgb, var(--bd-hue-red) 14%, var(--bd-ground)) !important; --display-red-scale-1: color-mix(in srgb, var(--bd-hue-red) 22%, var(--bd-ground)) !important; --display-red-scale-2: color-mix(in srgb, var(--bd-hue-red) 34%, var(--bd-ground)) !important;
+  --display-red-scale-3: color-mix(in srgb, var(--bd-hue-red) 46%, var(--bd-ground)) !important; --display-red-scale-4: color-mix(in srgb, var(--bd-hue-red) 60%, var(--bd-ground)) !important; --display-red-scale-5: color-mix(in srgb, var(--bd-hue-red) 78%, var(--bd-ground)) !important;
+  --display-red-scale-6: var(--bd-hue-red) !important; --display-red-scale-7: color-mix(in srgb, var(--bd-hue-red) 85%, var(--bd-base-bright)) !important; --display-red-scale-8: color-mix(in srgb, var(--bd-hue-red) 70%, var(--bd-base-bright)) !important;
+  --display-red-scale-9: color-mix(in srgb, var(--bd-hue-red) 55%, var(--bd-base-bright)) !important; --display-red-bgColor-muted: var(--display-red-scale-0) !important; --display-red-bgColor-emphasis: var(--display-red-scale-6) !important;
+  --display-red-borderColor-muted: var(--display-red-scale-2) !important; --display-red-borderColor-emphasis: var(--display-red-scale-5) !important; --display-red-fgColor: var(--display-red-scale-6) !important;
+  --label-red-bgColor-rest: var(--display-red-scale-0) !important; --label-red-bgColor-hover: var(--display-red-scale-1) !important; --label-red-bgColor-active: var(--display-red-scale-2) !important;
+  --label-red-fgColor-rest: var(--display-red-scale-6) !important; --label-red-fgColor-hover: var(--display-red-scale-7) !important; --label-red-fgColor-active: var(--display-red-scale-8) !important;
+  --label-red-borderColor: var(--display-red-scale-2) !important; --data-red-color-emphasis: var(--display-red-scale-5) !important; --data-red-color-muted: var(--display-red-scale-0) !important;
+  --bd-hue-teal: #12ab7f;
+  --display-teal-scale-0: color-mix(in srgb, var(--bd-hue-teal) 14%, var(--bd-ground)) !important; --display-teal-scale-1: color-mix(in srgb, var(--bd-hue-teal) 22%, var(--bd-ground)) !important; --display-teal-scale-2: color-mix(in srgb, var(--bd-hue-teal) 34%, var(--bd-ground)) !important;
+  --display-teal-scale-3: color-mix(in srgb, var(--bd-hue-teal) 46%, var(--bd-ground)) !important; --display-teal-scale-4: color-mix(in srgb, var(--bd-hue-teal) 60%, var(--bd-ground)) !important; --display-teal-scale-5: color-mix(in srgb, var(--bd-hue-teal) 78%, var(--bd-ground)) !important;
+  --display-teal-scale-6: var(--bd-hue-teal) !important; --display-teal-scale-7: color-mix(in srgb, var(--bd-hue-teal) 85%, var(--bd-base-bright)) !important; --display-teal-scale-8: color-mix(in srgb, var(--bd-hue-teal) 70%, var(--bd-base-bright)) !important;
+  --display-teal-scale-9: color-mix(in srgb, var(--bd-hue-teal) 55%, var(--bd-base-bright)) !important; --display-teal-bgColor-muted: var(--display-teal-scale-0) !important; --display-teal-bgColor-emphasis: var(--display-teal-scale-6) !important;
+  --display-teal-borderColor-muted: var(--display-teal-scale-2) !important; --display-teal-borderColor-emphasis: var(--display-teal-scale-5) !important; --display-teal-fgColor: var(--display-teal-scale-6) !important;
+  --label-teal-bgColor-rest: var(--display-teal-scale-0) !important; --label-teal-bgColor-hover: var(--display-teal-scale-1) !important; --label-teal-bgColor-active: var(--display-teal-scale-2) !important;
+  --label-teal-fgColor-rest: var(--display-teal-scale-6) !important; --label-teal-fgColor-hover: var(--display-teal-scale-7) !important; --label-teal-fgColor-active: var(--display-teal-scale-8) !important;
+  --label-teal-borderColor: var(--display-teal-scale-2) !important; --data-teal-color-emphasis: var(--display-teal-scale-5) !important; --data-teal-color-muted: var(--display-teal-scale-0) !important;
+  --bd-hue-yellow: #ffd25c;
+  --display-yellow-scale-0: color-mix(in srgb, var(--bd-hue-yellow) 14%, var(--bd-ground)) !important; --display-yellow-scale-1: color-mix(in srgb, var(--bd-hue-yellow) 22%, var(--bd-ground)) !important; --display-yellow-scale-2: color-mix(in srgb, var(--bd-hue-yellow) 34%, var(--bd-ground)) !important;
+  --display-yellow-scale-3: color-mix(in srgb, var(--bd-hue-yellow) 46%, var(--bd-ground)) !important; --display-yellow-scale-4: color-mix(in srgb, var(--bd-hue-yellow) 60%, var(--bd-ground)) !important; --display-yellow-scale-5: color-mix(in srgb, var(--bd-hue-yellow) 78%, var(--bd-ground)) !important;
+  --display-yellow-scale-6: var(--bd-hue-yellow) !important; --display-yellow-scale-7: color-mix(in srgb, var(--bd-hue-yellow) 85%, var(--bd-base-bright)) !important; --display-yellow-scale-8: color-mix(in srgb, var(--bd-hue-yellow) 70%, var(--bd-base-bright)) !important;
+  --display-yellow-scale-9: color-mix(in srgb, var(--bd-hue-yellow) 55%, var(--bd-base-bright)) !important; --display-yellow-bgColor-muted: var(--display-yellow-scale-0) !important; --display-yellow-bgColor-emphasis: var(--display-yellow-scale-6) !important;
+  --display-yellow-borderColor-muted: var(--display-yellow-scale-2) !important; --display-yellow-borderColor-emphasis: var(--display-yellow-scale-5) !important; --display-yellow-fgColor: var(--display-yellow-scale-6) !important;
+  --label-yellow-bgColor-rest: var(--display-yellow-scale-0) !important; --label-yellow-bgColor-hover: var(--display-yellow-scale-1) !important; --label-yellow-bgColor-active: var(--display-yellow-scale-2) !important;
+  --label-yellow-fgColor-rest: var(--display-yellow-scale-6) !important; --label-yellow-fgColor-hover: var(--display-yellow-scale-7) !important; --label-yellow-fgColor-active: var(--display-yellow-scale-8) !important;
+  --label-yellow-borderColor: var(--display-yellow-scale-2) !important; --data-yellow-color-emphasis: var(--display-yellow-scale-5) !important; --data-yellow-color-muted: var(--display-yellow-scale-0) !important;
+}
+
+/* ------------------------------------------------------------------ 4  The site's other variables */
+
+/* A line here is needed where GitHub's themes differ from each other. What is not listed follows from these: most of
+   the site's variables only point to another one. */
+:scope:not(:has(> body.marketing-stack)), :scope [data-color-mode] {
+  color-scheme: dark !important;
+
+  /* one flat ground, and one for panels */
+  --bgColor-default: var(--bd-ground) !important;      --bgColor-inset: var(--bd-ground) !important;       --bgColor-muted: var(--bd-panel) !important;
+  --bgColor-disabled: var(--bd-panel) !important;      --bgColor-transparent: transparent !important;      --bgColor-black: var(--bd-ground) !important;
+  --bgColor-white: var(--bd-base-bright) !important;   --bgColor-inverse: var(--bd-base-text) !important;  --bgColor-emphasis: var(--bd-base-muted) !important;
+  --card-bgColor: var(--bd-ground) !important;         --dashboard-bgColor: var(--bd-ground) !important;   --page-header-bgColor: var(--bd-ground) !important;
+  --header-bgColor: var(--bd-ground) !important;       --headerSearch-bgColor: var(--bd-ground) !important; --sideNav-bgColor-selected: var(--bd-panel) !important;
+  --timelineBadge-bgColor: var(--bd-panel) !important; --skeletonLoader-bgColor: var(--bd-hair) !important; --progressBar-track-bgColor: var(--bd-hair) !important;
+
+  /* states: a full colour with dark words on it, and a breath of the same colour over the ground */
+  --bgColor-accent-emphasis: var(--bd-blue) !important;                 --bgColor-accent-muted: color-mix(in srgb, var(--bd-prose-link-text) 12%, transparent) !important;
+  --bgColor-attention-emphasis: var(--bd-status-warning) !important;    --bgColor-attention-muted: color-mix(in srgb, var(--bd-status-warning) 14%, transparent) !important;
+  --bgColor-danger-emphasis: var(--bd-status-error) !important;         --bgColor-danger-muted: color-mix(in srgb, var(--bd-status-error) 14%, transparent) !important;
+  --bgColor-done-emphasis: var(--bd-chat-dialog-option-selected) !important; --bgColor-done-muted: color-mix(in srgb, var(--bd-chat-dialog-option-selected) 14%, transparent) !important;
+  --bgColor-neutral-emphasis: var(--bd-base-muted) !important;          --bgColor-neutral-muted: color-mix(in srgb, var(--bd-base-border-focus) 12%, transparent) !important;
+  --bgColor-severe-emphasis: var(--bd-bg-ui-button) !important;         --bgColor-severe-muted: color-mix(in srgb, var(--bd-bg-ui-button) 14%, transparent) !important;
+  --bgColor-sponsors-emphasis: var(--bd-chat-agent-7) !important;       --bgColor-sponsors-muted: color-mix(in srgb, var(--bd-chat-agent-7) 14%, transparent) !important;
+  --bgColor-success-emphasis: var(--bd-status-success) !important;      --bgColor-success-muted: color-mix(in srgb, var(--bd-status-success) 14%, transparent) !important;
+
+  --bgColor-open-emphasis: var(--bgColor-success-emphasis) !important;  --bgColor-open-muted: var(--bgColor-success-muted) !important;        --bgColor-closed-emphasis: var(--bgColor-danger-emphasis) !important;
+  --bgColor-closed-muted: var(--bgColor-danger-muted) !important;       --bgColor-draft-muted: var(--bgColor-neutral-muted) !important;       --progressBar-bgColor-neutral: var(--bgColor-neutral-emphasis) !important;
+
+  /* words */
+  --fgColor-default: var(--bd-base-text) !important;   --fgColor-muted: var(--bd-base-muted) !important;   --fgColor-neutral: var(--bd-base-muted) !important;
+  --fgColor-disabled: var(--bd-base-disabled) !important; --fgColor-onEmphasis: var(--bd-ground) !important; --fgColor-onInverse: var(--bd-ground) !important;
+  --fgColor-black: var(--bd-ground) !important;        --fgColor-white: var(--bd-base-bright) !important;  --fgColor-accent: var(--bd-prose-link-text) !important;
+  --fgColor-attention: var(--bd-status-warning) !important; --fgColor-danger: var(--bd-status-error) !important; --fgColor-success: var(--bd-status-success) !important;
+  --fgColor-done: var(--bd-chat-dialog-option-selected) !important; --fgColor-severe: var(--bd-bg-ui-button) !important; --fgColor-sponsors: var(--bd-chat-agent-7) !important;
+  --fgColor-open: var(--fgColor-success) !important;   --fgColor-closed: var(--fgColor-danger) !important; --fgColor-upsell: var(--fgColor-done) !important;
+  --header-fgColor-default: var(--bd-base-text) !important; --header-fgColor-logo: var(--bd-base-text) !important;
+
+  /* lines */
+  --borderColor-default: var(--bd-line) !important;    --borderColor-muted: var(--bd-hair) !important;     --borderColor-emphasis: var(--bd-edge) !important;
+  --borderColor-neutral-emphasis: var(--bd-edge) !important; --borderColor-disabled: var(--bd-hair) !important; --borderColor-transparent: transparent !important;
+  --borderColor-translucent: color-mix(in srgb, var(--bd-base-border-focus) 25%, transparent) !important;
+  --header-borderColor-divider: var(--bd-line) !important; --headerSearch-borderColor: var(--bd-edge) !important; --selectMenu-borderColor: var(--bd-line) !important;
+  --borderColor-accent-emphasis: var(--bd-blue) !important;             --borderColor-accent-muted: color-mix(in srgb, var(--bd-prose-link-text) 40%, var(--bd-ground)) !important;
+  --borderColor-attention-emphasis: color-mix(in srgb, var(--bd-status-warning) 70%, var(--bd-ground)) !important; --borderColor-attention-muted: color-mix(in srgb, var(--bd-status-warning) 40%, var(--bd-ground)) !important;
+  --borderColor-danger-emphasis: color-mix(in srgb, var(--bd-status-error) 70%, var(--bd-ground)) !important;      --borderColor-danger-muted: color-mix(in srgb, var(--bd-status-error) 40%, var(--bd-ground)) !important;
+  --borderColor-done-emphasis: color-mix(in srgb, var(--bd-chat-dialog-option-selected) 70%, var(--bd-ground)) !important; --borderColor-done-muted: color-mix(in srgb, var(--bd-chat-dialog-option-selected) 40%, var(--bd-ground)) !important;
+  --borderColor-severe-emphasis: color-mix(in srgb, var(--bd-bg-ui-button) 70%, var(--bd-ground)) !important;      --borderColor-severe-muted: color-mix(in srgb, var(--bd-bg-ui-button) 40%, var(--bd-ground)) !important;
+  --borderColor-sponsors-emphasis: color-mix(in srgb, var(--bd-chat-agent-7) 70%, var(--bd-ground)) !important;    --borderColor-sponsors-muted: color-mix(in srgb, var(--bd-chat-agent-7) 40%, var(--bd-ground)) !important;
+  --borderColor-success-emphasis: color-mix(in srgb, var(--bd-status-success) 70%, var(--bd-ground)) !important;   --borderColor-success-muted: color-mix(in srgb, var(--bd-status-success) 40%, var(--bd-ground)) !important;
+
+  --borderColor-open-emphasis: var(--borderColor-success-emphasis) !important; --borderColor-open-muted: var(--borderColor-success-muted) !important; --borderColor-closed-emphasis: var(--borderColor-danger-emphasis) !important;
+  --borderColor-closed-muted: var(--borderColor-danger-muted) !important; --borderColor-neutral-muted: var(--borderColor-muted) !important; --borderColor-draft-muted: var(--borderColor-muted) !important;
+  --avatar-borderColor: var(--borderColor-translucent) !important;
+
+  /* no shadows; what lies over the page has a blue line around it */
+  --shadow-inset: 0 0 0 0 transparent !important;            --shadow-resting-xsmall: 0 0 0 0 transparent !important;    --shadow-resting-small: 0 0 0 0 transparent !important;
+  --shadow-resting-medium: 0 0 0 1px var(--bd-line) !important; --shadow-floating-small: 0 0 0 1px var(--bd-blue) !important; --shadow-floating-medium: 0 0 0 1px var(--bd-blue) !important;
+  --shadow-floating-large: 0 0 0 1px var(--bd-blue) !important; --shadow-floating-xlarge: 0 0 0 1px var(--bd-blue) !important;
+  --overlay-bgColor: var(--bd-ground) !important;            --overlay-borderColor: var(--bd-blue) !important;           --menu-bgColor-active: var(--bd-bg-base-selection) !important;
+  --overlay-backdrop-bgColor: color-mix(in srgb, var(--bd-chat-user-message-border) 70%, transparent) !important;
+  --tooltip-bgColor: var(--bd-ground) !important;            --tooltip-fgColor: var(--bd-base-text) !important;          --selectMenu-bgColor-active: var(--bd-bg-base-selection) !important;
+
+  /* the main button is filled, the others are thin boxes, icons have no box; indigo under the pointer */
+  --button-primary-bgColor-rest: var(--bd-bg-ui-button) !important;     --button-primary-fgColor-rest: var(--bd-ui-button) !important;       --button-primary-iconColor-rest: var(--bd-ui-button) !important;
+  --button-primary-bgColor-hover: color-mix(in srgb, var(--bd-bg-ui-button) 80%, var(--bd-base-bright)) !important;  --button-primary-bgColor-active: color-mix(in srgb, var(--bd-bg-ui-button) 70%, var(--bd-base-bright)) !important;
+  --button-primary-borderColor-rest: transparent !important;            --button-primary-borderColor-disabled: var(--bd-hair) !important;    --button-primary-shadow-selected: 0 0 0 0 transparent !important;
+  --button-primary-bgColor-disabled: transparent !important;            --button-primary-fgColor-disabled: var(--bd-base-disabled) !important;
+  --button-default-bgColor-rest: transparent !important;                --button-default-bgColor-hover: var(--bd-bg-base-selection) !important; --button-default-bgColor-active: var(--bd-bg-base-selection) !important;
+  --button-default-bgColor-selected: var(--bd-bg-base-selection) !important; --button-default-bgColor-disabled: transparent !important;     --button-default-shadow-resting: 0 0 0 0 transparent !important;
+  --button-default-borderColor-rest: var(--bd-edge) !important;         --button-default-borderColor-hover: var(--bd-base-border-focus) !important; --button-default-borderColor-active: var(--bd-base-border-focus) !important;
+  --button-default-borderColor-disabled: var(--bd-hair) !important;
+  --button-danger-bgColor-rest: transparent !important;                 --button-danger-bgColor-hover: var(--bd-status-error) !important;    --button-danger-bgColor-active: color-mix(in srgb, var(--bd-status-error) 80%, var(--bd-base-bright)) !important;
+  --button-danger-fgColor-rest: var(--bd-status-error) !important;      --button-danger-fgColor-hover: var(--bd-ground) !important;          --button-danger-fgColor-active: var(--bd-ground) !important;
+  --button-danger-iconColor-hover: var(--bd-ground) !important;         --button-danger-fgColor-disabled: var(--bd-base-disabled) !important; --button-danger-bgColor-disabled: transparent !important;
+  --button-danger-borderColor-rest: var(--bd-edge) !important;          --button-danger-borderColor-hover: transparent !important;             --button-danger-borderColor-active: transparent !important;
+  --button-danger-shadow-selected: 0 0 0 0 transparent !important;
+  --button-outline-bgColor-rest: transparent !important;                --button-outline-bgColor-hover: var(--bd-bg-base-selection) !important; --button-outline-bgColor-active: var(--bd-bg-base-selection) !important;
+  --button-outline-fgColor-rest: var(--bd-prose-link-text) !important;  --button-outline-fgColor-hover: var(--bd-base-bright) !important;    --button-outline-fgColor-active: var(--bd-base-bright) !important;
+  --button-outline-fgColor-disabled: var(--bd-base-disabled) !important; --button-outline-shadow-selected: 0 0 0 0 transparent !important;   --button-outline-bgColor-disabled: transparent !important;
+  --button-outline-borderColor-hover: var(--bd-base-border-focus) !important;
+  --button-invisible-bgColor-disabled: transparent !important;          --button-invisible-borderColor-disabled: transparent !important;
+  --button-invisible-bgColor-hover: var(--bd-bg-base-selection) !important; --button-invisible-bgColor-active: var(--bd-bg-base-selection) !important; --button-invisible-fgColor-hover: var(--bd-base-bright) !important;
+  --button-invisible-iconColor-rest: var(--bd-quiet) !important;        --button-invisible-iconColor-hover: var(--bd-base-bright) !important;
+  --button-inactive-bgColor: var(--bd-panel) !important;                --button-inactive-fgColor: var(--bd-base-muted) !important;          --button-star-iconColor: var(--bd-chat-mode-auto) !important;
+
+  /* the counters and the keys in them */
+  --counter-borderColor: transparent !important;                        --buttonCounter-default-bgColor-rest: transparent !important;        --buttonCounter-primary-bgColor-rest: transparent !important;
+  --buttonCounter-danger-bgColor-rest: transparent !important;          --buttonCounter-danger-bgColor-hover: transparent !important;        --buttonCounter-danger-bgColor-disabled: transparent !important;
+  --buttonCounter-danger-fgColor-rest: var(--bd-status-error) !important; --buttonCounter-danger-fgColor-hover: var(--bd-ground) !important;  --buttonCounter-danger-fgColor-disabled: var(--bd-base-disabled) !important;
+  --buttonCounter-outline-bgColor-rest: transparent !important;         --buttonCounter-outline-bgColor-hover: transparent !important;       --buttonCounter-outline-bgColor-disabled: transparent !important;
+  --buttonCounter-outline-fgColor-rest: var(--bd-prose-link-text) !important; --buttonCounter-outline-fgColor-hover: var(--bd-base-bright) !important; --buttonCounter-outline-fgColor-disabled: var(--bd-base-disabled) !important;
+  --buttonCounter-invisible-bgColor-rest: transparent !important;
+  --buttonKeybindingHint-default-bgColor-rest: var(--bd-bg-prose-key) !important; --buttonKeybindingHint-inactive-bgColor: var(--bd-bg-prose-key) !important; --buttonKeybindingHint-invisible-borderColor-rest: transparent !important;
+  --buttonKeybindingHint-danger-bgColor-hover: transparent !important;  --buttonKeybindingHint-danger-bgColor-active: transparent !important; --buttonKeybindingHint-danger-borderColor-hover: var(--bd-ground) !important;
+  --buttonKeybindingHint-primary-bgColor-disabled: transparent !important; --buttonKeybindingHint-primary-borderColor-rest: var(--bd-ui-button) !important;
+
+  /* fields, boxes to tick, switches */
+  --control-bgColor-rest: transparent !important;                       --control-bgColor-hover: var(--bd-bg-base-selection) !important;     --control-bgColor-active: var(--bd-bg-base-selection) !important;
+  --control-bgColor-disabled: var(--bd-panel) !important;               --control-bgColor-selected: var(--bd-panel) !important;              --control-fgColor-rest: var(--bd-base-text) !important;
+  --control-fgColor-placeholder: var(--bd-quiet) !important;            --control-iconColor-rest: var(--bd-quiet) !important;                --control-borderColor-rest: var(--bd-edge) !important;
+  --control-borderColor-emphasis: var(--bd-edge) !important;            --control-borderColor-selected: var(--bd-chat-suggestion) !important; --control-danger-fgColor-hover: var(--bd-status-error) !important;
+  --control-borderColor-disabled: var(--bd-hair) !important;            --control-danger-bgColor-hover: var(--bgColor-danger-muted) !important;
+  --control-checked-borderColor-rest: var(--bd-blue) !important;        --control-checked-borderColor-hover: var(--control-checked-bgColor-hover) !important; --control-checked-borderColor-active: var(--control-checked-bgColor-active) !important;
+  --control-danger-bgColor-active: color-mix(in srgb, var(--bd-status-error) 25%, transparent) !important;
+  --control-checked-bgColor-hover: color-mix(in srgb, var(--bd-blue) 80%, var(--bd-base-bright)) !important; --control-checked-bgColor-active: color-mix(in srgb, var(--bd-blue) 70%, var(--bd-base-bright)) !important;
+  --control-checked-fgColor-disabled: var(--bd-ground) !important;
+  --control-transparent-bgColor-rest: transparent !important;           --control-transparent-bgColor-hover: var(--bd-bg-base-selection) !important; --control-transparent-bgColor-active: var(--bd-bg-base-selection) !important;
+  --control-transparent-bgColor-selected: var(--bd-panel) !important;   --control-transparent-bgColor-disabled: transparent !important;
+  --control-transparent-borderColor-rest: transparent !important;       --control-transparent-borderColor-hover: transparent !important;     --control-transparent-borderColor-active: transparent !important;
+  --controlTrack-bgColor-rest: transparent !important;                  --controlTrack-bgColor-hover: var(--bd-bg-base-selection) !important; --controlTrack-bgColor-active: var(--bd-bg-base-selection) !important;
+  --controlTrack-bgColor-disabled: transparent !important;              --controlTrack-borderColor-rest: var(--bd-edge) !important;          --controlTrack-borderColor-disabled: var(--bd-hair) !important;
+  --controlTrack-fgColor-rest: var(--bd-quiet) !important;              --controlTrack-fgColor-disabled: var(--bd-base-disabled) !important;
+  --controlKnob-bgColor-rest: var(--bd-ground) !important;              --controlKnob-bgColor-checked: var(--bd-base-bright) !important;     --controlKnob-borderColor-rest: var(--bd-edge) !important;
+  --focus-outline-color: var(--bd-blue) !important;                     --selection-bgColor: var(--bd-bg-base-selection) !important;
+
+  /* the tab that is open, lists at the side, small things */
+  --underlineNav-borderColor-active: var(--bd-ui-tab-active) !important; --underlineNav-borderColor-hover: var(--bd-line) !important;
+  --treeViewItem-leadingVisual-iconColor-rest: var(--bd-quiet) !important; --topicTag-borderColor: transparent !important;                   --progressBar-track-borderColor: transparent !important;
+  --reactionButton-selected-bgColor-rest: transparent !important;       --reactionButton-selected-bgColor-hover: var(--bd-bg-base-selection) !important; --reactionButton-selected-fgColor-hover: var(--bd-base-bright) !important;
+  --avatar-bgColor: transparent !important;                             --avatar-shadow: 0 0 0 2px var(--bd-ground) !important;
+  --avatarStack-fade-bgColor-default: var(--bd-line) !important;        --avatarStack-fade-bgColor-muted: var(--bd-hair) !important;
+  --highlight-neutral-bgColor: var(--bd-bg-base-match) !important;
+
+  /* the year of contributions, and its two holidays */
+  --contribution-default-bgColor-0: var(--bd-panel) !important;         --contribution-default-borderColor-0: transparent !important;
+  --contribution-default-bgColor-1: color-mix(in srgb, var(--bd-status-success) 28%, var(--bd-ground)) !important; --contribution-default-bgColor-2: color-mix(in srgb, var(--bd-status-success) 50%, var(--bd-ground)) !important;
+  --contribution-default-bgColor-3: color-mix(in srgb, var(--bd-status-success) 74%, var(--bd-ground)) !important; --contribution-default-bgColor-4: var(--bd-status-success) !important;
+  --contribution-halloween-bgColor-1: color-mix(in srgb, var(--bd-bg-ui-button) 30%, var(--bd-ground)) !important; --contribution-halloween-bgColor-2: color-mix(in srgb, var(--bd-bg-ui-button) 60%, var(--bd-ground)) !important;
+  --contribution-halloween-bgColor-3: var(--bd-bg-ui-button) !important; --contribution-halloween-bgColor-4: var(--bd-chat-mode-auto) !important;
+  --contribution-winter-bgColor-1: color-mix(in srgb, var(--bd-chat-brand) 30%, var(--bd-ground)) !important;      --contribution-winter-bgColor-2: color-mix(in srgb, var(--bd-chat-brand) 60%, var(--bd-ground)) !important;
+  --contribution-winter-bgColor-3: var(--bd-chat-brand) !important;     --contribution-winter-bgColor-4: color-mix(in srgb, var(--bd-chat-brand) 45%, var(--bd-base-bright)) !important;
+
+  /* changes in files */
+  --diffBlob-additionLine-bgColor: var(--bd-bg-diff-added) !important;  --diffBlob-additionNum-bgColor: var(--bd-bg-diff-added) !important;  --diffBlob-additionWord-bgColor: var(--bd-bg-diff-added-word) !important;
+  --diffBlob-deletionLine-bgColor: var(--bd-bg-diff-removed) !important; --diffBlob-deletionNum-bgColor: var(--bd-bg-diff-removed) !important; --diffBlob-deletionWord-bgColor: var(--bd-bg-diff-removed-word) !important;
+  --diffBlob-additionLine-fgColor: var(--bd-code-text) !important;      --diffBlob-additionNum-fgColor: var(--bd-base-muted) !important;     --diffBlob-additionWord-fgColor: var(--bd-code-text) !important;
+  --diffBlob-deletionLine-fgColor: var(--bd-code-text) !important;      --diffBlob-deletionNum-fgColor: var(--bd-base-muted) !important;     --diffBlob-deletionWord-fgColor: var(--bd-code-text) !important;
+  --diffBlob-emptyLine-bgColor: var(--bd-panel) !important;             --diffBlob-emptyNum-bgColor: var(--bd-panel) !important;              --diffBlob-expander-iconColor: var(--bd-quiet) !important;
+  --diffBlob-hunkLine-bgColor: var(--bd-panel) !important;              --diffBlob-hunkLine-fgColor: var(--bd-quiet) !important;              --diffBlob-hunkNum-bgColor-rest: var(--bd-panel) !important;
+  --diffBlob-hunkNum-bgColor-hover: var(--bd-bg-base-selection) !important; --diffBlob-hunkNum-fgColor-rest: var(--bd-quiet) !important;       --diffBlob-hunkNum-fgColor-hover: var(--bd-base-bright) !important;
+
+  /* code: more of it in section 8 */
+  --prettylights-syntax-comment: var(--bd-comment) !important;
+  --prettylights-syntax-constant: var(--bd-code-constant-language) !important;       --prettylights-syntax-constantOtherReferenceLink: var(--bd-code-markup-link) !important;
+  --prettylights-syntax-entity: var(--bd-code-function-call) !important;             --prettylights-syntax-entityTag: var(--bd-code-property-key) !important;
+  --prettylights-syntax-keyword: var(--bd-code-keyword) !important;                  --prettylights-syntax-storageModifierImport: var(--bd-code-type) !important;
+  --prettylights-syntax-string: var(--bd-code-string) !important;                    --prettylights-syntax-stringRegexp: var(--bd-code-string-escape) !important;
+  --prettylights-syntax-variable: var(--bd-code-class) !important;                   --prettylights-syntax-bracketHighlighterAngle: var(--bd-code-bracket-angle) !important;
+  --prettylights-syntax-bracketHighlighterUnmatched: var(--bd-invalid) !important;    --prettylights-syntax-invalidIllegal-text: var(--bd-invalid) !important;
+  --prettylights-syntax-carriageReturn-text: var(--bd-ground) !important;            --prettylights-syntax-carriageReturn-bg: var(--bd-status-error) !important;
+  --prettylights-syntax-markup-heading: var(--bd-code-markup-heading) !important;    --prettylights-syntax-markup-bold: var(--bd-code-markup-bold) !important;
+  --prettylights-syntax-markup-italic: var(--bd-code-markup-italic) !important;      --prettylights-syntax-markup-list: var(--bd-code-markup-list) !important;
+  --prettylights-syntax-markup-inserted-text: var(--bd-diff-added-mark) !important;  --prettylights-syntax-markup-inserted-bg: var(--bd-bg-diff-added) !important;
+  --prettylights-syntax-markup-deleted-text: var(--bd-diff-removed-mark) !important; --prettylights-syntax-markup-deleted-bg: var(--bd-bg-diff-removed) !important;
+  --prettylights-syntax-markup-changed-text: var(--bd-vcs-modified) !important;      --prettylights-syntax-markup-changed-bg: var(--bd-panel) !important;
+  --prettylights-syntax-markup-ignored-text: var(--bd-quiet) !important;             --prettylights-syntax-markup-ignored-bg: var(--bd-panel) !important;
+  --prettylights-syntax-metaDiffRange: var(--bd-quiet) !important;                   --prettylights-syntax-sublimeLinterGutterMark: var(--bd-base-muted) !important;
+  --codeMirror-syntax-fgColor-comment: var(--bd-comment) !important;
+  --codeMirror-syntax-fgColor-constant: var(--bd-code-constant-language) !important; --codeMirror-syntax-fgColor-entity: var(--bd-code-function-call) !important;
+  --codeMirror-syntax-fgColor-keyword: var(--bd-code-keyword) !important;            --codeMirror-syntax-fgColor-storage: var(--bd-code-keyword) !important;
+  --codeMirror-syntax-fgColor-string: var(--bd-code-string) !important;              --codeMirror-syntax-fgColor-support: var(--bd-code-function-call) !important;
+  --codeMirror-syntax-fgColor-variable: var(--bd-code-variable) !important;          --codeMirror-activeline-bgColor: var(--bd-bg-base-band) !important;
+  --codeMirror-lineNumber-fgColor: var(--bd-base-muted) !important;                 --codeMirror-cursor-fgColor: var(--bd-base-cursor) !important;
+  --codeMirror-selection-bgColor: var(--bd-bg-base-selection) !important;            --codeMirror-matchingBracket-fgColor: var(--bd-base-bright) !important;
+
+  /* the terminal's colours, for the logs of Actions */
+  --ansi-black: var(--bd-ansi-black) !important;     --ansi-blackBright: var(--bd-ansi-bright-black) !important;     --ansi-gray: var(--bd-ansi-bright-black) !important;
+  --ansi-red: var(--bd-ansi-red) !important;         --ansi-redBright: var(--bd-ansi-bright-red) !important;         --ansi-green: var(--bd-ansi-green) !important;
+  --ansi-greenBright: var(--bd-ansi-bright-green) !important; --ansi-yellow: var(--bd-ansi-yellow) !important;       --ansi-yellowBright: var(--bd-ansi-bright-yellow) !important;
+  --ansi-blue: var(--bd-ansi-blue) !important;       --ansi-blueBright: var(--bd-ansi-bright-blue) !important;       --ansi-magenta: var(--bd-ansi-magenta) !important;
+  --ansi-magentaBright: var(--bd-ansi-bright-magenta) !important; --ansi-cyan: var(--bd-ansi-cyan) !important;       --ansi-cyanBright: var(--bd-ansi-bright-cyan) !important;
+  --ansi-white: var(--bd-ansi-white) !important;     --ansi-whiteBright: var(--bd-ansi-bright-white) !important;
+
+  /* variables that GitHub's own stylesheets set by theme, outside of the themes */
+  --color-workflow-card-bg: var(--bd-panel) !important;                 --color-workflow-card-header-shadow: transparent !important;         --color-bg-discussions-row-emoji-box: var(--bd-panel) !important;
+  --color-notifications-row-bg: var(--bd-panel) !important;             --color-notifications-row-read-bg: var(--bd-ground) !important;      --color-user-mention-fg: var(--bd-shell-prompt-user) !important;
+  --color-text-white: var(--bd-base-bright) !important;                 --color-diff-blob-selected-line-highlight-mix-blend-mode: screen !important;
+  --color-marketing-icon-primary: var(--bd-chat-brand) !important;      --color-marketing-icon-secondary: var(--bd-prose-link-text) !important; --color-mktg-btn-shadow-outline: transparent !important;
+  --color-project-header-bg: var(--bd-ground) !important;               --color-project-sidebar-bg: var(--bd-ground) !important;             --color-project-gradient-in: var(--bd-ground) !important;
+  --color-project-gradient-out: transparent !important;
+  --marketing-navigation-light-image-display: none !important;          --marketing-navigation-dark-image-display: block !important;         --marketing-navigation-theme-card-hover-bg: var(--bd-bg-base-selection) !important;
+  --marketing-navigation-theme-trigger-active-bg: var(--bd-panel) !important;
+
+  /* corners are square: more of it in section 5 */
+  --borderRadius-small: 1px !important;                                 --borderRadius-medium: 2px !important;                               --borderRadius-default: 2px !important;
+  --borderRadius-large: 2px !important;                                 --brand-borderRadius-small: 1px !important;                          --brand-borderRadius-medium: 2px !important;
+  --brand-borderRadius-large: 2px !important;                           --brand-borderRadius-xlarge: 2px !important;
+
+  /* The header of signed-out pages and the large footer (seen under the page "not found") belong to GitHub's second set of
+     variables, the one for its pages about itself. */
+  --base-color-scale-gray-0: var(--bd-base-text) !important;            --base-color-scale-gray-1: var(--bd-base-text) !important;            --base-color-scale-gray-2: var(--bd-base-muted) !important;
+  --base-color-scale-gray-3: var(--bd-base-muted) !important;           --base-color-scale-gray-4: var(--bd-quiet) !important;                --base-color-scale-gray-5: var(--bd-edge) !important;
+  --base-color-scale-gray-6: var(--bd-bg-base-selection) !important;    --base-color-scale-gray-7: var(--bd-bg-base-selection) !important;    --base-color-scale-gray-8: var(--bd-panel) !important;
+  --base-color-scale-gray-9: var(--bd-ground) !important;
+  --brand-color-canvas-default: var(--bd-ground) !important;            --brand-color-canvas-inset: var(--bd-ground) !important;              --brand-color-canvas-muted: var(--bd-ground) !important;
+  --brand-color-canvas-subtle: var(--bd-ground) !important;             --brand-color-canvas-overlay: var(--bd-ground) !important;            --brand-color-canvas-invert: var(--bd-base-text) !important;
+  --brand-color-border-default: var(--bd-line) !important;              --brand-color-border-subtle: var(--bd-line) !important;               --brand-color-border-muted: var(--bd-hair) !important;
+  --brand-color-text-default: var(--bd-base-text) !important;           --brand-color-text-muted: var(--bd-base-muted) !important;            --brand-color-text-onEmphasis: var(--bd-ground) !important;
+  --brand-color-text-emphasized: var(--bd-status-success) !important;   --brand-color-text-link-rest: var(--bd-prose-link-text) !important;   --brand-color-text-link-pressed: var(--bd-prose-link-bare) !important;
+  --brand-color-text-danger: var(--bd-status-error) !important;         --brand-color-accent-primary: var(--bd-status-success) !important;    --brand-color-accent-secondary: var(--bd-chat-mode-auto) !important;
+  --brand-color-success-fg: var(--bd-status-success) !important;        --brand-color-success-emphasis: var(--bd-status-success) !important;  --brand-color-success-muted: var(--bgColor-success-muted) !important;
+  --brand-color-success-subtle: var(--bgColor-success-muted) !important; --brand-color-danger-fg: var(--bd-status-error) !important;          --brand-color-danger-emphasis: var(--bd-status-error) !important;
+  --brand-color-danger-muted: var(--bgColor-danger-muted) !important;   --brand-color-danger-subtle: var(--bgColor-danger-muted) !important;  --brand-color-focus: var(--bd-blue) !important;
+  --brand-color-neutral-emphasisPlus: var(--bd-ground) !important;      --brand-Tooltip-color-default: var(--bd-base-text) !important;
+  --brand-color-neutral-emphasis: var(--bd-base-muted) !important;      --brand-color-neutral-muted: var(--bd-line) !important;
+  --brand-color-neutral-subtle: var(--bd-hair) !important;
+  --brand-button-primary-bgColor-rest: var(--bd-bg-ui-button) !important; --brand-button-primary-bgColor-hover: var(--button-primary-bgColor-hover) !important; --brand-button-primary-bgColor-active: var(--button-primary-bgColor-active) !important;
+  --brand-button-primary-fgColor-rest: var(--bd-ui-button) !important;  --brand-button-primary-borderColor-active: transparent !important;    --brand-button-primary-bgColor-disabled: transparent !important;
+  --brand-button-primary-fgColor-disabled: var(--bd-base-disabled) !important;
+  --brand-button-secondary-bgColor-rest: transparent !important;        --brand-button-secondary-bgColor-hover: var(--bd-bg-base-selection) !important; --brand-button-secondary-bgColor-active: var(--bd-bg-base-selection) !important;
+  --brand-button-secondary-borderColor-rest: var(--bd-edge) !important; --brand-button-secondary-borderColor-hover: var(--bd-base-border-focus) !important; --brand-button-secondary-borderColor-active: var(--bd-base-border-focus) !important;
+  --brand-button-secondary-fgColor-disabled: var(--bd-base-disabled) !important;
+  --brand-button-subtle-bgColor-rest: transparent !important;           --brand-button-subtle-bgColor-hover: var(--bd-bg-base-selection) !important; --brand-button-subtle-bgColor-active: var(--bd-bg-base-selection) !important;
+  --brand-button-subtle-borderColor-rest: var(--bd-edge) !important;    --brand-button-subtle-borderColor-hover: var(--bd-base-border-focus) !important; --brand-button-subtle-borderColor-active: var(--bd-base-border-focus) !important;
+  --brand-button-subtle-fgColor-disabled: var(--bd-base-disabled) !important;
+  --brand-control-color-border-default: var(--bd-edge) !important;      --brand-control-color-border-disabled: var(--bd-hair) !important;     --brand-control-color-canvas-disabled: var(--bd-panel) !important;
+  --brand-control-color-fg-disabled: var(--bd-base-disabled) !important; --brand-control-color-focus: var(--bd-blue) !important;
+}
+
+/* ------------------------------------------------------------------ 5  Around the page */
+
+/* the blue line around the window */
+body::after { content: "" !important; display: block !important; position: fixed !important; inset: 0 !important; z-index: 2147483646 !important; border: 1px solid var(--bd-blue) !important; pointer-events: none !important; }
+
+/* corners are square; only pictures of people, dots and switches are round */
+.btn, .btn-octicon, .form-control, .form-select, .Label, .State, .IssueLabel, .hx_IssueLabel, .Counter, .topic-tag, .branch-name, .filter-item, .signed-commit-badge, .user-status-circle-badge, .pagination > a, .pagination > span, .pagination > em,
+a[class*="opicLabel__"], .social-reaction-summary-item, .diffstat-block-added, .diffstat-block-deleted, .diffstat-block-neutral, .Toast, .suggester, .SelectMenu-modal,
+[data-component]:is([data-component="Label"], [data-component="StateLabel"], [data-component="CounterLabel"], [data-component="TopicTag"], [data-component="IssueLabelToken"], [data-component="Token"]),
+[class*="prc-Token-"], [class*="RepositoryPill__"], .SelectMenu-tab, .subnav-item, button[class*="reactionToggleButton__"], button[class*="ReactionViewerAnchorButton__"], [class*="Button-module__Button__"] { border-radius: 2px !important; }
+[class*="prc-DataTable-Table-"] { --table-border-radius: 2px !important; }
+
+.State { box-shadow: none !important; }
+
+/* titles are blue, also where they are links; the titles in a list of issues, runs or commits stay cream */
+h1, h2, h3, h4, h5, h6 { color: var(--bd-chat-brand); }
+h1, h2, .f1 > a.Link--primary:only-child { --fgColor-default: var(--bd-chat-brand) !important; }
+.markdown-title, [data-testid="issue-listitem-title-link"], h2 .Link--primary.markdown-title { --fgColor-default: var(--bd-base-text) !important; }
+h1 .markdown-title, h1 [data-testid="issue-title"], a.js-issue-title { --fgColor-default: var(--bd-chat-brand) !important; }
+.timeline-comment-header h1, .timeline-comment-header h2, .timeline-comment-header h3, .timeline-comment-header h4 { color: inherit !important; }  /* "somebody commented" is a heading only for screen readers */
+
+/* the page or the part that is open is turquoise in lists, and a tab is green */
+:is(a, li)[aria-current]:not([aria-current="false"]), li[data-active="true"] > a, .ActionList-item--navActive .ActionList-content, .SideNav-item.selected, .menu-item.selected, .filter-item.selected, .pagination .current {
+  --control-fgColor-rest: var(--bd-chat-suggestion) !important; --fgColor-default: var(--bd-chat-suggestion) !important; color: var(--bd-chat-suggestion) !important;
+}
+[aria-current]:not([aria-current="false"]):is([data-component="UnderlineNav.Item"], [class*="prc-components-UnderlineItem-"], [class*="TabNavLink__"], .UnderlineNav-item, .tabnav-tab, [role="tab"]),
+[aria-selected="true"]:is([role="tab"], .UnderlineNav-item, .tabnav-tab), .UnderlineNav-item.selected, .tabnav-tab.selected, a.subnav-link.selected { --fgColor-default: var(--bd-ui-tab-active) !important; color: var(--bd-ui-tab-active) !important; }
+.filter-item:is(.selected, [aria-current="page"], [aria-current="true"]), .pagination .current, .pagination [aria-current="page"], [data-component="Pagination.Page"][aria-current] { --fgColor-onEmphasis: var(--bd-chat-suggestion) !important; background: none !important; box-shadow: inset 0 0 0 1px var(--bd-chat-suggestion) !important; }
+/* an older switch with two or three sides, each in a frame of its own */
+.subnav-item:is(.selected, [aria-current="page"], [aria-current="true"], [aria-selected="true"]), [class*="prc-SubNav-Link-"][data-selected="true"] { --fgColor-onEmphasis: var(--bd-chat-suggestion) !important; border-color: currentColor !important; background: none !important; }
+
+/* the tabs of "Explore": the site gives the line under the open one a fixed blue; in a narrow window the first one has no line */
+.subnav-link.selected:not(.subnav-primary) { border-bottom-color: currentColor !important; }
+@media (width >= 768px) { .subnav-primary.selected { border-bottom-color: currentColor !important; } }
+
+/* the line under the tabs of a README is that of its box, which goes on where the tabs end */
+nav[aria-label="Repository files"] { box-shadow: none !important; }
+
+/* rows of a list are parted by the thinnest line */
+.react-directory-row td, .Box-row { border-color: var(--bd-hair) !important; }
+
+/* ------------------------------------------------------------------ 6  The same colour for the same kind of thing */
+
+/* dates and times */
+relative-time, time, local-time, time-ago, [data-testid="commit-group-title"], .TimelineItem-body > h3.f5.color-fg-muted, [class*="footerItem__"] [data-inline="true"][title] { color: var(--bd-prose-date) !important; }
+
+/* numbers that stand for themselves: counters without a box, how long a run took, and in every list the stars, forks and
+   comments beside their icon */
+.Counter, [data-component="CounterLabel"] { background: none !important; color: var(--bd-prose-number) !important; }
+[class*="socialStat__"] strong, a:is([href$="/branches"], [href$="/tags"], [href$="/stargazers"], [href$="/forks"], [href$="/watchers"]) strong, a:is([href*="?tab=follow"], [href$="/followers"]) .text-bold, [class*="languageLink__"] > span:last-child,
+.js-discussion-reaction-group-count, .social-reaction-summary-item, [class*="reactionToggleButton__"] [data-component="text"], .js-upvote-button > span, a[class*="stargazersLink__"] > span,
+.pinned-item-meta, .f6 > span:not(.float-sm-right):has(> .octicon-star), .f6 > a.Link--muted:is([href$="/stargazers"], [href$="/forks"], [href$="/issues"], [href$="/pulls"]),
+a[aria-label*=" comment"]:has(> svg), div > a.Link--muted[href$="#comments"], [class*="commentCountText__"], [class*="CountLabel__"], [class*="metadata__"][class*="secondary__"], [class*="metadata__"][class*="secondary__"] :is(a > span, [data-component="text"]),
+.octicon-stopwatch + span, a[href$="/usage"].h4, a[href="#artifacts"].h4, .file-info .diffstat { color: var(--bd-prose-number) !important; }
+.pinned-item-meta svg, .js-upvote-button svg, .f6 > span > .octicon-star, .f6 > a.Link--muted > svg, a:is([aria-label*=" comment"], [href$="#comments"]) > svg, [class*="metadata__"][class*="secondary__"] > svg:not(.fgColor-open, .fgColor-closed, .fgColor-done, .fgColor-draft) { color: var(--bd-quiet) !important; }
+/* "#123" behind the title of a page: the same colour, a little quieter, or it would be louder than the title */
+h1 .markdown-title + .color-fg-muted, .gh-header-number, .gh-header-title .f1-light, [class*="titleSuffix__"] > span, a[href="#top"] + span.fgColor-muted, [class*="issueNumberText__"], [class*="issueNumberLink__"] { color: color-mix(in srgb, var(--bd-prose-number) 60%, var(--bd-base-muted)) !important; }
+/* in a filled button they have the ink of its words */
+:is(.btn-primary, .Button--primary, [data-variant="primary"]) .Counter, :is(.btn-primary, .Button--primary, [data-variant="primary"]) [data-component="CounterLabel"] { color: inherit !important; }
+
+/* folders and files */
+.icon-directory, .octicon-file-directory-fill, .octicon-file-directory, .octicon-file-directory-open-fill,
+.icon-directory ~ div .react-directory-truncate > a, .icon-directory ~ div .react-directory-truncate > a *, [data-testid="breadcrumbs"] a, [data-testid="breadcrumbs-filename"] h1:not(:last-child),
+[aria-label^="File"] [role="treeitem"][aria-expanded] > .PRIVATE_TreeView-item-container .PRIVATE_TreeView-item-content-text, file-tree button .ActionList-item-label { color: var(--bd-shell-file-directory) !important; }
+.react-directory-truncate > a, [data-testid="breadcrumbs-filename"] h1:last-child, .gist-blob-name, .file-info .Truncate-text, .file-info > a, a[href^="#diff-"] code, .js-file-header .Link--primary, .TimelineItem a.text-mono.Link--primary,
+a[href*="/releases/download/"] .text-bold, h2 > a[href$="/workflow"], .hx_ActionList-item-label, [aria-label^="File"] [role="treeitem"]:not([aria-expanded]) > .PRIVATE_TreeView-item-container .PRIVATE_TreeView-item-content-text { color: var(--bd-prose-path) !important; }
+[role="treeitem"][aria-current="true"]:not([aria-expanded]) > .PRIVATE_TreeView-item-container .PRIVATE_TreeView-item-content-text { color: var(--bd-chat-suggestion) !important; }
+.PRIVATE_TreeView-item-content-text a { color: inherit !important; }
+
+/* commits: the short row of signs that names one */
+.sha, .sha-block, .commit-tease-sha, .commit-link tt, a[data-hovercard-type="commit"] code, [data-testid="latest-commit-details"] a[data-hovercard-type="commit"], h1 > .text-mono, pre > a[data-hovercard-type="commit"], pre > a[data-hovercard-type="commit"] + .fgColor-default,
+.TimelineItem code > a.Link--secondary:not(.markdown-title), .TimelineItem a:not(.markdown-title) > code, a.text-mono[href*="/commit/"], .select-menu-item code, .Button[href*="/commits/"] > .Button-content > .color-fg-muted, a[class*="repoNameLink__"][href*="/commit/"], a[class*="commitHashLink__"] { background: none !important; color: var(--bd-code-constant-user) !important; }
+
+/* the older badge of a signed commit gets the edge that the newer one has: the colour of its words */
+.signed-commit-badge.verified, .signed-commit-badge.unverified { border-color: currentColor !important; }
+
+/* branches and the tags of versions */
+.commit-ref, .commit-ref a, .commit-ref a span, .branch-name, [data-component="BranchName"], .ref-selector-button-text-container, summary.branch [data-menu-button], a.Link--muted[href*="/tree/"], a.Link--muted[href*="/tree/"] svg { background-color: transparent !important; color: var(--bd-shell-prompt-branch) !important; }
+
+/* people, and the owner of a project */
+a:is([data-hovercard-type="user"], [data-hovercard-type="organization"], [data-hovercard-type="copilot"], [href^="/apps/"], [href^="https://github.com/apps/"]), .TimelineItem-body span.Link--primary.text-bold, .js-comment-edit-history-menu .text-bold, .js-toggle-outdated-comments strong, [data-testid="author-filter-link"], [style*="--author-font-color"], .assignee, .user-mention, .team-mention, .vcard-username,
+nav > ol > li:first-child:not(:last-child) > a[class*="contextCrumb__"], .AppHeader-context-item[data-hovercard-type="owner"] { color: var(--bd-shell-prompt-user) !important; }
+
+/* labels: the subjects of a project. The labels of issues keep the hue that the project gave them, in the form for dark pages (section 12). */
+[data-component="TopicTag"], .topic-tag, a[class*="opicLabel__"] { background-color: color-mix(in srgb, var(--bd-prose-label) 10%, transparent) !important; color: var(--bd-prose-label) !important; }
+[data-component="TopicTag"]:hover, .topic-tag:hover, a[class*="opicLabel__"]:hover { background-color: var(--bd-bg-base-selection) !important; color: var(--bd-base-bright) !important; }
+
+/* what stands beside: a commit's title in the list of files; the pages of a wiki are a list like others, not titles */
+.react-directory-commit-message { color: var(--bd-base-muted) !important; }
+.react-directory-commit-message :is(code, code a) { color: color-mix(in srgb, var(--bd-prose-code-inline) 65%, var(--bd-base-muted)) !important; }
+#wiki-pages-box .Box-row a.text-bold { --fgColor-accent: var(--bd-base-text) !important; color: var(--bd-base-text) !important; }
+
+/* a person's year: the drawing of what kind of work it was has the green of the squares above it */
+.js-highlight-blob { fill: var(--bd-status-success) !important; stroke: var(--bd-status-success) !important; }
+.activity-overview-point { fill: var(--bd-ground) !important; }
+.js-profile-timeline-year-list ~ * .Progress-item, .contribution-activity .Progress-item { background-color: var(--bd-status-success) !important; }
+[class*="achievement-tier-label--"] { background-color: transparent !important; border-color: var(--bd-edge) !important; color: var(--bd-base-text) !important; }
+.achievement-tier-label--bronze { color: var(--bd-command-name) !important; }
+.achievement-tier-label--gold { color: var(--bd-prose-path) !important; }
+
+/* ------------------------------------------------------------------ 7  Reading */
+
+/* README files, comments, releases, wiki pages, discussions. Distances are GitHub's; colours, headings and marks are those
+   of an answer in the terminal. */
+.markdown-body { color: var(--bd-prose-text) !important; }
+
+/* headings are as large as the text and stand out by their colours */
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--bd-title) !important; --fgColor-default: var(--bd-title) !important;
+  padding-bottom: 0 !important; border-bottom: 0 !important; font-size: 1em !important; line-height: 1.5 !important; font-weight: 700 !important;
+}
+.markdown-body h1 { --bd-title: var(--bd-prose-heading-1); font-size: var(--bd-first-title) !important; font-style: italic !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 4px !important; }
+.markdown-body h2 { --bd-title: var(--bd-prose-heading-2); }
+.markdown-body h3 { --bd-title: var(--bd-prose-heading-3); }
+.markdown-body h4 { --bd-title: var(--bd-prose-heading-4); }
+.markdown-body h5 { --bd-title: var(--bd-prose-heading-5); font-weight: 400 !important; }
+.markdown-body h6 { --bd-title: var(--bd-prose-heading-6); }
+
+.markdown-body :is(strong, b) { color: var(--bd-prose-strong) !important; font-weight: 700 !important; }
+.markdown-body :is(em, i) { color: var(--bd-prose-emphasis) !important; }
+.markdown-body :is(em, i) :is(strong, b), .markdown-body :is(strong, b) :is(em, i) { color: var(--bd-prose-strong-emphasis) !important; }
+.markdown-body :is(del, s) { color: var(--bd-prose-strike) !important; }
+.markdown-body dt { color: var(--bd-prose-label) !important; font-style: normal !important; font-weight: 700 !important; }
+
+/* code words have a colour of their own and no box, also in the titles of issues and commits; keys look like keys */
+:is(.markdown-body, .markdown-title, h1, h2, h3, h4, bdi, .protip, [data-testid="issue-listitem-title-link"]) code:not(.diff-text, .diff-line-number > *, pre *, a[data-hovercard-type="commit"] *, a[href^="#diff-"] *), .markdown-body tt:not(pre *) { padding: 0 !important; border: 0 !important; background: none !important; color: var(--bd-prose-code-inline) !important; }
+.markdown-body kbd { padding: 0 .4em !important; border: 0 !important; border-radius: 2px !important; background: var(--bd-bg-prose-key) !important; box-shadow: none !important; color: var(--bd-prose-key) !important; font-weight: 700 !important; }
+
+/* lists: red hyphens and numbers */
+.markdown-body ul:where(:not([class]), .contains-task-list) { list-style-type: "- " !important; }
+.markdown-body li::marker { color: var(--bd-prose-list-bullet) !important; font-family: var(--bd-interface); font-weight: 700; font-style: normal; }
+.markdown-body ol > li::marker { color: var(--bd-prose-list-number) !important; }
+
+/* tasks: an orange circle, and a green tick when done */
+.markdown-body .task-list-item-checkbox { appearance: none !important; width: 1em !important; height: auto !important; border: 0 !important; background: none !important; opacity: 1 !important; vertical-align: baseline !important; }
+.markdown-body .task-list-item-checkbox::before { content: "○" / ""; color: var(--bd-prose-task-open); font: 400 1em / 1 var(--bd-mono); }
+.markdown-body .task-list-item-checkbox:checked::before { content: "✓" / ""; color: var(--bd-prose-task-done); }
+
+/* tables: a full grid of thin grey lines, heads in ice blue */
+.markdown-body table tr { background: none !important; border-top-color: var(--bd-prose-table-border) !important; }
+.markdown-body table :is(th, td) { padding: .25rem .75rem !important; border: 1px solid var(--bd-prose-table-border) !important; }
+.markdown-body table th { color: var(--bd-prose-table-header) !important; font-weight: 700 !important; }
+
+/* quotes, rules, links */
+.markdown-body blockquote { padding-inline: 1em !important; border-inline-start: 3px solid var(--bd-prose-quote-bar) !important; color: var(--bd-prose-quote-text) !important; font-style: italic; }
+.markdown-body hr { height: 0 !important; border: 0 !important; border-top: 1px solid var(--bd-prose-rule) !important; background: none !important; }
+.markdown-body a[href]:not(.anchor, .btn, .Button, [data-component="Button"]) { text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px !important; }
+.markdown-body a[href]:has(> img:only-child, > picture:only-child) { text-decoration: none !important; }   /* a badge */
+
+/* inside of these, words keep the colour of the whole */
+.markdown-body :is(h1, h2, h3, h4, h5, h6, th, a, blockquote) :is(strong, b, em, i) { color: inherit !important; }
+.markdown-body :is(h1, h2, h3, h4, h5, h6) > a[href]:not(.anchor) { color: inherit !important; }
+
+/* a block of code: the page's ground, a thin grey line around */
+.markdown-body :is(.highlight, .snippet-clipboard-content), .markdown-body pre { border: 1px solid var(--bd-prose-code-block-border) !important; border-radius: 0 !important; background: none !important; color: var(--bd-code-text) !important; }
+.markdown-body :is(.highlight, .snippet-clipboard-content) :is(pre, .highlight) { border: 0 !important; }
+
+/* GitHub's five kinds of alerts, and the bar at their side */
+.markdown-alert { border-inline-start: 3px solid var(--bd-alert) !important; }
+.markdown-alert .markdown-alert-title { color: var(--bd-alert) !important; font-weight: 700 !important; }
+.markdown-alert-note { --bd-alert: var(--bd-status-info); }
+.markdown-alert-tip { --bd-alert: var(--bd-status-success); }
+.markdown-alert-important { --bd-alert: var(--bd-chat-dialog-option-selected); }
+.markdown-alert-warning { --bd-alert: var(--bd-status-warning); }
+.markdown-alert-caution { --bd-alert: var(--bd-status-error); }
+
+.markdown-body .footnotes { border-top-color: var(--bd-prose-rule) !important; }
+.markdown-body .absent { color: var(--bd-status-error) !important; }
+
+/* ------------------------------------------------------------------ 8  Code and diffs */
+
+/* The words have the colours of berkeDark's VS Code theme. GitHub marks them with short names (pl-k is a keyword) and takes
+   the colours of the common ones from the variables of section 4; a few that a long file has by the thousand are in section 13.
+   GitHub does not tell a definition from a call, nor a number from a constant, so those two pairs share a colour here. */
+.pl-e { color: var(--bd-attribute) !important; }
+.pl-cce { color: var(--bd-code-string-escape) !important; font-weight: 400 !important; }
+.pl-s .pl-v { color: var(--bd-command-variable) !important; }
+.pl-sr, .pl-sr span { color: var(--bd-regex) !important; }
+.pl-ii { background: none !important; text-decoration: underline; }
+
+/* In the blocks of code of a text the language is known: commands and their variables, the tags of HTML. */
+.highlight-source-shell .pl-c1 { color: var(--bd-command-name) !important; }
+.highlight-source-shell .pl-smi { color: var(--bd-command-variable) !important; }
+.highlight-source-shell .pl-en { color: var(--bd-code-function-definition) !important; }
+.highlight-text-html-basic .pl-ent, .highlight-text-html-erb .pl-ent, .highlight-text-html-vue .pl-ent, .highlight-text-xml .pl-ent, .highlight-text-xml-svg .pl-ent { color: var(--bd-tag) !important; }
+
+/* lines that a link points to, or that are chosen: the wine band of the line in the editor, an orange edge */
+.line-highlight { opacity: 1 !important; background: var(--bd-bg-base-band) !important; box-shadow: inset 2px 0 0 var(--bd-base-cursor) !important; }
+[class*="LineHighlight__"], .react-csv-row--highlighted .react-csv-cell { background: var(--bd-bg-base-band) !important; }
+.blob-code-inner.highlighted, .blob-code-inner .highlighted { background: var(--bd-bg-base-band) !important; box-shadow: inset 2px 0 0 var(--bd-base-cursor) !important; }
+/* In a list of changes the wine would say "removed". The older one lays a breath of orange over the line, green and red
+   stay to be seen; the newer one does the same here. */
+[data-selected="true"]:is(.diff-text-cell, .diff-line-number, .new-diff-line-number)::after { content: ""; position: absolute; inset: 0; background: var(--bgColor-attention-muted); pointer-events: none; }
+
+/* what a search has found, and the same word elsewhere in the file; in a menu the site only makes the found letters bold */
+mark:not(.bgColor-transparent), [class*="focusedHighlight__"], [class*="focusedResultStyles__"] { background: var(--bd-bg-base-match) !important; color: inherit !important; }
+[class*="unfocusedHighlight__"], .pl-token:hover, .pl-token.active { background: var(--bd-bg-base-match-other) !important; }
+
+/* Changes: calm green and red grounds under the whole line, stronger ones under the changed words (both in section 4),
+   bright signs (section 13), and a panel where lines are left out. */
+.blob-code-hunk, .diff-hunk-cell, .diff-text-cell.hunk { background-color: var(--bd-panel) !important; color: var(--bd-quiet) !important; }
+
+/* The site gives all changed words one colour. Here they keep the colours of the code, or that of the string or comment
+   they stand in; the stronger ground is enough to find them. */
+:where(.blob-code-inner, .diff-text) .x:not([class*="pl-"]) { color: inherit !important; }
+.pl-k.x { color: var(--bd-code-keyword) !important; }
+.pl-en.x { color: var(--bd-code-function-call) !important; }
+.pl-c1.x { color: var(--bd-code-constant-language) !important; }
+.pl-s.x, .pl-pds.x { color: var(--bd-code-string) !important; }
+.pl-smi.x { color: var(--bd-code-type) !important; }
+.pl-ent.x { color: var(--bd-code-property-key) !important; }
+.pl-mi.x { color: var(--bd-code-markup-italic) !important; }
+/* The dark ones of these colours are mixed with white on the green and red grounds, just enough to be read: a little in a
+   changed line, more on a changed word. */
+.blob-code-addition, .blob-code-deletion, .diff-text.addition, .diff-text.deletion {
+  --bd-regex: color-mix(in srgb, var(--bd-code-string-regex) 64%, var(--bd-base-bright));
+  --color-prettylights-syntax-comment: color-mix(in srgb, var(--bd-code-comment) 75%, var(--bd-base-bright));
+  --color-prettylights-syntax-markup-heading: color-mix(in srgb, var(--bd-code-markup-heading) 88%, var(--bd-base-bright));
+  --color-prettylights-syntax-markup-list: color-mix(in srgb, var(--bd-code-markup-list) 66%, var(--bd-base-bright));
+  --color-prettylights-syntax-meta-diff-range: color-mix(in srgb, var(--bd-quiet) 85%, var(--bd-base-bright));
+  --color-prettylights-syntax-invalid-illegal-text: color-mix(in srgb, var(--bd-code-invalid) 68%, var(--bd-base-bright));
+  --color-prettylights-syntax-brackethighlighter-unmatched: var(--color-prettylights-syntax-invalid-illegal-text);
+}
+.pl-c.x { color: color-mix(in srgb, var(--bd-code-comment) 50%, var(--bd-base-bright)) !important; }
+.pl-v.x { color: color-mix(in srgb, var(--bd-code-class) 70%, var(--bd-base-bright)) !important; }
+.pl-e.x { color: color-mix(in srgb, var(--bd-code-attribute) 35%, var(--bd-base-bright)) !important; }
+.pl-sr.x { color: color-mix(in srgb, var(--bd-code-string-regex) 40%, var(--bd-base-bright)) !important; }
+.pl-mh.x { color: color-mix(in srgb, var(--bd-code-markup-heading) 55%, var(--bd-base-bright)) !important; }
+.pl-mb.x { color: color-mix(in srgb, var(--bd-code-markup-bold) 58%, var(--bd-base-bright)) !important; }
+.pl-ml.x { color: color-mix(in srgb, var(--bd-code-markup-list) 38%, var(--bd-base-bright)) !important; }
+/* a changed part of such a word: "currentColor" is the colour of the whole word */
+:is(.pl-c, .pl-v, .pl-smw, .pl-e, .pl-sr, .pl-mh, .pl-ms, .pl-mb, .pl-ml, .pl-md, .pl-mi2, .pl-mdr, .pl-ba, .pl-ii, .pl-bu, .pl-sg) .x { color: color-mix(in srgb, currentColor 55%, var(--bd-base-bright)) !important; }
+.pl-cce.x, .pl-cce .x:not([class*="pl-"]) { color: color-mix(in srgb, var(--bd-code-string-escape) 45%, var(--bd-base-bright)) !important; }
+
+/* ------------------------------------------------------------------ 9  What you type */
+
+/* Green and slanted, as in the terminal; the hint before it is grey and upright. A field that marks its words draws them
+   a second time over the field itself, whose own words then have no colour: so the colour is given to the site's variables,
+   and the slant to all of these layers, or the cursor would not stand where the words are. The editor for files has the
+   colours of the code. */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="image"], [type="button"], [type="submit"], [type="reset"], [readonly]), textarea:not([readonly], [aria-readonly="true"], [class*="Textarea__"]),
+.QueryBuilder-StyledInputContent, .QueryBuilder-Sizer, .styled-input-content, div[class*="inputOverlay__"] {
+  --fgColor-default: var(--bd-chat-user-input-text) !important; --fgColor-muted: var(--bd-chat-user-input-text) !important; --control-fgColor-rest: var(--bd-chat-user-input-text) !important;
+  color: var(--bd-chat-user-input-text); font-style: italic !important; caret-color: var(--bd-base-cursor) !important;
+}
+/* the newer fields take the colour of the words around them, which would win over the line above */
+:is(input[class*="prc-components-Input-"], textarea[class*="prc-Textarea-"]):not(:disabled, [readonly]) { color: var(--bd-chat-user-input-text) !important; }
+/* the words of a search that is already done, in the box at the top: only the name of the box tells them from its hint */
+button[aria-label$="type / to search"]:not([aria-label^="Search or jump"]) span[class^="label__"] { color: var(--bd-chat-user-input-text) !important; font-style: italic !important; }
+::placeholder { color: var(--bd-quiet) !important; font-style: normal !important; opacity: 1; }
+@supports (caret-shape: block) { ::placeholder { text-indent: 1ch !important; } }   /* the hint begins behind the block of the cursor, which would hide its first letter */
+:is(.QueryBuilder, .styled-input-content) [data-type="filter-value"], .QueryBuilder .qb-filter-value, div[class*="inputOverlay__"] > span[class*="filterValue__"] { background: none !important; color: var(--bd-shell-file-link) !important; }
+input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill { -webkit-text-fill-color: var(--bd-chat-user-input-text) !important; box-shadow: inset 0 0 0 99px var(--bd-ground) !important; }
+
+/* ------------------------------------------------------------------ 10  Buttons, menus, dialogs, notices */
+
+/* Most of this is in the variables of section 4. Here is what they do not reach. What is pressed or chosen is turquoise
+   with a thin ring. */
+button[aria-pressed="true"], .btn[aria-pressed="true"], [data-component="SegmentedControl"] [aria-current="true"], [data-component="SegmentedControl"] [data-selected] > button, .SegmentedControl-item--selected .Button { --control-fgColor-rest: var(--bd-chat-suggestion) !important; --button-default-fgColor-rest: var(--bd-chat-suggestion) !important; --fgColor-muted: var(--bd-chat-suggestion) !important; color: var(--bd-chat-suggestion) !important; }
+.SegmentedControl { box-shadow: inset 0 0 0 1px var(--bd-line) !important; }   /* the older switches have no frame of their own */
+[data-component="IconButton"][aria-expanded="true"]:not(:hover, [aria-haspopup]) { background-color: transparent !important; }
+[data-component="IconButton"][data-variant="invisible"]:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--button-invisible-bgColor-hover) !important; }
+
+/* a button or a field about which the site says nothing would have the grey of the browser */
+button, input, select, textarea { background-color: transparent; border-color: var(--bd-edge); color: var(--bd-base-text); }
+
+/* a filled button with a second one for its menu: a gap between them */
+:is([class*="prc-ButtonGroup-ButtonGroup-"], .ButtonGroup) > * + * > :is([data-variant="primary"], .Button--primary) { border-inline-start-color: var(--bd-ground) !important; }
+
+/* what has the keys: a blue ring, everywhere */
+:focus-visible { outline-color: var(--bd-blue) !important; }
+
+/* menus and lists to choose from: the entry under the pointer or the keys is lavender on indigo */
+[role="menu"], [role="listbox"], .select-menu-list, .suggester, .autocomplete-results { --bgColor-accent-emphasis: var(--bd-bg-base-selection) !important; --fgColor-onEmphasis: var(--bd-chat-dialog-option-selected) !important; }
+[role="menuitemradio"][aria-checked="true"] { --control-fgColor-rest: var(--bd-chat-suggestion) !important; --fgColor-default: var(--bd-chat-suggestion) !important; }
+[role="menuitemradio"][aria-checked="true"] .octicon-check { color: var(--bd-chat-suggestion) !important; fill: currentColor !important; }
+[role^="menuitem"]:is(:hover, :focus-visible, [data-is-active-descendant], .navigation-focus):not([aria-disabled="true"], [data-variant="danger"]), [role="option"]:is(:hover, :focus-visible, [data-is-active-descendant], .navigation-focus):not([aria-disabled="true"], [data-variant="danger"]) { --control-fgColor-rest: var(--bd-chat-dialog-option-selected) !important; --fgColor-default: var(--bd-chat-dialog-option-selected) !important; }
+
+/* dialogs: a blue frame, a white title. The panel at the side of a project's board is one too, but it shows a whole issue, which
+   looks as it does on its own page. */
+:is(dialog, [role="dialog"], .Overlay, .Box--overlay) h1:not(.markdown-body *, [data-testid="side-panel-content"] *), :is(dialog, [role="dialog"], .Overlay, .Box--overlay) h2:not(.markdown-body *, [data-testid="side-panel-content"] *), :is(dialog, [role="dialog"], .Overlay, .Box--overlay) h3:not(.markdown-body *, [data-testid="side-panel-content"] *) { --fgColor-default: var(--bd-chat-dialog-title) !important; color: var(--bd-chat-dialog-title) !important; }
+.Popover-message, .Box--overlay, .select-menu-modal, .SelectMenu-modal, .dropdown-menu, .suggester, .autocomplete-results { border: 1px solid var(--bd-blue) !important; box-shadow: none !important; }
+:is(.Popover-message, .dropdown-menu)::before { --borderColor-default: var(--bd-blue) !important; }   /* the arrow, on whichever side it is */
+[data-component="Dialog"] { border-color: transparent !important; box-shadow: var(--shadow-floating-small) !important; }
+
+/* Hints that appear beside the pointer: the page's ground in a blue ring. The site has made them in six ways. One of them says
+   on the element itself that it has no border, so the ring is an outline. */
+tool-tip:not(.sr-only), [data-component="Tooltip"], .tooltipped::after, [class*="tooltipBase__"]::after, .svg-tip, div[popover][class*="Tooltip-module__"] {
+  --fgColor-onEmphasis: var(--bd-base-text) !important; --counter-bgColor-emphasis: var(--bd-bg-prose-key) !important;
+  outline: 1px solid var(--bd-blue) !important; outline-offset: -1px !important; background: var(--bd-ground) !important; color: var(--bd-base-text) !important;
+}
+.tooltipped::before, .svg-tip::after, .svg-tip::before { display: none !important; }
+div[popover][class*="Tooltip-module__"] { clip-path: none !important; border-image: none !important; }
+
+/* a notice is a thin box in the colour of its kind, without a ground of its own */
+.flash, .Banner, [data-component="Banner"], [data-component="Flash"] { background-image: none !important; background-color: transparent !important; }
+
+/* the unread mark, the bar while a page is loading */
+.unread-indicator, .mail-status, .Box--responsive .Box-row--unread::before { background: var(--bd-blue) !important; }
+.turbo-progress-bar:has(+ body:not(.marketing-stack)), .progress-pjax-loader-bar { background: var(--bd-chat-brand) !important; }   /* the first one stands before the body, where the end of the scope does not reach it */
+
+/* ------------------------------------------------------------------ 11  Cursor, selection, scrollbars */
+
+:scope:not(:has(> body.marketing-stack)) { caret-color: var(--bd-base-cursor); caret-shape: block; accent-color: var(--bd-blue); scrollbar-color: color-mix(in srgb, var(--bd-ui-scrollbar) 45%, var(--bd-ground)) transparent; }
+/* Said once for the page: every element takes it from there. A rule for all elements would be the dearest of this file. */
+body::selection, .CodeMirror-line::selection, .CodeMirror-line > span::selection, .CodeMirror-line > span > span::selection { background-color: var(--bd-bg-base-selection) !important; color: var(--bd-base-bright) !important; }
+
+/* Whoever asks the computer for more contrast gets brighter lines and hints. */
+@media (prefers-contrast: more) {
+  :scope:not(:has(> body.marketing-stack)) { --bd-quiet: var(--bd-base-text); --bd-hair: var(--bd-edge); --bd-line: var(--bd-base-border-focus); --bd-edge: var(--bd-base-border-focus); --bd-base-muted: var(--bd-base-text); --bd-base-disabled: #8f95a0; }
+}
+
+/* ------------------------------------------------------------------ 12  Colours that the site names itself, and its light themes */
+
+/* A few rules of the site carry a colour of their own, mostly a light one. */
+.file .image, .auth-form-header, .CodeMirror-merge-gap { background-color: var(--bd-panel) !important; }
+.CodeMirror, .CodeMirror-gutters { background-color: var(--bd-ground) !important; }
+.auth-form-header, .inline-comment-form, .steps, .steps li, .prereceive-feedback, .revert-error, .gist-banner, .CodeMirror-gutters, .CodeMirror-merge, .CodeMirror-merge-gap { border-color: var(--bd-line) !important; }
+.auth-form-header, .auth-form-header h1, .auth-form-header a, .CodeMirror { color: var(--bd-base-text) !important; }
+.CodeMirror-cursor { border-left-color: var(--bd-base-cursor) !important; }
+.CodeMirror-merge-l-chunk, .CodeMirror-merge-r-chunk { background-color: var(--bd-bg-base-match-other) !important; }
+.integrations-install-target .private { background-color: transparent !important; }
+.issues-reset-query-icon { background: none !important; color: inherit !important; }
+.usage-bar { background-color: var(--bd-line) !important; }
+.collection-search-results em { background-color: var(--bd-bg-base-match) !important; }
+[aria-selected="true"]:is(.commits-list-item, .integrations-install-target .private, .notifications .read), .navigation-focus:is(.commits-list-item, .integrations-install-target .private, .notifications .read),
+:is([aria-selected="true"], .navigation-focus) .AvatarStack-body { background-color: var(--bd-bg-base-selection) !important; }
+img[class*="prc-AvatarStack-AvatarItem-"], .AvatarStack-body .avatar { border-color: var(--bd-ground) !important; box-shadow: 0 0 0 1px var(--bd-ground) !important; }
+[class*="authorAvatarWrapper__"] { flex-shrink: 0 !important; }   /* beside a long message the site presses the face together */
+.diffstat-block-deleted, [data-testid="deletion diffstat"] { background-image: repeating-linear-gradient(to right bottom, color-mix(in srgb, var(--bd-ground) 60%, transparent) 0 .11rem, transparent .11rem .22rem) !important; }
+.pagination-loader-container { background: repeating-linear-gradient(90deg, var(--bd-edge) 0 4px, transparent 4px 8px) center / 100% 1px no-repeat var(--bd-ground) !important; }
+
+/* The variables of sections 3 and 4 hold for every theme that can be chosen in GitHub's settings. What is left are the
+   places where the site asks for the theme itself. Fields that the browser draws, and the graphs of "Insights": */
+input, select, textarea, .highcharts-container { color-scheme: dark !important; }
+
+/* the arrow of older boxes to choose from is a picture with a colour of its own: here two halves of a small triangle */
+.form-select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--bd-quiet) 50%), linear-gradient(135deg, var(--bd-quiet) 50%, transparent 50%) !important;
+  background-position: right 13px center, right 9px center !important; background-size: 4px 4px !important; background-repeat: no-repeat !important;
+}
+
+/* labels: on a dark page their hue is brought up to a readable brightness, over a breath of the same hue */
+.hx_IssueLabel, span[class*="prc-Token-IssueLabel"] {
+  --lightness-threshold: .6 !important; --background-alpha: .18 !important; --border-alpha: .3 !important;
+  --lighten-by: calc(((var(--lightness-threshold) - var(--perceived-lightness)) * 100) * var(--lightness-switch)) !important;
+}
+.hx_IssueLabel, span[class*="prc-Token-IssueLabel"][style*="--label-r"] {
+  background: rgba(var(--label-r), var(--label-g), var(--label-b), var(--background-alpha)) !important;
+  color: hsl(var(--label-h), calc(var(--label-s) * 1%), calc((var(--label-l) + var(--lighten-by)) * 1%)) !important;
+  border-color: hsla(var(--label-h), calc(var(--label-s) * 1%), calc((var(--label-l) + var(--lighten-by)) * 1%), var(--border-alpha)) !important;
+}
+:is(a, button).hx_IssueLabel:hover, a:hover > span[class*="prc-Token-IssueLabel"], button:hover > span[class*="prc-Token-IssueLabel"], span[class*="prc-Token-IssueLabel"][data-cursor-is-interactive="true"]:hover { --background-alpha: .3 !important; }
+[class*="prc-IssueLabel-IssueLabel-"]:not([data-variant]) {
+  --label-bgColor-rest: var(--label-bgColor-dark-rest) !important; --label-bgColor-hover: var(--label-bgColor-dark-hover) !important; --label-bgColor-active: var(--label-bgColor-dark-active) !important;
+  --label-fgColor: var(--label-fgColor-dark) !important; --label-fgColor-hover: var(--label-fgColor-dark-hover) !important; --label-fgColor-active: var(--label-fgColor-dark-active) !important;
+}
+
+/* pictures that a text gives twice, once for dark and once for light pages */
+a[href$="#gh-light-mode-only"], a[href$="?gh-light-mode-only"], img[src$="#gh-light-mode-only"], img[src$="?gh-light-mode-only"] { display: none !important; }
+a[href$="#gh-dark-mode-only"], a[href$="?gh-dark-mode-only"], img[src$="#gh-dark-mode-only"], img[src$="?gh-dark-mode-only"] { display: inline !important; }
+
+/* In a light theme the site has already taken the light one of two pictures (<picture>), and a stylesheet cannot take the
+   other one: such a picture gets light paper behind it, so that dark words in it can be read. */
+:scope:is([data-color-mode="light"][data-light-theme^="light"], [data-color-mode="dark"][data-dark-theme^="light"]) > body { --bd-paper: var(--bd-base-text); }
+@media (prefers-color-scheme: light) { :scope[data-color-mode="auto"][data-light-theme^="light"] > body { --bd-paper: var(--bd-base-text); } }
+@media (prefers-color-scheme: dark) { :scope[data-color-mode="auto"][data-dark-theme^="light"] > body { --bd-paper: var(--bd-base-text); } }
+.markdown-body picture:has(> source[media*="prefers-color-scheme"]) > img { background-color: var(--bd-paper, transparent) !important; }
+/* A diagram (Mermaid) is a page of its own inside of the page, and its address says for which kind of page it was drawn. In
+   one for a light page, light and dark change places while the hues stay, and its ground becomes that of the page. The two
+   small pictures in the settings of the older list of changes are light on every page. */
+iframe.render-viewer[src*="mermaid"][src*="color_mode=light"], [class*="-diff-view-box"] img { filter: invert(1) hue-rotate(180deg) !important; mix-blend-mode: screen !important; }
+.render-container.is-render-ready { background: var(--bd-ground) !important; }
+
+}
+
+/* ------------------------------------------------------------------ 13  Words and lines of code */
+
+/* A long file has many thousand of these. Inside of "@scope" the browser would look for the scope again at each of them, so
+   they stand outside. On the pages that are left alone these colours have no value, and the word then takes the colour
+   around it. That is what the site does there too: only words for which the site has no colour of its own stand here. */
+.pl-c { font-style: var(--bd-slanted) !important; }
+.pl-s1 { color: var(--bd-code-variable) !important; }
+.pl-kos { color: var(--bd-code-punctuation) !important; }
+.pl-s .pl-s1, .pl-s .pl-smi { color: var(--bd-command-variable, var(--color-prettylights-syntax-storage-modifier-import)) !important; }  /* a variable inside of a string */
+
+.diff-line-number { color: var(--bd-base-muted) !important; }
+.diff-text.addition .diff-text-marker, .blob-code-marker[data-code-marker="+"]::before, .blob-code-marker-addition::before { color: var(--bd-diff-added-mark) !important; }
+.diff-text.deletion .diff-text-marker, .blob-code-marker[data-code-marker="-"]::before, .blob-code-marker-deletion::before { color: var(--bd-diff-removed-mark) !important; }
+
+}
+}

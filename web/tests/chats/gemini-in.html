@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- A made-up chat about light in the sea. Its parts have the names and the nesting that gemini.google.com gives them for
+     somebody with an account; chats_tests.mjs plays the site with it. The ids are ours: the tests find the parts by them. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Light in the sea</title>
+<style>
+/* As on the site: the variables stand on <body>, and there are two sets of them. */
+.theme-host {
+  --gem-sys-color--surface: #fff; --gem-sys-color--surface-container: #f0f4f9; --gem-sys-color--surface-container-high: #e9eef6; --gem-sys-color--on-surface: #1f1f1f; --gem-sys-color--on-surface-variant: #444746;
+  --gem-sys-color--on-surface-low: #575b5f; --gem-sys-color--outline: #747775; --gem-sys-color--outline-variant: #c4c7c5; --gem-sys-color--primary: #0b57d0; --bard-color-code-keyword: #8430ce; --bard-color-code-comment: #5f6368; --gem-sys-color--on-primary: #fff;
+  --gem-sys-color--secondary-container: #d3e3fd; --gem-sys-color--on-secondary-container: #0842a0; --lumi-sys-color--code-background: #f0f4f9; --mat-dialog-container-color: #fff; --mat-menu-item-hover-state-layer-color: #1f1f1f14; --mat-button-filled-container-color: #0b57d0; color-scheme: light;
+}
+.theme-host.dark-theme {
+  --gem-sys-color--surface: #131314; --gem-sys-color--surface-container: #1e1f20; --gem-sys-color--surface-container-high: #282a2c; --gem-sys-color--on-surface: #e3e3e3; --gem-sys-color--on-surface-variant: #c4c7c5;
+  --gem-sys-color--on-surface-low: #9a9b9c; --gem-sys-color--outline: #8e918f; --gem-sys-color--outline-variant: #444746; --gem-sys-color--primary: #a8c7fa; --bard-color-code-keyword: #c58af9; --bard-color-code-comment: #80868b; --gem-sys-color--on-primary: #062e6f;
+  --gem-sys-color--secondary-container: #004a77; --gem-sys-color--on-secondary-container: #c2e7ff; --lumi-sys-color--code-background: #1e1f20; --mat-dialog-container-color: #1e1f20; --mat-menu-item-hover-state-layer-color: #e3e3e314; --mat-button-filled-container-color: #a8c7fa; color-scheme: dark;
+}
+:root { --bard-chat-window-max-width-default: 760px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--gem-sys-color--surface); color: var(--gem-sys-color--on-surface); font: 16px/28px "Google Sans Text", sans-serif; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: 400; }
+button { border: 0; background: none; color: inherit; font: inherit; }
+bard-sidenav, chat-window, rich-textarea, gem-menu, gem-menu-item, gem-menu-item-content, mat-dialog-container, response-container, message-content, user-query { display: block; }
+bard-sidenav { position: fixed; inset-block: 0; inset-inline-start: 0; width: 240px; padding: 60px 12px; background: var(--gem-sys-color--surface-container); font-size: 14px; }
+bard-sidenav a { display: block; padding: 4px 12px; border-radius: 999px; color: inherit; text-decoration: none; }
+bard-sidenav a[aria-current] { background: var(--gem-sys-color--secondary-container); color: var(--gem-sys-color--on-secondary-container); }
+.head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; margin-inline-start: 240px; padding: 8px 16px; background: var(--gem-sys-color--surface); font-size: 14px; }
+.pill { height: 36px; padding: 0 16px; border: 1px solid var(--gem-sys-color--outline); border-radius: 999px; }
+.pill:disabled { color: var(--gem-sys-color--on-surface-low); }
+.gem-segmented-button-row { position: relative; display: flex; border-radius: 999px; background: var(--gem-sys-color--surface-container-high); }
+.gem-segmented-button-row-slider { position: absolute; inset: 2px auto 2px 2px; width: 60px; border-radius: 999px; background: var(--gem-sys-color--secondary-container); box-shadow: 0 1px 2px #0003; }
+.gem-segmented-button-action { position: relative; width: 60px; background: transparent; }
+chat-window { margin-inline-start: 240px; padding-bottom: 160px; }
+.greeting { margin: 40px 0; font-size: 32px; text-align: center; }
+.conversation-container { max-width: var(--bard-chat-window-max-width-default); margin: 0 auto 32px; }
+
+/* your message: as wide as its words, set in from the side */
+.user-query-container { display: flex; flex-direction: column; align-items: flex-end; }
+.query-content { max-width: 80%; margin-inline: 60px 16px; }
+.user-query-bubble-with-background { display: block; max-width: 452px; padding: 12px 16px; border-radius: 24px 4px 24px 24px; background: var(--gem-sys-color--surface-container-high); }
+
+/* the answer: numbers written by "li::before", a second line under every cell, tables that begin left of the words */
+response-container .container { padding: 32px 16px 0 60px; }
+.markdown {
+  & p, & ul, & ol, & h1, & h2, & h3, & h4, & h5, & h6 { margin-block: 16px; }
+  & :is(h1, h2, h3, h4, h5, h6) { font: 500 20px/28px "Google Sans", sans-serif; }
+  & ul { padding-inline-start: 27px; list-style: disc; }
+  & ol { padding-inline-start: 36px; list-style: none; }
+  & li { position: relative; padding-inline-start: 4px; margin-bottom: 8px; }
+  & li > p { margin: 0; padding-inline-start: 4px; }
+  & ol > li::before { content: counter(list-item) "."; position: absolute; inset-inline-start: -30px; }
+  & ol > li::marker { content: ""; }
+  & b { font-weight: 700; }
+  & code { padding: 2px 6px; border-radius: 6px; background: var(--gem-sys-color--surface-container-high); font: 14px "Google Sans Mono", monospace; }
+  & a { color: var(--gem-sys-color--primary); }
+  & blockquote { margin: 16px 0; padding-inline-start: 16px; border-inline-start: 4px solid var(--gem-sys-color--outline-variant); }
+  & hr { height: 1px; margin: 32px 0; border: 0; background: var(--gem-sys-color--outline-variant); }
+  & .horizontal-scroll-wrapper { position: relative; inset-inline-start: -16px; width: calc(100% + 32px); overflow-x: auto; }
+  & table { margin: 0 16px 32px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+  & :is(td, th) { position: relative; padding: 8px 12px; border: 0 solid var(--gem-sys-color--outline-variant); border-bottom-width: 1px; background: var(--gem-sys-color--surface); text-align: start; }
+  & td::after { content: ""; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--gem-sys-color--outline-variant); }
+  & .chip { padding: 0 8px; border-radius: 999px; background: var(--gem-sys-color--surface-container-high); font-size: 12px; line-height: 20px; }
+}
+.code-block { margin: 16px 0; border-radius: 16px; overflow: hidden; background: var(--lumi-sys-color--code-background); }
+.formatted-code-block-internal-container { margin: 0 4px; }
+.code-block-decoration { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 16px; color: var(--gem-sys-color--on-surface-variant); font: 500 14px/20px "Google Sans", sans-serif; }
+.code-block pre { margin: 0; overflow: auto; }
+.code-block pre > code { display: block; padding: 0 16px 16px; border-radius: 0; background: none; }
+.hljs-keyword { color: var(--bard-color-code-keyword); }
+.hljs-comment { color: var(--bard-color-code-comment); }
+.katex { font: 1.21em/1.2 KaTeX_Main, "Times New Roman", serif; }
+
+/* the input */
+.dock { position: fixed; inset-block-end: 0; inset-inline: 240px 0; padding-bottom: 24px; background: var(--gem-sys-color--surface); }
+.input-area-container { max-width: var(--bard-chat-window-max-width-default); margin: auto; }
+.input-area { border: 1px solid var(--gem-sys-color--outline-variant); border-radius: 32px; background: var(--gem-sys-color--surface-container); box-shadow: 0 2px 8px #0003; }
+.input-area fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.text-input-field { display: grid; grid-template: "leading-actions text-input trailing-actions" / auto minmax(0, 1fr) auto; align-items: center; padding: 12px; }
+.leading-actions-wrapper { grid-area: leading-actions; }
+.text-area { grid-area: text-input; }
+.trailing-actions-wrapper { grid-area: trailing-actions; }
+.round { width: 40px; height: 40px; border-radius: 50%; }
+.send-button { background: var(--mat-button-filled-container-color); color: var(--gem-sys-color--on-primary); }
+.ql-editor { position: relative; min-height: 24px; outline: none; font: 16px/24px "Google Sans Text", sans-serif; }
+.ql-editor.ql-blank::before { content: attr(data-placeholder); position: absolute; inset: 0 auto auto 0; color: var(--gem-sys-color--on-surface-low); pointer-events: none; }
+mat-icon { font: 24px/24px "Google Symbols"; }
+.lumi-symbols { font: 20px/36px "Lumi Symbols"; }
+
+/* a menu inside a pane that cuts off what stands over its edge */
+.cdk-overlay-pane { position: fixed; inset: 60px 20px auto auto; width: 220px; overflow: hidden; }
+.cdk-overlay-pane > .container { border-radius: 20px; }
+.popover-menu { border-radius: 20px; overflow: auto; }
+gem-menu { padding: 8px; border-radius: 16px; background: var(--gem-sys-color--surface-container-high); font-size: 14px; }
+gem-menu [role] { outline: none; cursor: pointer; }
+gem-menu-item-content { padding: 6px 12px; border-radius: 12px; }
+.label-container, .label { display: block; overflow: hidden; color: var(--gem-sys-color--on-surface); }
+gem-menu [role]:hover gem-menu-item-content { background-color: var(--mat-menu-item-hover-state-layer-color); }
+gem-menu [role]:focus gem-menu-item-content { background: var(--gem-sys-color--secondary-container); }
+.mat-mdc-tooltip-surface { position: fixed; inset: 8px auto auto 8px; padding: 4px 8px; border-radius: 12px; background-color: var(--gem-sys-color--on-surface); color: var(--gem-sys-color--surface); font-size: 12px; }
+mat-dialog-container { position: fixed; inset: 260px 20px auto auto; width: 220px; padding: 16px; border: 1px solid transparent; border-radius: 28px; background: var(--mat-dialog-container-color); box-shadow: 0 4px 12px #0006; }
+mat-dialog-container textarea { display: block; width: 100%; border: 1px solid var(--gem-sys-color--outline-variant); background: none; color: var(--gem-sys-color--on-surface); font: 14px/20px "Google Sans Text", sans-serif; }
+@media (max-width: 900px) { bard-sidenav { display: none; } chat-window, .head, .dock { margin: 0; padding-inline: 16px; } .dock { inset-inline-start: 0; } mat-dialog-container { inset: auto 20px 100px auto; } .conversation-container { max-width: 100%; } }
+</style>
+<script>
+var problems = [];
+addEventListener('error', event => problems.push(event.message));
+addEventListener('securitypolicyviolation', event => problems.push(event.violatedDirective + ' ' + event.blockedURI));
+/* the hint goes with the first letter */
+addEventListener('input', event => event.target.classList.remove('ql-blank'));
+/* how somebody chooses the light or the dark theme of the site */
+function choose(theme) { document.body.classList.toggle('dark-theme', theme === 'dark'); document.body.classList.toggle('light-theme', theme === 'light'); }
+</script>
+</head>
+<body class="theme-host dark-theme">
+<bard-sidenav><nav><a href="#" aria-current="page" id="nav-here">Light in the sea</a><a href="#" id="nav-other">Tides</a></nav></bard-sidenav>
+<div class="head"><div class="gem-segmented-button-row" id="chooser"><div class="gem-segmented-button-row-slider" id="slider"></div><button class="gem-segmented-button-action" aria-pressed="true" id="chosen">Chat</button><button class="gem-segmented-button-action" aria-pressed="false" id="not-chosen">Task</button></div><span class="lumi-symbols" aria-hidden="true" id="lumi">star</span><button class="pill" disabled id="locked">Save</button><button class="pill" id="button">Share</button></div>
+<chat-window>
+  <h1 class="greeting" id="title">Ask about the sea</h1>
+  <div class="conversation-container" id="column">
+    <user-query><div class="user-query-container"><div class="query-content"><span class="user-query-bubble-with-background" id="mine"><div class="query-text" dir="ltr"><p class="query-text-line" id="mine-words">Which colours go first on the way down? I have 3 lamps.</p><p class="query-text-line">- name the depth for each</p><p class="query-text-line">- how deep do plants live, 40 m?</p></div></span></div></div></user-query>
+    <response-container><div class="container"><message-content><div class="markdown markdown-main-panel" dir="ltr" id="reply">
+      <h1 id="h1">Light in the sea</h1>
+      <p id="text">Most of the light is gone by 200 metres. On 2024-05-17 at 16:05 we measured 3.5% at 90 m, and <b id="strong">none</b> below 1,000 m; <i id="em">blue</i> goes deepest, <del id="del">green</del> <b><i id="both">red</i></b> goes first.</p>
+      <p id="label"><b>Red:</b> gone within 10 m. See <code id="code-word">k = 0.03</code> in <code id="path">src/light.py:12</code>, the <a href="https://example.org/tides" id="link">tide tables</a> and <a href="https://example.org/sea" id="link-bare">https://example.org/sea</a>.</p>
+      <h2 id="h2">What changes with depth</h2>
+      <ul id="bullets"><li id="bullet"><p><b>Red:</b> gone within 10 m</p></li><li id="holder"><p>Blue goes 5 times as deep:</p><ol id="nested"><li id="nested-item"><p>by day</p></li><li><p>by night, 0.1%</p></li></ol></li></ul>
+      <h3 id="h3">How to measure</h3>
+      <ol id="numbers"><li id="number"><p>Lower the lamp by 5 m</p></li><li><p>Wait 30 seconds</p><ul id="nested-bullets"><li id="nested-bullet"><p>the ship drifts</p></li></ul></li></ol>
+      <h4 id="h4">Still to do</h4>
+      <ul id="tasks"><li id="task"><input type="checkbox" disabled id="task-open"> calm water</li><li><input type="checkbox" disabled checked id="task-done"> lamp tested, 2 hours</li></ul>
+      <h5 id="h5">Numbers</h5>
+      <div class="table-block-component"><div class="horizontal-scroll-wrapper"><table id="table"><thead id="table-head"><tr><th id="head">Depth</th><th>10 m</th><th>90 m</th></tr></thead><tbody><tr><td id="cell">Light</td><td>45%</td><td>3.5%</td></tr></tbody></table></div></div>
+      <h6 id="h6">In one sentence</h6>
+      <blockquote id="quote"><p id="quote-words">The sea keeps 0.1% for itself.</p></blockquote>
+      <hr id="rule">
+      <p id="formula-line">Light falls as <span class="math-inline"><span class="katex" id="formula"><span class="katex-html" aria-hidden="true"><span class="mord">I</span><span class="mrel">=</span><span class="mord">90</span></span></span></span> says <button class="chip" id="chip">Sea <span>+ 3</span></button></p>
+      <p id="bold-line"><b>In short, over 24 hours</b></p>
+      <div class="code-block" id="code"><div class="formatted-code-block-internal-container"><div><div class="code-block-decoration" id="code-head"><span id="language">Python</span><button aria-label="Copy code" id="copy"><mat-icon class="google-symbols" id="icon">copy</mat-icon></button></div><pre><code class="code-container" data-code-language="python" id="code-words"><span class="hljs-keyword" id="code-keyword">def</span> light(depth):
+    <span class="hljs-keyword">return</span> 0.97 ** depth  <span class="hljs-comment" id="code-comment"># 3% less each metre</span></code></pre></div></div></div>
+      <div class="code-block" id="shell"><div class="formatted-code-block-internal-container"><div><div class="code-block-decoration"><span>Bash</span></div><pre><code class="code-container" data-code-language="bash" id="shell-words">python3 src/light.py --depth 90 | tee "light today.txt"</code></pre></div></div></div>
+      <p id="last">Shall I draw it?</p>
+    </div></message-content></div></response-container>
+  </div>
+</chat-window>
+<div class="dock"><div class="input-area-container"><div class="input-area" id="composer"><fieldset><div class="text-input-field single-line-input">
+  <div class="leading-actions-wrapper"><button class="round" aria-label="Add files" id="plus">+</button></div>
+  <div class="text-area single-line-format"><rich-textarea id="input-room"><div class="ql-editor ql-blank" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Ask about the sea" id="input"><p><br></p></div></rich-textarea></div>
+  <div class="trailing-actions-wrapper"><div class="send-button-container"><button class="round send-button" aria-label="Send message" id="send"><span>u</span></button></div></div>
+</div></fieldset></div></div></div>
+<div class="cdk-overlay-pane"><div class="container"><div class="popover-menu"><gem-menu role="menu" id="menu"><gem-menu-item role="menuitem" tabindex="0" id="menu-item"><gem-menu-item-content id="menu-item-words"><div class="label-container"><span class="label">Add a picture</span></div></gem-menu-item-content></gem-menu-item><gem-menu-item role="menuitemradio" tabindex="-1" aria-checked="true" id="menu-chosen"><gem-menu-item-content><div class="label-container"><span class="label" id="menu-chosen-words">Think longer</span></div></gem-menu-item-content></gem-menu-item><gem-menu-item role="menuitemradio" tabindex="-1" aria-checked="false"><gem-menu-item-content><div class="label-container"><span class="label">Answer at once</span></div></gem-menu-item-content></gem-menu-item></gem-menu></div></div></div>
+<div class="mdc-tooltip mat-mdc-tooltip"><div class="mat-mdc-tooltip-surface mdc-tooltip__surface" id="tip">Copy</div></div>
+<mat-dialog-container role="dialog" aria-label="Share" id="dialog"><h2 id="dialog-title">Share this chat</h2><p>Anyone with the link can read it.</p><textarea rows="2" id="note">Only for the crew.</textarea><button class="pill" id="dialog-button">Copy the link</button></mat-dialog-container>
+</body>
+</html>

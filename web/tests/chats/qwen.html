@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- A made-up chat about light in the sea. Its parts have the names and the nesting that chat.qwen.ai gives them;
+     chats_tests.mjs plays the site with it. The ids are ours: the tests find the parts by them. -->
+<html lang="en" class="dark" style="background-color: rgb(23, 23, 23);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Light in the sea</title>
+<style>
+/* As on the site: two sets of variables on <html>, letters drawn together, and the place of a line break kept in an answer.
+   (--new-ground is one that berkeDark does not know: such names may change with a new version of the site.) */
+html.light { --new-ground: #fafafa; --background-toast: #000; --background-primary: #fff; --background-capsule: #fff; --background-option: #22222208; --background-select: #2222220d; --background-tag: #2222220d; --background-user-query: #ebf5ff; --line-circle: #fff; --background-button: #222; --background-gray-button-hover: #2222220d; --container-primary-fill: #fff; --container-quaternary-fill: #d5d8e0;
+  --line-border: #e1e3ea; --line-secondary-border: #e1e3ea; --line-heavier: #c8ccd6; --text-primary: #1d1d1f; --text-secondary: #55585f; --text-caption: #8c8f99; --text-disabled: #b9bcc6; --text-link: #3b5bdb; --text-white: #fff; --character-primary-text: #1d1d1f; --character-tertiary-text: #8c8f99; }
+html.dark { --new-ground: #1b1b1b; --background-toast: #000; --background-primary: #222; --background-capsule: #2c2c2c; --background-option: #fafbff0d; --background-select: #fafbff1a; --background-tag: #fafbff1a; --background-user-query: #293652; --line-circle: #222; --background-button: #fff; --background-gray-button-hover: #fafbff1a; --container-primary-fill: #232326; --container-quaternary-fill: #4b4b52;
+  --line-border: #fafbff33; --line-secondary-border: #2e2e33; --line-heavier: #55555c; --text-primary: #fafbff; --text-secondary: #c9cbd3; --text-caption: #fafbff80; --text-disabled: #fafbff3d; --text-link: #8ea6ff; --text-white: #222; --character-primary-text: #f7f8fc; --character-tertiary-text: #8c8f99; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background-primary); color: var(--text-primary); font: 16px/1.5 Inter, sans-serif; }
+button { border: 1px solid transparent; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:is(a, button, [role="button"]) { outline: none; }
+aside { position: fixed; inset-block: 0; inset-inline-start: 0; width: 240px; padding: 60px 12px; border-inline-end: 1px solid var(--line-secondary-border); background: var(--background-primary); font-size: 14px; }
+aside a { display: block; padding: 6px 12px; border-radius: 12px; }
+aside a[aria-current] { background: var(--background-select); }
+header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; margin-inline-start: 240px; padding: 8px 16px; background: var(--background-primary); }
+.qwen-chat-v2-btn-plain:not(:disabled):hover { background-color: var(--background-gray-button-hover); }
+.pill { height: 36px; padding: 0 14px; border-color: var(--line-border); border-radius: 999px; font-size: 14px; }
+.pill:disabled { color: var(--text-disabled); }
+.codicon { font: 16px/36px codicon; }
+main { margin-inline-start: 240px; padding-bottom: 160px; background: var(--new-ground); }
+.greeting { margin: 40px 0; font-size: 28px; line-height: 36px; text-align: center; }
+
+/* your message */
+.qwen-chat-message { width: 100%; max-width: 864px; margin: auto; padding: 0 32px; }
+.ant-flex { display: flex; }
+.ant-flex-justify-flex-end { justify-content: flex-end; }
+.chat-user-message-container-wrapper { flex-direction: column; align-items: flex-end; }
+.chat-user-message-container { width: 100%; }
+.chat-user-message { max-width: 70%; padding: 9px 16px; border-radius: 18px; background: var(--background-user-query); letter-spacing: -.02em; }
+.user-message-content { margin: 0; white-space: pre-wrap; }
+.user-message-footer { justify-content: flex-end; align-items: center; height: 40px; }
+.user-message-footer button { width: 32px; height: 32px; }
+
+/* the answer */
+.chat-response-message { display: flex; font: 16px/28px Inter, sans-serif; letter-spacing: -.02em; white-space: pre-wrap; }
+.chat-response-message-right { flex: 1; min-width: 0; }
+.qwen-markdown { font-size: 1rem; line-height: 1.75; color: var(--text-primary); white-space: pre-line; overflow-wrap: break-word; letter-spacing: 0; text-align: start; }
+.qwen-markdown > * { margin: 1rem 0; }
+.qwen-markdown :first-child { margin-top: 0; }
+.qwen-markdown-paragraph { letter-spacing: -.02em; }
+.qwen-markdown-space { height: 1rem; }
+.qwen-markdown :is(h1, h2, h3, h4, h5, h6) { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.qwen-markdown-list { padding-inline-start: 1.625em; }
+.qwen-markdown-list-item { margin: 0; padding: 0; }
+.qwen-markdown-codespan { display: inline-block; padding: 0 .25rem; border-radius: .25rem; background: var(--background-tag); font-size: .875rem; line-height: 1.375rem; letter-spacing: -.04em; word-break: break-word; font-family: ui-monospace, monospace !important; }
+.qwen-markdown-link { color: var(--text-link); }
+.qwen-markdown-blockquote { padding-inline-start: 1rem; border-inline-start: .125rem solid var(--line-heavier); color: var(--character-tertiary-text); }
+.qwen-markdown-hr { padding: .5rem 0; }
+.qwen-markdown-hr hr { height: .0625rem; margin: 0; border: 0; background-color: var(--line-secondary-border); }
+.qwen-markdown-latex .katex, .qwen-markdown-latex .katex * { font-family: KaTeX_Main, "Times New Roman", serif !important; }
+.qwen-markdown-citation { display: inline-block; background-color: transparent !important; padding: 0 !important; }
+.qwen-chat-markdown-tokens { display: flex; max-width: 112px; padding: 0 6px; border-radius: 18px; background: var(--background-option); color: var(--text-caption); font-size: 12px; line-height: 16px; }
+.qwen-markdown-table-wrapper { position: relative; overflow: hidden; border: .0625rem solid var(--line-secondary-border); border-radius: 1rem; }
+.qwen-markdown-table-header { position: absolute; inset: 0 0 auto auto; display: flex; align-items: center; height: 2.5rem; padding: 0 .625rem; }
+.qwen-markdown-table-scroll-wrapper { overflow-x: auto; }
+.qwen-markdown-table { min-width: 100%; border-spacing: 0; }
+.qwen-markdown-table-thead { background: var(--background-option); }
+.qwen-markdown-table :is(th, td) { min-width: 11.25rem; padding: .5rem .75rem; border: solid var(--line-secondary-border); border-width: 0 .0625rem .0625rem 0; font-size: .875rem; text-align: start; }
+
+/* a block of code: the whole box is one preformatted element; first the bare code, a moment later the lines of an editor (see edit() below) */
+.qwen-markdown-code { position: relative; margin: 1rem 0; font-family: ui-monospace, monospace; }
+.qwen-markdown-code-header-wrapper { margin-bottom: 1rem; background: var(--container-primary-fill); }
+.qwen-markdown-code-header-wrapper-sticky { position: sticky; z-index: 1; }
+.qwen-markdown-code-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border: 1px solid var(--line-border); border-bottom: none; border-radius: 12px 12px 0 0; background: var(--background-option); line-height: 1.5; }
+.qwen-markdown-code-body { margin-top: -16px; padding: 16px; border: 1px solid var(--line-border); border-top: none; border-radius: 0 0 12px 12px; background: var(--background-primary); overflow: auto hidden; }
+.qwen-markdown-code-body { scrollbar-color: var(--line-heavier) transparent; }
+.qwen-markdown-code-body > code { display: block; white-space: pre; color: var(--character-primary-text); font: 14px/20px ui-monospace, monospace; }
+.monaco-editor { position: relative; background-color: var(--vscode-editor-background); --vscode-editor-background: #fff; --vscode-editor-foreground: #000; }
+.dark .monaco-editor { --vscode-editor-background: #1e1e1e; --vscode-editor-foreground: #d4d4d4; }
+.monaco-editor .monaco-editor-background { background-color: var(--vscode-editor-background); }
+.monaco-editor .margin { background-color: var(--vscode-editor-background); }
+.monaco-editor .line-numbers { position: absolute; width: 25px; color: #858585; text-align: right; font: 14px/20px ui-monospace, monospace; }
+.monaco-editor .view-lines { font: 14px/20px ui-monospace, monospace; color: var(--vscode-editor-foreground); }
+.monaco-editor .view-line { position: absolute; width: 100%; white-space: pre; }
+.monaco-editor .mtk1 { color: #d4d4d4; } .monaco-editor .mtk6 { color: #ce9178; } .monaco-editor .mtk8 { color: #b5cea8; } .monaco-editor .mtk14 { color: #569cd6; } .monaco-editor .mtk10 { color: #6a9955; }
+.monaco-editor.vs .mtk6 { color: #0000ff; } .monaco-editor.vs .mtk7 { color: #098658; } .monaco-editor.vs .mtk9 { color: #008000; }
+.qwen-markdown-code .qwen-markdown-code-body .monaco-editor .monaco-scrollable-element .scrollbar .slider { height: .625rem !important; margin-top: -.25rem; border: .125rem solid transparent; border-radius: 624.9375rem; background-clip: padding-box; background-color: var(--line-secondary-border) !important; }
+
+/* a page that was shared: a head, a conversation with a scrollbar of its own, and a list of sources beside them */
+.share-layout { display: flex; height: 320px; margin-top: 60px; background: var(--new-ground); }
+.share-layout-left { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.share-page-header { max-width: 800px; margin: 0 auto; padding: 0 32px; }
+.share-layout-title { font: 600 18px Inter, sans-serif; }
+.share-layout-date { color: var(--text-caption); font-size: 16px; }
+.share-layout-divider { height: 1px; margin: 16px 0 0; border: 0; border-bottom: 1px solid var(--line-secondary-border); }
+.share-scroller { flex: 1; min-height: 0; padding: 0 20px; overflow-y: auto; }
+.chunked-text-renderer-root { position: relative; }
+.chunked-text-renderer-root-expand-toggle-mask { position: absolute; inset: auto 0 0; height: 40px; background: linear-gradient(180deg, color-mix(in srgb, var(--background-primary) 10%, transparent), color-mix(in srgb, var(--background-primary) 60%, transparent)); }
+.qwen-chat-thinking-status-card-completed { display: flex; gap: 8px; margin: 16px 0; color: var(--text-secondary); font: 600 14px/24px Inter, sans-serif; }
+.qwen-chat-thinking-status-card-title-text { color: var(--text-primary); font-size: 16px; font-weight: 400; }
+.share-layout-right { width: 120px; background: #fafafa; }
+
+/* the input */
+.dock { position: fixed; inset-block-end: 0; inset-inline: 240px 0; padding: 0 32px 24px; background: var(--background-primary); }
+.message-input { position: relative; width: 100%; }
+.message-input-wrapper { max-width: 800px; margin: auto; }
+.message-input-container { box-sizing: content-box; padding: 12px; border: 1px solid var(--line-border); border-radius: 28px; background: var(--background-capsule); overflow: hidden; }
+.message-input-container-area { display: flex; align-items: center; gap: 6px; }
+.mode-select-open, .omb__btn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; }
+.message-input-editor { position: relative; flex: 1; min-width: 0; }
+.message-input-textarea, .message-input-highlight { display: block; width: 100%; min-height: 32px; padding: 3px 8px; border: 0; outline: none; resize: none; background: transparent; color: var(--text-primary); font: 16px/26px Inter, sans-serif; white-space: pre-wrap; }
+.message-input-textarea::placeholder { color: var(--text-disabled); }
+.message-input-textarea.message-input-textarea-highlighted { color: transparent; -webkit-text-fill-color: transparent; }
+.message-input-highlight { position: absolute; inset: 0; min-height: 0; overflow: hidden; pointer-events: none; }
+.message-input-highlight-inactive { visibility: hidden; }
+.message-input-right-button { display: flex; align-items: center; gap: 8px; }
+.qwen-chat-v2-dropdown-menu-select { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 32px; padding: 4px 12px; border: 1px solid transparent; border-radius: 8px; background: var(--background-capsule); color: var(--text-primary); font-size: 14px; }
+.omb__btn { background: var(--background-button); }
+.omb__icon { color: var(--line-circle); }
+
+.qwen-chat-v2-tooltip { position: fixed; inset: 8px auto auto 8px; font-size: 12px; }
+.qwen-chat-v2-tooltip .qwen-chat-v2-tooltip-container { padding: 6px 8px !important; border: 1px solid var(--background-toast) !important; border-radius: 8px !important; background-color: var(--background-toast) !important; color: var(--text-white) !important; }
+.wms-popup { position: fixed; inset: 60px 20px auto auto; width: 220px; padding: 4px; border: 1px solid var(--line-border); border-radius: 16px; background: var(--background-capsule); font-size: 14px; }
+.wms-list__item { padding: 6px 12px; border-radius: 12px; cursor: pointer; }
+.wms-list__item:hover { background-color: var(--background-option); }
+[role="dialog"] { position: fixed; inset: 260px 20px auto auto; width: 220px; }
+[role="dialog"] h2 { margin: 0; padding-top: 16px; font-size: 16px; }
+[role="dialog"] .pill { margin-bottom: 16px; }
+[role="dialog"] textarea { display: block; width: 100%; border: 1px solid var(--line-border); background: none; color: var(--text-primary); font: 14px/20px Inter, sans-serif; }
+.qwen-chat-v2-modal .qwen-chat-v2-modal-container { padding: 0 20px !important; background-color: var(--background-primary) !important; border-radius: 16px !important; box-shadow: 0 12px 36px 0 #0003 !important; }
+@media (max-width: 900px) { aside, .share-layout-right { display: none; } main, header { margin: 0; } .dock { inset-inline-start: 0; padding-inline: 16px; } .qwen-chat-message { padding: 0 16px; } [role="dialog"] { inset: auto 20px 100px auto; } }
+</style>
+<script>
+var problems = [];
+addEventListener('error', event => problems.push(event.message));
+addEventListener('securitypolicyviolation', event => problems.push(event.violatedDirective + ' ' + event.blockedURI));
+/* how somebody chooses the light or the dark theme of the site */
+function choose(theme) { document.documentElement.className = theme; document.getElementById('sign').src = signOf(theme); }
+/* the site has two pictures of each of its signs, a white one and a black one */
+const signOf = theme => `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 4h12v12H4z' fill='${theme === 'dark' ? 'white' : 'black'}'/%3E%3C/svg%3E#icon-${theme}`;
+/* What the site does a moment after it has written a block of code: an editor takes its place, whose lines stand at fixed
+   places, in any order, with a number in front and a class for every kind of word. */
+function edit(words, lines) {
+  const body = words.parentElement, box = body.appendChild(document.createElement('div'));
+  box.className = 'qwen-markdown-code-editor-viewport';
+  box.innerHTML = `<div class="monaco-editor vs-dark" role="code" style="height: ${lines.length * 20}px;"><div class="overflow-guard"><div class="margin" role="presentation" style="position: absolute; width: 37px; height: 100%;">${lines.map((line, i) =>
+    `<div style="top:${i * 20}px;height:20px;"><div class="line-numbers" style="top:${i * 20}px;">${i + 1}</div></div>`).join('')}</div><div class="monaco-scrollable-element editor-scrollable" role="presentation" style="position: absolute; inset: 0 0 0 37px; overflow: hidden;"><div class="lines-content monaco-editor-background" style="position: absolute; inset: 0;"><div class="view-lines" role="presentation" style="position: absolute; width: 100%;">${lines.map((line, i) =>
+    `<div class="view-line" style="top:${i * 20}px;height:20px;line-height:20px;"><span>${line}</span></div>`).reverse().join('')}</div></div><div class="scrollbar horizontal" role="presentation" style="position: absolute; inset: auto 0 0 0; height: 6px;"><div class="slider" style="position: absolute; width: 200px; height: 6px;"></div></div></div></div></div>`;
+  box.querySelector('.view-lines').id = words.id;
+  words.remove();
+}
+</script>
+</head>
+<body>
+<aside><nav><a href="#" aria-current="page" id="nav-here">Light in the sea</a><a href="#" id="nav-other">Tides</a></nav></aside>
+<header id="top"><img alt="" width="20" height="20" id="sign"><span class="codicon" aria-hidden="true" id="codicon">v</span><button class="pill qwen-chat-v2-btn" disabled id="locked">Save</button><button class="pill qwen-chat-v2-btn qwen-chat-v2-btn-plain" id="button">Share</button></header>
+<main class="desktop-layout-content-inner">
+  <h1 class="greeting" id="title">Ask about the sea</h1>
+  <div class="qwen-chat-message qwen-chat-message-user"><div class="chat-user-message-container-wrapper ant-flex" id="column"><div class="chat-user-message-container"><div class="chat-user-message-touch-area"><div class="chat-user-message-wrapper ant-flex ant-flex-justify-flex-end">
+    <div class="chat-user-message" id="mine"><div class="chunked-text-renderer-root"><p class="whitespace-pre-wrap user-message-content" style="line-height: 28px; min-height: 1lh" id="mine-words">Which colours go first on the way down? I have 3 lamps.
+- name the depth for each
+- how deep do plants live, 40 m?</p></div></div>
+  </div></div><div class="message-hoc-container"><div class="user-message-footer ant-flex"><button type="button" aria-label="Copy" class="qwen-chat-v2-btn qwen-chat-v2-btn-text" id="mine-copy">c</button></div></div></div></div></div>
+  <div class="qwen-chat-message qwen-chat-message-assistant"><div class="chat-response-message"><div class="chat-response-message-right"><div class="chat-response-message-render-flow"><div><div class="response-message-content t2t phase-answer"><div class="custom-qwen-markdown"><div class="qwen-markdown qwen-markdown-loose" id="reply">
+    <h1 class="qwen-markdown-heading" dir="auto" id="h1"><span class="qwen-markdown-text"><span class="qwen-markdown-text-node">Light in the sea</span></span></h1>
+    <div class="qwen-markdown-space"></div>
+    <div class="qwen-markdown-paragraph" dir="auto" id="text"><span class="qwen-markdown-text"><span class="qwen-markdown-text-node">Most of the light is gone by 200 metres. On 2024-05-17 at 16:05 we measured 3.5% at 90 m, and </span></span><strong class="qwen-markdown-strong" id="strong"><span class="qwen-markdown-text"><span class="qwen-markdown-text-node">none</span></span></strong><span class="qwen-markdown-text"> below 1,000 m; </span><em class="qwen-markdown-em" id="em"><span class="qwen-markdown-text">blue</span></em><span class="qwen-markdown-text"> goes deepest, </span><del class="qwen-markdown-del" id="del">green</del> <strong class="qwen-markdown-strong"><em class="qwen-markdown-em" id="both">red</em></strong><span class="qwen-markdown-text"> goes first.</span></div>
+    <div class="qwen-markdown-space"></div>
+    <div class="qwen-markdown-paragraph" dir="auto" id="label"><strong class="qwen-markdown-strong">Red:</strong><span class="qwen-markdown-text"> gone within 10 m. See </span><code class="qwen-markdown-codespan" id="code-word">k = 0.03</code><span class="qwen-markdown-text"> in </span><code class="qwen-markdown-codespan" id="path">src/light.py:12</code><span class="qwen-markdown-text">, the </span><a class="qwen-markdown-link" href="https://example.org/tides" target="_blank" rel="noopener" id="link"><span class="qwen-markdown-text">tide tables</span></a><span class="qwen-markdown-text"> and </span><a class="qwen-markdown-link" href="https://example.org/sea" target="_blank" rel="noopener" id="link-bare">https://example.org/sea</a>.</div>
+    <div class="qwen-markdown-space"></div>
+    <h2 class="qwen-markdown-heading" dir="auto" id="h2"><span class="qwen-markdown-text">What changes with depth</span></h2>
+    <div class="qwen-markdown-space"></div>
+    <ul class="qwen-markdown-list" dir="auto" id="bullets"><li class="qwen-markdown-list-item" id="bullet"><strong class="qwen-markdown-strong">Red:</strong><span class="qwen-markdown-text"> gone within 10 m</span></li><li class="qwen-markdown-list-item" id="holder"><span class="qwen-markdown-text">Blue goes 5 times as deep:</span><ol class="qwen-markdown-list" dir="auto" id="nested"><li class="qwen-markdown-list-item" id="nested-item">by day</li><li class="qwen-markdown-list-item">by night, 0.1%</li></ol></li></ul>
+    <div class="qwen-markdown-space"></div>
+    <h3 class="qwen-markdown-heading" dir="auto" id="h3"><span class="qwen-markdown-text">How to measure</span></h3>
+    <div class="qwen-markdown-space"></div>
+    <ol class="qwen-markdown-list" dir="auto" id="numbers"><li class="qwen-markdown-list-item" id="number"><span class="qwen-markdown-text">Lower the lamp by 5 m</span></li><li class="qwen-markdown-list-item"><span class="qwen-markdown-text">Wait 30 seconds</span><ul class="qwen-markdown-list" dir="auto" id="nested-bullets"><li class="qwen-markdown-list-item" id="nested-bullet">the ship drifts</li></ul></li></ol>
+    <div class="qwen-markdown-space"></div>
+    <h4 class="qwen-markdown-heading" dir="auto" id="h4"><span class="qwen-markdown-text">Still to do</span></h4>
+    <div class="qwen-markdown-space"></div>
+    <ul class="qwen-markdown-list" dir="auto" id="tasks"><li class="qwen-markdown-list-item" id="task"><input type="checkbox" disabled id="task-open"><span class="qwen-markdown-text"> calm water</span></li><li class="qwen-markdown-list-item"><input type="checkbox" disabled checked id="task-done"><span class="qwen-markdown-text"> lamp tested, 2 hours</span></li></ul>
+    <div class="qwen-markdown-space"></div>
+    <h5 class="qwen-markdown-heading" dir="auto" id="h5"><span class="qwen-markdown-text">Numbers</span></h5>
+    <div class="qwen-markdown-space"></div>
+    <div class="qwen-markdown-table-wrapper" id="table-card"><div class="qwen-markdown-table-header"><button class="qwen-markdown-table-header-action-item" aria-label="Copy table" id="copy-table">c</button></div><div class="qwen-markdown-table-scroll-wrapper"><table class="qwen-markdown-table" id="table"><thead class="qwen-markdown-table-thead" id="table-head"><tr class="qwen-markdown-table-thead-tr"><th class="qwen-markdown-table-thead-tr-th" id="head">Depth</th><th class="qwen-markdown-table-thead-tr-th">10 m</th><th class="qwen-markdown-table-thead-tr-th">90 m</th></tr></thead><tbody class="qwen-markdown-table-tbody"><tr class="qwen-markdown-table-tbody-tr"><td class="qwen-markdown-table-tbody-tr-td" id="cell">Light</td><td class="qwen-markdown-table-tbody-tr-td">45%</td><td class="qwen-markdown-table-tbody-tr-td">3.5%</td></tr></tbody></table></div></div>
+    <div class="qwen-markdown-space"></div>
+    <h6 class="qwen-markdown-heading" dir="auto" id="h6"><span class="qwen-markdown-text">In one sentence</span></h6>
+    <div class="qwen-markdown-space"></div>
+    <blockquote class="qwen-markdown-blockquote" dir="auto" id="quote"><div class="qwen-markdown-paragraph" dir="auto" id="quote-words"><span class="qwen-markdown-text">The sea keeps 0.1% for itself.</span></div></blockquote>
+    <div class="qwen-markdown-space"></div>
+    <div class="qwen-markdown-hr"><hr id="rule"></div>
+    <div class="qwen-markdown-space"></div>
+    <div class="qwen-markdown-paragraph" dir="auto" id="formula-line"><span class="qwen-markdown-text">Light falls as </span><span class="qwen-markdown-latex"><span class="katex" id="formula"><span class="katex-html" aria-hidden="true"><span class="mord">I</span><span class="mrel">=</span><span class="mord">90</span></span></span></span><span class="qwen-markdown-text"> says </span><span class="qwen-markdown-citation" id="chip"><div class="qwen-chat-markdown-tokens"><div class="qwen-chat-markdown-tokens-hostname">Sea 3</div></div></span></div>
+    <div class="qwen-markdown-space"></div>
+    <div class="qwen-markdown-paragraph" dir="auto" id="bold-line"><strong class="qwen-markdown-strong"><span class="qwen-markdown-text">In short, over 24 hours</span></strong></div>
+    <div class="qwen-markdown-space"></div>
+    <pre class="qwen-markdown-code" dir="ltr" id="code"><div class="qwen-markdown-code-header-wrapper qwen-markdown-code-header-wrapper-sticky" style="top: -40px;"><div class="qwen-markdown-code-header" style="height: 36px;" id="code-head"><div id="language">python</div><div class="qwen-markdown-code-header-actions"><button type="button" aria-label="Copy" class="qwen-chat-v2-btn qwen-markdown-code-header-action-item" id="copy">c</button></div></div></div><div class="qwen-markdown-code-body qwen-markdown-code-body-streaming python"><code style="min-height: 34px;" id="code-words">def light(depth):
+    return 0.97 ** depth  # 3% less each metre</code></div></pre>
+    <div class="qwen-markdown-space"></div>
+    <pre class="qwen-markdown-code" dir="ltr" id="shell"><div class="qwen-markdown-code-header-wrapper qwen-markdown-code-header-wrapper-sticky" style="top: -40px;"><div class="qwen-markdown-code-header" style="height: 36px;"><div>bash</div><div class="qwen-markdown-code-header-actions"></div></div></div><div class="qwen-markdown-code-body qwen-markdown-code-body-streaming bash"><code style="min-height: 34px;" id="shell-words">python3 src/light.py --depth 90 | tee "light today.txt"</code></div></pre>
+    <div class="qwen-markdown-space"></div>
+    <div class="qwen-markdown-paragraph" dir="auto" id="last"><span class="qwen-markdown-text">Shall I draw it?</span></div>
+  </div></div></div></div></div></div></div></div>
+  <div class="share-layout share-layout-desktop" id="shared"><div class="share-layout-left">
+    <div class="share-layout-header-wrapper share-page-header"><div><div class="share-layout-title share-page-header-title" id="share-title">Light in the sea</div><div class="share-layout-date">Shared on Monday</div></div><hr class="share-layout-divider bottom-line"></div>
+    <div class="share-scroller">
+      <div class="qwen-chat-message qwen-chat-message-user"><div class="chat-user-message-container-wrapper ant-flex"><div class="chat-user-message" id="long"><div class="chunked-text-renderer-root"><p class="whitespace-pre-wrap user-message-content" id="long-words">These are the lamps:
+- red
+- orange
+- yellow
+- green
+- blue
+- violet</p><div class="chunked-text-renderer-root-expand-toggle-mask" id="fade"></div></div></div></div></div>
+      <div class="qwen-chat-message qwen-chat-message-assistant"><div class="qwen-chat-thinking-status-card-completed"><div class="qwen-chat-thinking-status-card-icon" id="tool-sign">s</div><div class="qwen-chat-thinking-status-card-title"><div class="qwen-chat-thinking-status-card-title-text" id="tool">Read some pages</div></div></div><div class="qwen-markdown qwen-markdown-loose"><div class="qwen-markdown-paragraph" dir="auto" id="share-words">Red goes first.</div></div></div>
+    </div></div><div class="share-layout-right" id="sources">Sea 3</div></div>
+</main>
+<div class="dock"><div class="message-input"><div class="message-input-wrapper"><div class="message-input-container" style="height: 32px;" id="composer"><div><div class="message-input-container-area">
+  <div class="mode-select"><div role="button" tabindex="0" aria-label="Select Mode" class="mode-select-open" id="plus">+</div></div>
+  <div class="message-input-editor" id="input-room"><textarea class="message-input-textarea" rows="1" placeholder="Ask about the sea" style="height: 32px; overflow-y: hidden;" id="input"></textarea><div class="message-input-highlight message-input-highlight-inactive" aria-hidden="true" id="input-layer"></div></div>
+  <div class="message-input-right-button"><div class="qwen-thinking-selector"><div class="qwen-chat-v2-dropdown-menu"><div class="qwen-chat-v2-dropdown-menu-trigger"><div class="qwen-chat-v2-dropdown-menu-select qwen-chat-v2-dropdown-menu-select-button qwen-chat-v2-dropdown-menu-select-size-m" id="chooser"><span class="qwen-chat-v2-dropdown-menu-select-label">Auto</span></div></div></div></div><div class="message-input-right-button-send"><div role="button" tabindex="0" aria-label="Send" class="omb__btn" id="send"><span role="img" aria-hidden="true" class="anticon omb__icon" id="send-sign">u</span></div></div></div>
+</div></div></div></div></div></div>
+<div class="ant-tooltip qwen-chat-v2-tooltip"><div class="ant-tooltip-container qwen-chat-v2-tooltip-container" role="tooltip" id="tip">Copy</div></div>
+<div class="wms-popup" id="menu"><div role="listbox" class="wms-list"><div role="option" aria-selected="false" class="wms-list__item" id="menu-item">Add a picture</div><div role="option" aria-selected="true" class="wms-list__item wms-list__item--selected" id="menu-chosen">Think longer</div><div role="option" aria-selected="false" class="wms-list__item">Answer at once</div></div></div>
+<div role="dialog" aria-label="Share" class="ant-modal qwen-chat-v2-modal" id="dialog"><div class="qwen-chat-v2-modal-container" id="dialog-box"><h2 id="dialog-title">Share this chat</h2><p>Anyone with the link can read it.</p><textarea rows="2" id="note">Only for the crew.</textarea><button class="pill qwen-chat-v2-btn" id="dialog-button">Copy the link</button></div></div>
+<script>choose('dark');</script>
+</body>
+</html>

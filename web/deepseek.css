@@ -1,0 +1,115 @@
+/*
+ * berkeDark 2.1: what DeepSeek needs besides chats.css
+ */
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  The site's variables */
+
+:root, body {
+  /* one flat ground */
+  --dsw-alias-bg-base: var(--bd-ground) !important; --dsw-alias-bg-layer-1: var(--bd-ground) !important; --dsw-alias-bg-layer-2: var(--bd-ground) !important;
+  --dsw-alias-bg-layer-3: var(--bd-ground) !important; --dsw-alias-bg-overlay: var(--bd-ground) !important; --dsw-alias-bg-module-platform: var(--bd-ground) !important;
+  --dsw-alias-bg-multi-select: var(--bd-ground) !important;
+  --dsw-alias-toast-bg: var(--bd-ground) !important; --dsw-alias-tooltip-bg: var(--bd-ground) !important; --dsw-alias-markdown-code-block: var(--bd-ground) !important;
+  --dsw-alias-markdown-code-block-banner: var(--bd-ground) !important; --dsw-alias-markdown-code-segment-selected: var(--bd-ground) !important;
+  --dsw-alias-markdown-code-segment-unselected: var(--bd-ground) !important;
+  --dsw-alias-markdown-inline-code: var(--bd-ground) !important; --dsw-alias-markdown-placeholder: var(--bd-ground) !important;
+  --dsw-alias-markdown-tag: var(--bd-ground) !important; --dsw-alias-markdown-citation: var(--bd-ground) !important;
+  --dsw-alias-button-floating-fill: var(--bd-ground) !important; --dsw-alias-button-elevated-fill: var(--bd-ground) !important;
+  --dsw-specific-sidebar-fill: var(--bd-ground) !important; --dsw-specific-input-major: var(--bd-ground) !important; --dsw-specific-login-input: var(--bd-ground) !important;
+  --dsw-specific-menu: var(--bd-ground) !important; --dsw-specific-selector: var(--bd-ground) !important; --dsw-specific-tip: var(--bd-ground) !important;
+  --dsw-alias-bg-mask-1: var(--bd-veil) !important; --dsw-alias-bg-mask-2: var(--bd-veil) !important; --dsw-alias-bg-mask-3: var(--bd-veil) !important;
+  --dsw-alias-bg-mask-photo: var(--bd-veil) !important;
+  --dsw-alias-bg-skeleton: var(--bd-line) !important;
+  /* lines */
+  --dsw-alias-border-l1: var(--bd-line) !important; --dsw-alias-border-l2: var(--bd-line) !important; --dsw-alias-border-l2-darkmode-thin: var(--bd-line) !important;
+  --dsw-alias-border-inverted: var(--bd-line) !important; --dsw-alias-border-inverted2: var(--bd-line) !important;
+  --dsw-alias-border-l3: var(--bd-edge) !important; --dsw-alias-border-l4: var(--bd-edge) !important;
+  /* words */
+  --dsw-alias-label-primary: var(--bd-base-text) !important; --dsw-alias-label-primary-dimmed: var(--bd-base-text) !important;
+  --dsw-alias-label-secondary: var(--bd-base-muted) !important;
+  --dsw-alias-label-tertiary: var(--bd-quiet) !important; --dsw-alias-label-caption: var(--bd-quiet) !important;
+  --dsw-alias-label-dimmed: var(--bd-base-disabled) !important;
+  --dsw-alias-label-primary-inverted: var(--bd-ground) !important;
+  --dsw-alias-label-primary-foreground: var(--bd-ui-button) !important;
+  --dsw-alias-brand-primary: var(--bd-chat-brand) !important; --dsw-alias-brand-text: var(--bd-chat-brand) !important;
+  --dsw-alias-button-info-fill: var(--bd-chat-brand) !important; --dsw-alias-state-business-primary: var(--bd-chat-brand) !important;
+  /* buttons: the main one is filled, the others have no box; indigo under the pointer */
+  --dsw-alias-button-primary-fill: var(--bd-bg-ui-button) !important; --dsw-alias-button-contrast-fill: var(--bd-bg-ui-button) !important;
+  --dsw-alias-button-primary-hover: var(--bd-press) !important; --dsw-alias-button-info-hover: var(--bd-press) !important;
+  --dsw-alias-button-primary-dimmed: var(--bd-base-disabled) !important;
+  --dsw-alias-button-tool-bar-fill: transparent !important; --dsw-alias-button-tool-bar-fill-invisible: transparent !important;
+  --dsw-alias-button-ghost-active-fill: transparent !important;
+  --dsw-alias-button-tool-bar-hover: var(--bd-hover) !important; --dsw-alias-button-floating-hover: var(--bd-hover) !important;
+  --dsw-alias-button-ghost-active-hover: var(--bd-hover) !important; --dsw-alias-interactive-bg-hover: var(--bd-hover) !important;
+  --dsw-alias-interactive-bg-active: var(--bd-hover) !important;
+  --dsw-alias-interactive-bg-hover-accent: var(--bd-hover) !important; --dsw-alias-interactive-bg-hover-solid: var(--bd-hover) !important;
+  --dsw-specific-sidebar-nav-item-hover: var(--bd-hover) !important;
+  --dsw-alias-button-ghost-active-border: var(--bd-chat-suggestion) !important;
+  --dsw-alias-interactive-bg-hover-danger: var(--bd-error-far) !important;
+  /* your message */
+  --dsw-specific-bubble: var(--bd-bg-chat-user-message) !important; --dsw-specific-bubble-highlight: var(--bd-bg-chat-user-message) !important;
+  /* notices */
+  --dsw-alias-state-error-primary: var(--bd-status-error) !important; --dsw-alias-state-error-secondary: var(--bd-status-error) !important;
+  --dsw-alias-state-success-primary: var(--bd-status-success) !important; --dsw-alias-state-success-secondary: var(--bd-status-success) !important;
+  --dsw-alias-state-success-tertiary: var(--bd-success-far) !important;
+  --dsw-alias-state-warn-primary: var(--bd-chat-mode-auto) !important; --dsw-alias-state-warn-secondary: var(--bd-chat-mode-auto) !important;
+  --dsw-alias-state-warn-label: var(--bd-chat-mode-auto) !important;
+  --dsw-alias-state-warn-tertiary: var(--bd-warning-far) !important;
+  --dsw-alias-state-business-tertiary: var(--bd-info-far) !important;
+  /* scrollbars */
+  --dsw-alias-scrollbar-bg-l1: var(--bd-slide) !important; --dsw-alias-scrollbar-bg-l2: var(--bd-slide) !important;
+  --dsw-alias-scrollbar-hover-l1: var(--bd-slide) !important; --dsw-alias-scrollbar-hover-l2: var(--bd-slide) !important; --scroll-color: var(--bd-slide) !important;
+  --scroll-color-hover: var(--bd-slide) !important;
+  /* the open chat in the list */
+  --dsw-specific-sidebar-nav-item-active: var(--bd-hover) !important; --dsw-specific-sidebar-nav-item-active-accent: var(--bd-hover) !important;
+  --dsw-alias-brand-primary-invert: var(--bd-chat-suggestion) !important;
+}
+
+/* ------------------------------------------------------------------ 2  The conversation */
+
+:root, body { --dsw-font-family: var(--bd-mono) !important; --ds-font-family-code: var(--bd-mono) !important; --message-list-max-width: calc(var(--bd-column) + 64px) !important; --message-list-padding-horizontal: 32px !important; }
+/* the site sets the messages 44 pixels in from the measure above and the input 32, in a narrow window 20 and 16: here both
+   begin in the same column (the site has other lists of this kind; only that of the messages names the measure) */
+.ds-virtual-list-items[style*="--message-list-max-width"] { margin-inline: 32px !important; }
+@media (max-width: 767.98px) { .ds-virtual-list-items[style*="--message-list-max-width"] { margin-inline: 16px !important; } }
+
+/* a long message of yours is cut off with a button under it: after a whole line, and not with a fade of the site's grey */
+.ds-message > div > .ds-collapsible-text { color: inherit !important; font: inherit !important; }
+.ds-collapsible-text[style*="max-height: 192px"] { max-height: round(down, 192px, var(--bd-row)) !important; }
+.ds-collapsible-text, .ds-collapsible-text * { background-image: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* links are underlined; lists inside of a list stand like all others; tasks have their hyphen; rows are as high as those of the text */
+.ds-markdown a:not(.ds-a) { text-decoration: underline 1px !important; }
+.ds-markdown :is(ul, ol) ol { list-style-position: outside !important; }
+.ds-markdown li::marker { line-height: var(--bd-row) !important; }
+.ds-markdown .ds-markdown-task-list-item { list-style: inherit !important; }
+.ds-markdown .ds-markdown-task-checkbox { margin-inline: 0 !important; }
+/* the small number of a source */
+.ds-markdown-cite { border-radius: 2px !important; }
+
+/* The line above the code stays in sight, and a strip above it hides what moves on: it would hide the upper line too, so
+   it has one of its own in the same place. */
+.md-code-block-banner-wrap::before { box-sizing: border-box; border-bottom: 1px solid var(--bd-prose-code-block-border) !important; }
+.md-code-block-banner > div { padding: 2px var(--bd-cell) !important; }
+.md-code-block pre { padding: 0 var(--bd-cell) var(--bd-size) !important; }
+
+/* the marks for jumping at the right edge stand on the page itself */
+[style*="--scroll-nav-page-padding"] > :first-child:empty { background: none !important; }
+
+/* ------------------------------------------------------------------ 3  The input and the fields */
+
+/* The site's names change with every version, so the input is known by its make: the only field with a number of rows
+   that is not one of the site's plain fields. */
+div:has(> div:not([class*="ds-textarea"]) > textarea[rows]):not([class*="ds-textarea"]) { padding-inline: 0 !important; border: solid var(--bd-base-border-focus) !important; border-width: 1px 0 !important; border-radius: 0 !important; background: var(--bd-ground) !important; box-shadow: none !important; }
+div:has(> textarea[rows]):not([class*="ds-textarea"]) {
+  position: relative; padding-inline-start: var(--bd-gutter) !important;
+  &::before { content: "❯" / ""; position: absolute; inset-inline-start: 0; top: var(--input-padding-top, 12px); color: var(--bd-chat-user-input-mark); font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono); pointer-events: none; }
+}
+div:not([class*="ds-textarea"]) > :is(textarea[rows], textarea[rows] + div) { padding-inline: 0 12px !important; }
+/* the field hangs in its room and is as wide as all of it, but begins after the mark */
+div:not([class*="ds-textarea"]) > textarea[rows] { width: calc(100% - var(--bd-gutter)) !important; }
+:is(.ds-input, .ds-textarea, .ds-collapsible-text-toggle-button > div) { border-radius: 2px !important; }
+
+}

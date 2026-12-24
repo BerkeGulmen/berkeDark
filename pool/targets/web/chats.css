@@ -1,0 +1,479 @@
+/*
+ * berkeDark 2.1
+ *
+ * What six chat pages have in common: ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi as berkeDark looks in the terminal. It
+ * is the look of claude.ai (berkedark.css): one flat ground, one monospace type, thin blue lines instead of boxes, and the
+ * same colour for the same kind of thing. The names of all six sites stand side by side here; on each page only its own
+ * are found. What a single site needs besides stands in a file of its own (chatgpt.css, gemini.css, grok.css, qwen.css,
+ * deepseek.css, kimi.css), which is read after this one.
+ *
+ *   1  Size and colours: what you may want to change
+ *   2  Measures and type
+ *   3  The page: ground, frame, titles
+ *   4  Your messages
+ *   5  The answer: marks, headings, lists, tables, quotes, code words, links
+ *   6  Blocks of code
+ *   7  The input
+ *   8  Cursor, selection, scrollbars
+ *   9  What the script finds: numbers, dates, paths, commands
+ *
+ * An extension's stylesheet is read before those of the site, so what must hold carries "!important". Printing is left
+ * alone (everything is inside "screen").
+ */
+
+/* The type comes with the package: JetBrains Mono, cut down to its letters and signs (see fonts/OFL.txt). */
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: normal; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 400; font-style: italic; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 700; font-style: normal; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "berkeDark Mono"; font-weight: 700; font-style: italic; font-display: block; src: url("chrome-extension://__MSG_@@extension_id__/fonts/berkedark-mono-700-italic.woff2") format("woff2"); }
+
+/* Rules in this layer only fill in where the site gives no colour of its own. */
+@layer berkedark;
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  Size and colours */
+
+/* The size of the conversation and the input. Lines, marks and the width of the column follow from it. */
+:root { --bd-size: .9375rem; }                                    /* 15 px */
+@media (min-width: 1100px) { :root { --bd-size: 1rem; } }         /* 16 px */
+@media (min-width: 1500px) { :root { --bd-size: 1.125rem; } }     /* 18 px */
+
+/* Every colour of this file stands here, once. The names are the classes of berkeDark's pool, the list from which all
+   berkeDark themes are written: prose.number is --bd-prose-number, and a ground begins with --bd-bg-. */
+:root {
+  /* the page */
+  --bd-bg-base-background: @{bg:base.background};  --bd-base-text: @{base.text};          --bd-base-bright: @{base.bright};
+  --bd-base-muted: @{base.muted};          --bd-base-faint: @{base.faint};         --bd-base-disabled: @{base.disabled};
+  --bd-base-cursor: @{base.cursor};         --bd-bg-base-selection: @{bg:base.selection};  --bd-base-border-focus: @{base.border.focus};
+  --bd-blue: @{=blue};   /* no class but a colour of the palette: the window's frame, and what has the focus */
+
+  /* the answer */
+  --bd-prose-text: @{prose.text};          --bd-prose-strong: @{prose.strong};        --bd-prose-emphasis: @{prose.emphasis};
+  --bd-prose-heading-1: @{prose.heading.1};     --bd-prose-heading-2: @{prose.heading.2};     --bd-prose-heading-3: @{prose.heading.3};
+  --bd-prose-heading-4: @{prose.heading.4};     --bd-prose-heading-5: @{prose.heading.5};     --bd-prose-heading-6: @{prose.heading.6};
+  --bd-prose-heading-line: @{prose.heading.line};  --bd-prose-label: @{prose.label};         --bd-prose-strong-emphasis: @{prose.strong-emphasis};
+  --bd-prose-strike: @{prose.strike};        --bd-prose-code-inline: @{prose.code.inline};   --bd-prose-path: @{prose.path};
+  --bd-prose-number: @{prose.number};        --bd-prose-date: @{prose.date};          --bd-prose-rule: @{prose.rule};
+  --bd-prose-link-text: @{prose.link.text};     --bd-prose-link-bare: @{prose.link.bare};     --bd-prose-list-bullet: @{prose.list.bullet};
+  --bd-prose-list-number: @{prose.list.number};   --bd-prose-task-open: @{prose.task.open};     --bd-prose-task-done: @{prose.task.done};
+  --bd-prose-table-header: @{prose.table.header};  --bd-prose-table-border: @{prose.table.border};  --bd-prose-quote-text: @{prose.quote.text};
+  --bd-prose-quote-bar: @{prose.quote.bar};     --bd-prose-key: @{prose.key};           --bd-bg-prose-key: @{bg:prose.key};
+  --bd-prose-code-block-border: @{prose.code.block.border};
+
+  /* your words */
+  --bd-bg-chat-user-message: @{bg:chat.user.message};      --bd-chat-user-message-text: @{chat.user.message.text};  --bd-chat-user-message-mark: @{chat.user.message.mark};
+  --bd-chat-user-message-border: @{chat.user.message.border};  --bd-chat-user-input-text: @{chat.user.input.text};    --bd-chat-user-input-mark: @{chat.user.input.mark};
+  --bd-chat-user-input-mark-busy: @{chat.user.input.mark.busy};
+
+  /* while the answer is made */
+  --bd-chat-assistant-mark: @{chat.assistant.mark};  --bd-chat-tool-name: @{chat.tool.name};     --bd-chat-tool-argument: @{chat.tool.argument};
+  --bd-chat-tool-summary: @{chat.tool.summary};    --bd-chat-brand: @{chat.brand};         --bd-chat-emblem: @{chat.emblem};
+  --bd-chat-suggestion: @{chat.suggestion};      --bd-chat-mode-auto: @{chat.mode.auto};     --bd-chat-mode-plan: @{chat.mode.plan};
+  --bd-chat-mode-accept: @{chat.mode.accept};     --bd-chat-dialog-title: @{chat.dialog.title};  --bd-chat-dialog-option-selected: @{chat.dialog.option.selected};
+  --bd-chat-usage-used: @{chat.usage.used};      --bd-status-error: @{status.error};       --bd-status-success: @{status.success};
+  --bd-status-running: @{status.running};       --bd-status-info: @{status.info};        --bd-chat-agent-6: @{chat.agent.6};
+  --bd-chat-agent-7: @{chat.agent.7};
+
+  /* commands of the shell */
+  --bd-command-name: @{command.name};      --bd-command-option: @{command.option};  --bd-command-string: @{command.string};
+  --bd-command-variable: @{command.variable};  --bd-command-path: @{command.path};    --bd-command-operator: @{command.operator};
+  --bd-command-number: @{command.number};    --bd-command-comment: @{command.comment};
+
+  /* code */
+  --bd-code-text: @{code.text};               --bd-code-comment: @{code.comment};              --bd-code-keyword: @{code.keyword};
+  --bd-code-string: @{code.string};             --bd-code-string-escape: @{code.string.escape};        --bd-code-number: @{code.number};
+  --bd-code-constant-language: @{code.constant.language};  --bd-code-function-definition: @{code.function.definition};  --bd-code-function-call: @{code.function.call};
+  --bd-code-parameter: @{code.parameter};          --bd-code-decorator: @{code.decorator};            --bd-code-class: @{code.class};
+  --bd-code-type: @{code.type};               --bd-code-variable: @{code.variable};             --bd-code-property-key: @{code.property.key};
+  --bd-code-punctuation: @{code.punctuation};        --bd-code-tag: @{code.tag};
+
+  /* changes in files */
+  --bd-bg-diff-added: @{bg:diff.added};    --bd-bg-diff-added-word: @{bg:diff.added.word};    --bd-diff-added-mark: @{diff.added.mark};
+  --bd-bg-diff-removed: @{bg:diff.removed};  --bd-bg-diff-removed-word: @{bg:diff.removed.word};  --bd-diff-removed-mark: @{diff.removed.mark};
+  --bd-diff-gutter: @{diff.gutter};
+
+  /* what is pressed */
+  --bd-ui-button: @{ui.button};    --bd-bg-ui-button: @{bg:ui.button};   --bd-ui-badge: @{ui.badge};
+  --bd-bg-ui-badge: @{bg:ui.badge};  --bd-ui-tab-active: @{ui.tab.active};  --bd-ui-scrollbar: @{ui.scrollbar};
+}
+
+/* ------------------------------------------------------------------ 2  Measures and type */
+
+:root {
+  /* tones between two colours, as in berkedark.css */
+  --bd-ground: var(--bd-bg-base-background);
+  --bd-quiet: color-mix(in srgb, var(--bd-chat-tool-summary) 85%, var(--bd-base-bright));
+  --bd-ink-2: color-mix(in srgb, var(--bd-base-text) 60%, var(--bd-base-muted));            /* between text and hint */
+  --bd-line: color-mix(in srgb, var(--bd-base-border-focus) 35%, var(--bd-ground));
+  --bd-edge: color-mix(in srgb, var(--bd-base-border-focus) 50%, var(--bd-ground));
+  --bd-hover: var(--bd-bg-base-selection);                                                  /* under the pointer */
+  --bd-press: color-mix(in srgb, var(--bd-bg-ui-button) 80%, var(--bd-base-bright));        /* the main button under the pointer */
+  --bd-slide: color-mix(in srgb, var(--bd-ui-scrollbar) 45%, var(--bd-ground));             /* scrollbars */
+  --bd-veil: color-mix(in srgb, var(--bd-chat-user-message-border) 70%, transparent);       /* over the page, behind a dialog */
+  --bd-error-far: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%);         /* grounds of notices */
+  --bd-success-far: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%);
+  --bd-warning-far: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%);
+  --bd-info-far: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%);
+
+  /* The grid: a letter is .6 of its size wide, a line 1.42 of it high. Marks stand in the first two columns, then
+     94 letters of text. Where there is less room, the column is as wide as the room. */
+  --bd-cell: calc(var(--bd-size) * .6);
+  --bd-row: round(calc(var(--bd-size) * 1.42), 1px);
+  --bd-gutter: calc(var(--bd-cell) * 2);
+  --bd-column: calc(var(--bd-cell) * 96);
+  --bd-mono: "berkeDark Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, var(--bd-mono-east,) monospace;
+}
+/* Letters that JetBrains Mono does not have: on a Japanese, Chinese or Korean page they come from a good font of the
+   computer; and since the type of these languages has no italic, they stay upright where berkeDark slants text. */
+:root:lang(ja) { --bd-mono-east: "BIZ UDGothic", "Hiragino Sans", "Noto Sans Mono CJK JP", "Noto Sans CJK JP", "Noto Sans JP", "IBM Plex Sans JP",; }
+:root:lang(zh) { --bd-mono-east: "PingFang SC", "Microsoft YaHei", "Noto Sans Mono CJK SC", "Noto Sans CJK SC", "Noto Sans SC",; }
+:root:is(:lang(zh-TW), :lang(zh-HK), :lang(zh-Hant)) { --bd-mono-east: "PingFang TC", "Microsoft JhengHei", "Noto Sans Mono CJK TC", "Noto Sans CJK TC", "Noto Sans TC",; }
+:root:lang(ko) { --bd-mono-east: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans Mono CJK KR", "Noto Sans CJK KR", "Noto Sans KR",; }
+:root:is(:lang(ja), :lang(zh), :lang(ko)) { font-synthesis-style: none !important; }
+
+/* One monospace type for everything, but not for formulas, not for the words in a drawing, whose places the site has measured
+   with its own letters, and not for fonts whose letters are pictures (Gemini's signs, those of Qwen's editor).
+   The sites draw their letters a little closer or wider; here they would leave the columns. Arrows and comparison signs stay
+   the characters they are, as in the terminal ("none" would also part Arabic letters); each "font" further below sets this
+   back, so it is said again there. */
+body, body :where(:not(.katex, .katex *, math, math *, mjx-container, mjx-container *, text, tspan, [style*="font-variation-settings"], .google-symbols, .lumi-symbols, [class*="lm-icon-"], .enterprise-icon, mat-icon, gem-icon *, .codicon)) { font-family: var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; letter-spacing: normal !important; }
+
+/* ------------------------------------------------------------------ 3  The page */
+
+/* also the parts for which a site says it again */
+:root, body, [data-theme] { color-scheme: dark !important; }
+/* The boxes that fill the page on ChatGPT and Qwen are named too: should a site rename the variable behind them, cream words
+   would stand on its white. */
+:root, body, [data-testid="ds-document-layout"], #ds-sidebar, .share-layout, .desktop-layout-content-inner, .splitter-container, .splitter-container-left-panel, .home-page-layout-main { background-color: var(--bd-ground) !important; }
+body { color: var(--bd-base-text) !important; }
+
+/* the window's frame */
+body::after { content: ""; position: fixed; inset: 0; z-index: 2147483647; border: 1px solid var(--bd-blue); pointer-events: none; }
+
+/* Titles are blue; the greeting on the start page is a title too. Not on the page that asks whether you are human (DeepSeek
+   shows one at times): there they stand on a white card. */
+@layer berkedark {
+  :is(h1, h2, h3, h4):not(#captcha-container *) { color: var(--bd-chat-brand); }
+}
+body h1:where(:not(#captcha-container *)) { color: var(--bd-chat-brand) !important; font-size: calc(var(--bd-size) * 1.33) !important; line-height: 1.42 !important; letter-spacing: 0 !important; }
+
+/* corners are square; only pictures, dots and switches are round */
+body :is(
+  a, button, [role="button"], [role="menu"], [role="listbox"], [role="dialog"], [role="tooltip"], [role="tablist"], [role^="menuitem"], [role="option"], [role="tab"],
+  dialog, [popover], textarea, select, input:not([type="radio"])
+):not([role="switch"], [role="radio"], :has(> img)),
+body :is(button, [role="button"]):not([role="switch"], [role="radio"]) > :is(span, div):not(:has(> img)),
+body :is(nav, aside) :is(a, li):not(:has(> img)) { border-radius: 2px !important; }
+
+/* what the keyboard has reached has the window's blue around it; a locked button has grey words */
+:focus-visible { outline-color: var(--bd-blue) !important; }
+:is(button, [role="button"]):is(:disabled, [aria-disabled="true"]) { color: var(--bd-base-disabled) !important; }
+
+/* the open page in the list at the side is turquoise, with a mark in front instead of a filled pill */
+:is(nav, aside) [aria-current="page"],
+.next-sidebar-nav-item:is(.router-link-active, .is-active) {   /* Kimi says it by a name */
+  position: relative; background: none !important; color: var(--bd-chat-suggestion) !important;
+  & * { color: inherit !important; }
+  &::after { content: "❯" / ""; position: absolute; inset: 50% auto auto 0; translate: 0 -50%; border: 0; background: none; color: var(--bd-chat-suggestion); font: 400 12px / 1 var(--bd-mono); opacity: 1; pointer-events: none; }
+}
+
+/* Dialogs have the window's blue frame and a white title; what is chosen in a menu is lavender, a chosen tab ice blue. The
+   frame lies inside the edge: over the site's own line, or where there is none. (On ChatGPT and Qwen the box of a dialog is a
+   part inside of it: see their files.) */
+:is(dialog, [role="dialog"], [role="alertdialog"]):not([data-bottom-sheet], .ant-modal) { outline: 1px solid var(--bd-blue) !important; outline-offset: -1px !important; }
+:is(dialog, [role="dialog"], [role="alertdialog"]) :is(h1, h2) { color: var(--bd-chat-dialog-title) !important; }
+:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"], [role="option"][aria-selected="true"] { color: var(--bd-chat-dialog-option-selected) !important; }
+[role="tab"][aria-selected="true"] { color: var(--bd-ui-tab-active) !important; }
+/* what a button says under the pointer: a thin line shows where the box ends (Grok gives it no role, Gemini gives it to a box
+   around it) */
+:is([role="tooltip"], [data-base-ui-focusable][data-side]:not([role]), .mat-mdc-tooltip-surface, .ds-tooltip) { outline: 1px solid var(--bd-edge) !important; outline-offset: -1px !important; border-radius: 2px !important; background: var(--bd-ground) !important; color: var(--bd-base-text) !important; }
+
+/* ------------------------------------------------------------------ 4  Your messages */
+
+/* a wine band across the column between two black lines, italic turquoise words, a white mark */
+:is(
+  [data-user-message-bubble],                                                /* ChatGPT */
+  .user-query-bubble-with-background, [data-testid="user-prompt-bubble"],    /* Gemini, signed in and not */
+  [data-testid="user-message"],                                              /* Grok */
+  .chat-user-message,                                                        /* Qwen */
+  .ds-message > div:has(> .ds-collapsible-text),                             /* DeepSeek */
+  .user-content:not(.user-content--recording-only)                           /* Kimi */
+) {
+  position: relative; box-sizing: border-box; width: 100% !important; max-width: none !important; min-height: 0 !important;
+  margin-inline: 0 !important; padding-block: 3px !important; padding-inline: var(--bd-gutter) 9px !important;
+  border: solid var(--bd-chat-user-message-border) !important; border-width: 3px 0 !important; border-inline-end-width: 2px !important; border-radius: 0 !important;
+  background: var(--bd-bg-chat-user-message) !important; box-shadow: none !important;
+  color: var(--bd-chat-user-message-text) !important; font: italic 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; text-align: start; text-wrap: pretty;
+
+  &::before { content: "▶\FE0E" / ""; position: absolute; inset-inline-start: 0; top: 3px; color: var(--bd-chat-user-message-mark); font-style: normal; pointer-events: none; }
+  &:dir(rtl)::before { content: "◀\FE0E" / ""; }
+}
+/* The words in it. This stands apart, because a rule may look into an element with :has() only for that element itself:
+   for the elements inside it the browser would go through the whole page again at every new line of an answer. */
+:is([data-user-message-bubble], .user-query-bubble-with-background, [data-testid="user-prompt-bubble"], [data-testid="user-message"], .chat-user-message, .ds-collapsible-text, .user-content) {
+  & :is(p, span, div, li, ul, ol):not(button *, [role="button"] *) { color: inherit !important; font: inherit !important; letter-spacing: inherit; }
+  & p { margin: 0 !important; padding: 0 !important; }
+}
+
+/* ------------------------------------------------------------------ 5  The answer */
+
+/* a turquoise dot in the first column, words from the third */
+:is(
+  [data-markdown-text-style="assistant-message"], [data-assistant-markdown-root],    /* ChatGPT, signed in and not */
+  .markdown-main-panel, [data-model-response-turn-id],                               /* Gemini, signed in and not */
+  [data-testid="side-panel-deep-research-content"],                                  /* Gemini, a research report */
+  [data-response-markdown],                                                          /* Grok */
+  .qwen-markdown,                                                                    /* Qwen */
+  .ds-markdown,                                                                      /* DeepSeek */
+  .markdown:where(.segment-assistant .markdown-container:not(.toolcall-container *) > *)    /* Kimi, but not its thoughts */
+) {
+  position: relative; box-sizing: border-box; padding-inline-start: var(--bd-gutter) !important;
+  color: var(--bd-prose-text) !important; font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; letter-spacing: 0 !important;
+
+  &::before { content: "●" / ""; position: absolute; inset-inline-start: 0; top: 0; color: var(--bd-chat-assistant-mark); font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono); pointer-events: none; }
+
+  & :is(p, li, dd, dt, td, th, .qwen-markdown-paragraph, .paragraph) { font-size: var(--bd-size) !important; line-height: var(--bd-row) !important; letter-spacing: 0 !important; }
+  /* ("pre *" stands first here and in section 6: a long page is mostly words of code, and at those the browser can stop there) */
+  & :is(p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, blockquote) span:not(pre *, .katex, .katex *, .ds-markdown-cite, .ds-markdown-cite *, [data-testid="json-yaml-tree-view"] *, [style*="font-variation-settings"]) { font-size: inherit !important; line-height: inherit !important; letter-spacing: 0 !important; }
+  & :is(p, li, dd, dt, td, .qwen-markdown-paragraph, .paragraph) { color: inherit !important; }
+
+  /* no other space than the empty line, which stands further below and must weigh more than this */
+  & :where(p, ul, ol, dl, dd, pre, table, blockquote, figure, hr, h1, h2, h3, h4, h5, h6, .qwen-markdown-paragraph, .paragraph) { margin-block: 0 !important; }
+
+  /* headings are as large as the text and stand out by their colours */
+  & :is(h1, h2, h3, h4, h5, h6):not(.sr-only) {
+    padding: 0 !important; border: 0 !important; color: var(--bd-title) !important;
+    font: 700 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; letter-spacing: 0 !important;
+  }
+  & :is(h1, h2, h3, h4, h5, h6) span { color: inherit !important; font-weight: inherit !important; }
+  & h1 { --bd-title: var(--bd-prose-heading-1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  & h1:not(.sr-only) { font-style: italic !important; }
+  & h2 { --bd-title: var(--bd-prose-heading-2); }
+  & h3 { --bd-title: var(--bd-prose-heading-3); }
+  & h4 { --bd-title: var(--bd-prose-heading-4); }
+  & h5 { --bd-title: var(--bd-prose-heading-5); }
+  & h5:not(.sr-only) { font-weight: 400 !important; }
+  & h6 { --bd-title: var(--bd-prose-heading-6); }
+
+  & :is(strong, b) { color: var(--bd-prose-strong) !important; font-weight: 700 !important; }
+  & :is(em, i):where(:not([class*="icon"])) { color: var(--bd-prose-emphasis) !important; font-style: italic; }
+  & :is(em, i) :is(strong, b), & :is(strong, b) :is(em, i) { color: var(--bd-prose-strong-emphasis) !important; }
+  & :is(del, s) { color: var(--bd-prose-strike) !important; }
+  & :is(h1, h2, h3, h4, h5, h6, th, a, blockquote) :is(strong, b, em, i) { color: inherit !important; }
+
+  /* code words have a colour of their own and no box; keys look like keys */
+  & :is(code:not(pre *, [data-language], [data-code-language]), [data-markdown-copy="inline-code"]) { display: inline; position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--bd-prose-code-inline) !important; font: inherit !important; vertical-align: baseline !important; }
+  & kbd { padding: 0 1ch; border: 0; border-radius: 2px; background: var(--bd-bg-prose-key); box-shadow: none; color: var(--bd-prose-key); font: 700 1em var(--bd-mono); }
+
+  /* lists: red hyphens and numbers, under the words (one that has a role is something else, a row of pictures for example) */
+  & :is(ul, ol):not([role]) { margin-inline: 0 !important; font-size: var(--bd-size) !important; }
+  & ul:not([role]) { padding-inline-start: 2ch !important; list-style-type: "- " !important; }
+  & ol:not([role]) { padding-inline-start: 3ch !important; list-style-type: decimal; }
+  & ol:has(> li:nth-child(100)) { padding-inline-start: 5ch !important; }
+  & ol[start] { padding-inline-start: calc((2 + max(1, round(up, log(max(1, attr(start type(<number>), 1)) + 1, 10), 1))) * 1ch) !important; }
+  & li:not([role]) { margin: 0 !important; padding: 0 !important; }
+  & li::marker { color: var(--bd-prose-list-bullet) !important; font-weight: 400; }
+  & ol > li::marker { color: var(--bd-prose-list-number) !important; }
+
+  /* tasks: after the hyphen an orange circle, and a green tick when done */
+  & li input[type="checkbox"] { appearance: none; width: calc(var(--bd-cell) * 2); height: auto; margin: 0; border: 0; background: none; opacity: 1; vertical-align: baseline; }
+  & li input[type="checkbox"]::before { content: "○" / ""; color: var(--bd-prose-task-open); font: 400 var(--bd-size) / 1 var(--bd-mono); }
+  & li input[type="checkbox"]:checked::before { content: "✓" / ""; color: var(--bd-prose-task-done); }
+
+  /* tables: a full grid of thin grey lines, heads in ice blue (one that has a role is something else, the days of a month for
+     example) */
+  & table:not([role], [aria-hidden]) {
+    width: auto !important; min-width: 0 !important; border: 0 !important; border-collapse: collapse !important; background: none !important; font-size: var(--bd-size) !important; line-height: var(--bd-row) !important;
+    & :is(thead, tbody, tr) { border: 0 !important; background: none !important; }
+    & :is(th, td) { min-width: 12ch !important; max-width: none !important; padding: 2px 1ch !important; border: 1px solid var(--bd-prose-table-border) !important; background: none !important; vertical-align: top; }
+  }
+  & th { color: var(--bd-prose-table-header) !important; font-weight: 700 !important; text-align: start; }
+  & th span { color: inherit !important; font-weight: inherit !important; }
+
+  /* quotes, rules, links */
+  & blockquote { margin-inline: 0 !important; padding-block: 0 !important; padding-inline: calc(2ch - 3px) 0 !important; border: 0 !important; border-inline-start: 3px solid var(--bd-prose-quote-bar) !important; border-radius: 0 !important; background: none !important; color: var(--bd-prose-quote-text) !important; font-size: var(--bd-size) !important; font-style: italic; }
+  & blockquote::before, & blockquote::after { content: none !important; }
+  & hr { height: 0 !important; border: 0 !important; border-top: 1px solid var(--bd-prose-rule) !important; background: none !important; }
+  & a { color: var(--bd-prose-link-text) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+}
+
+/* an empty line between all blocks of an answer: here stand the elements that hold the blocks side by side */
+:is(
+  [data-markdown-text-style="assistant-message"], [data-assistant-markdown-root] > div > div,
+  .markdown-main-panel, [data-model-response-turn-id] > div > div,
+  [data-testid="side-panel-deep-research-content"], [data-testid="side-panel-deep-research-content"] > [data-inline-copy-host],
+  [data-markdown-row] > div,
+  .qwen-markdown,
+  .ds-markdown,
+  .markdown:where(.segment-assistant .markdown-container:not(.toolcall-container *) > *),
+  :is([data-assistant-markdown-root], [data-markdown-text-style="assistant-message"], .markdown-main-panel, [data-model-response-turn-id], [data-testid="side-panel-deep-research-content"], [data-response-markdown], .qwen-markdown, .ds-markdown, .markdown) blockquote
+) {
+  & > * { margin-block: 0 !important; }
+  & > * + *:not(br) { margin-block-start: var(--bd-row) !important; }
+}
+
+/* ------------------------------------------------------------------ 6  Blocks of code */
+
+/* letters as large as the text's, a thin grey line around, the page's ground */
+:is(
+  [data-code-block], [data-assistant-markdown-root] div:has(> pre),    /* ChatGPT */
+  .code-block, [data-testid="code-block"],                             /* Gemini */
+  [data-code-card],                                                    /* Grok */
+  .qwen-markdown-code,                                                 /* Qwen */
+  .md-code-block,                                                      /* DeepSeek */
+  .segment-code                                                        /* Kimi */
+) { margin-inline: 0 !important; padding: 0 !important; border: 1px solid var(--bd-prose-code-block-border) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--bd-code-text) !important; }
+
+:is(
+  [data-markdown-text-style="assistant-message"], [data-assistant-markdown-root], .markdown-main-panel, [data-testid="code-block"],
+  [data-testid="side-panel-deep-research-content"], [data-response-markdown], .qwen-markdown, .ds-markdown, .segment-code
+) :is(pre, pre code, code[data-language]) {
+  background: none !important; color: var(--bd-code-text) !important; font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; letter-spacing: 0 !important; text-shadow: none !important;
+}
+
+/* The line above the code, with the language in slanted grey. It stays in sight while the code moves on below it, so it
+   needs the page's ground. */
+:is(
+  [data-code-block] > [data-markdown-copy="exclude"], [data-assistant-markdown-root] div:has(+ pre),
+  .code-block-decoration,
+  [data-code-card] > div:first-child,
+  .qwen-markdown-code-header-wrapper, .qwen-markdown-code-header,
+  .md-code-block-banner-wrap, .md-code-block-banner,
+  .segment-code-header, .segment-code-header-content
+) { border-radius: 0 !important; background: var(--bd-ground) !important; }
+.qwen-markdown-code-body { border-radius: 0 !important; background: none !important; }
+:is(
+  [data-code-block] > [data-markdown-copy="exclude"], [data-assistant-markdown-root] div:has(+ pre),
+  .code-block-decoration, [data-code-card] > div:first-child, .qwen-markdown-code-header, .md-code-block-banner, .segment-code-header-content
+) { color: var(--bd-quiet) !important; font: italic 400 calc(var(--bd-size) * .85) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; }
+/* what stands in that line; apart, because of the ":has()" above (see section 4) */
+:is(
+  [data-code-block] > [data-markdown-copy="exclude"], [data-assistant-markdown-root] [data-message-content-controls] + div:not([tabindex]),
+  .code-block-decoration, [data-code-card] > div:first-child, .qwen-markdown-code-header, .md-code-block-banner, .segment-code-header-content
+) {
+  & span:not(pre *, button *, [role="button"] *) { margin-inline: 0 !important; color: inherit !important; font: inherit !important; }
+  & :is(button, [role="button"]) { font-style: normal !important; }
+}
+
+/* DeepSeek and Kimi already name the kinds of words in code, both in the same way: they get the pool's colours without the
+   script. */
+:is(.md-code-block, .segment-code) .token {
+  color: var(--bd-code-text) !important; background: none !important; font-style: normal !important;
+  &:is(.comment, .prolog, .cdata) { color: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important; }
+  &:is(.keyword, .atrule, .important, .rule) { color: var(--bd-code-keyword) !important; }
+  &:is(.string, .char, .attr-value, .template-string, .regex, .url) { color: var(--bd-code-string) !important; }
+  &:is(.number) { color: var(--bd-code-number) !important; }
+  &:is(.boolean, .constant, .symbol, .nil) { color: var(--bd-code-constant-language) !important; }
+  &:is(.function) { color: var(--bd-code-function-call) !important; }
+  &:is(.class-name, .namespace) { color: var(--bd-code-class) !important; }
+  &:is(.builtin) { color: var(--bd-code-type) !important; }
+  &:is(.decorator, .annotation) { color: var(--bd-code-decorator) !important; }
+  &:is(.property, .attr-name, .key) { color: var(--bd-code-property-key) !important; }
+  &:is(.variable) { color: var(--bd-code-variable) !important; }
+  &:is(.parameter) { color: var(--bd-code-parameter) !important; }
+  &:is(.punctuation, .operator) { color: var(--bd-code-punctuation) !important; }
+  &:is(.tag) { color: color-mix(in srgb, var(--bd-code-tag) 50%, var(--bd-base-bright)) !important; }
+  &:is(.inserted) { color: var(--bd-diff-added-mark) !important; }
+  &:is(.deleted) { color: var(--bd-diff-removed-mark) !important; }
+}
+
+/* ------------------------------------------------------------------ 7  The input */
+
+/* no box: a bright blue line above and below */
+:is(
+  [data-composer-surface-variant], form[data-mobile-composer],    /* ChatGPT, signed in and not */
+  .input-area, form > div:has([data-test-id="prompt-input"]),     /* Gemini, signed in and not */
+  form[data-composer],                                            /* Grok */
+  .message-input-container,                                       /* Qwen */
+  .chat-editor-content                                            /* Kimi */
+) { padding-inline: 0 !important; border: solid var(--bd-base-border-focus) !important; border-width: 1px 0 !important; border-radius: 0 !important; background: var(--bd-ground) !important; box-shadow: none !important; }
+
+/* the prompt mark in the first column, your words from the third: here stand the elements that hold nothing but the words */
+:is(
+  [data-composer-input],
+  rich-textarea, div:has(> [data-test-id="prompt-input"]),
+  [data-testid="chat-input"],
+  .message-input-editor,
+  .chat-input-editor-content
+) {
+  position: relative; padding-inline-start: var(--bd-gutter) !important;
+  &::before { content: "❯" / ""; position: absolute; inset-inline-start: 0; top: var(--bd-first, 0px); color: var(--bd-chat-user-input-mark); font: 400 var(--bd-size) / var(--bd-row) var(--bd-mono); pointer-events: none; }
+}
+
+/* What you type is green and italic; the hint before it is grey and upright. The fields are named, because a document that you
+   write together with the site is a field too. */
+:is(
+  [data-composer-input], [data-mobile-composer-prompt],                      /* ChatGPT, signed in and not */
+  rich-textarea [contenteditable="true"], [data-test-id="prompt-input"],     /* Gemini, signed in and not */
+  [data-testid="chat-input"] [contenteditable="true"],                       /* Grok */
+  .message-input-textarea,                                                   /* Qwen */
+  div:not([class*="ds-textarea"]) > textarea.ds-scroll-area,                 /* DeepSeek */
+  .chat-input-editor                                                         /* Kimi */
+) {
+  color: var(--bd-chat-user-input-text) !important; font: italic 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; letter-spacing: 0 !important;
+}
+/* The words in it; apart, because below a list of names the browser would try this rule at every element of the page. */
+[data-composer-input] :is(p, span), rich-textarea [contenteditable="true"] :is(p, span), [data-test-id="prompt-input"] :is(p, span),
+[data-testid="chat-input"] [contenteditable="true"] :is(p, span), .chat-input-editor :is(p, span) { color: inherit !important; font: inherit !important; }
+/* what you type elsewhere, your instructions for example, is green too, but as large as the site shows it */
+textarea { color: var(--bd-chat-user-input-text) !important; }
+::placeholder { color: var(--bd-quiet) !important; font-style: normal !important; opacity: 1 !important; }
+[data-placeholder]::before, [data-placeholder] ::before { color: var(--bd-quiet) !important; font: normal 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; }
+
+/* the arrow that leads to the end of the conversation lies over its words: a thin line shows where it ends (ChatGPT, Grok, Kimi) */
+:is([data-scroll-to-bottom] > span, [data-testid="transcript-scroll-to-bottom"] button, .chat-action .to-bottom) { box-shadow: inset 0 0 0 1px var(--bd-edge) !important; }
+
+/* ------------------------------------------------------------------ 8  Cursor, selection, scrollbars */
+
+:root, :is([contenteditable="true"], textarea, input) { caret-color: var(--bd-base-cursor) !important; caret-shape: block; }
+@supports (caret-shape: block) { ::placeholder, [data-placeholder]::before, [data-placeholder]::after { text-indent: 1ch !important; } }  /* it stands on the first cell of an empty input; the hint begins behind it */
+::selection { background-color: var(--bd-bg-base-selection) !important; color: var(--bd-base-bright) !important; }
+@layer berkedark {
+  :root { scrollbar-color: var(--bd-slide) transparent; }
+}
+
+/* ------------------------------------------------------------------ 9  What the script finds */
+
+/* berkedark.js names these places in the answers, once you have said yes to it. Without it only these colours are missing.
+   A highlight cannot make letters bold or slanted. */
+:root::highlight(bd-prose-number) { color: var(--bd-prose-number); }
+:root::highlight(bd-prose-date) { color: var(--bd-prose-date); }
+:root::highlight(bd-prose-label) { color: var(--bd-prose-label); }
+:root::highlight(bd-prose-heading-line) { color: var(--bd-prose-heading-line); }
+:root::highlight(bd-prose-path) { color: var(--bd-prose-path); }
+:root::highlight(bd-prose-link-bare) { color: var(--bd-prose-link-bare); }
+
+:root::highlight(bd-command-name) { color: var(--bd-command-name); }
+:root::highlight(bd-command-option) { color: var(--bd-command-option); }
+:root::highlight(bd-command-string) { color: var(--bd-command-string); }
+:root::highlight(bd-command-variable) { color: var(--bd-command-variable); }
+:root::highlight(bd-command-path) { color: var(--bd-command-path); }
+:root::highlight(bd-command-operator) { color: var(--bd-command-operator); }
+:root::highlight(bd-command-number) { color: var(--bd-command-number); }
+:root::highlight(bd-command-comment) { color: color-mix(in srgb, var(--bd-command-comment) 90%, var(--bd-base-bright)); }
+
+:root::highlight(bd-code-text) { color: var(--bd-code-text); }
+:root::highlight(bd-code-comment) { color: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)); }
+:root::highlight(bd-code-keyword) { color: var(--bd-code-keyword); }
+:root::highlight(bd-code-string) { color: var(--bd-code-string); }
+:root::highlight(bd-code-string-escape) { color: var(--bd-code-string-escape); }
+:root::highlight(bd-code-number) { color: var(--bd-code-number); }
+:root::highlight(bd-code-constant-language) { color: var(--bd-code-constant-language); }
+:root::highlight(bd-code-function-definition) { color: var(--bd-code-function-definition); }
+:root::highlight(bd-code-function-call) { color: var(--bd-code-function-call); }
+:root::highlight(bd-code-parameter) { color: var(--bd-code-parameter); }
+:root::highlight(bd-code-decorator) { color: var(--bd-code-decorator); }
+:root::highlight(bd-code-class) { color: var(--bd-code-class); }
+:root::highlight(bd-code-type) { color: var(--bd-code-type); }
+:root::highlight(bd-code-variable) { color: var(--bd-code-variable); }
+:root::highlight(bd-code-property-key) { color: var(--bd-code-property-key); }
+:root::highlight(bd-code-punctuation) { color: var(--bd-code-punctuation); }
+:root::highlight(bd-code-tag) { color: color-mix(in srgb, var(--bd-code-tag) 50%, var(--bd-base-bright)); }  /* too dark to read here as it is */
+
+/* Whoever asks the computer for more contrast gets brighter lines and hints. */
+@media (prefers-contrast: more) {
+  :root { --bd-quiet: var(--bd-base-text); --bd-line: var(--bd-base-border-focus); --bd-edge: var(--bd-base-border-focus); --bd-base-disabled: var(--bd-base-muted); }
+}
+
+}

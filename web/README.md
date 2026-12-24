@@ -1,6 +1,6 @@
-# berkeDark on claude.ai
+# berkeDark on AI chats and GitHub
 
-An extension for Chrome and the browsers built on it. It makes the web chat look like Claude Code in a berkeDark terminal: a stylesheet gives the look, and a small script finds the words that get a colour of their own.
+An extension for Chrome, Microsoft Edge and other browsers built on Chromium. It makes the web chats of claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi look like Claude Code in a berkeDark terminal, and it gives GitHub the same colours and the same type. Stylesheets give the look; in the chats a small script finds the words that get a colour of their own.
 
 ## Install
 
@@ -10,9 +10,23 @@ An extension for Chrome and the browsers built on it. It makes the web chat look
 
 It needs Chrome or Edge 125 or later.
 
-A page with one question opens: whether numbers, dates, file paths and code may have their own colours too. Everything else is in place already. To change your answer later, click the berkeDark icon in the browser's toolbar. To uninstall berkeDark, remove it in `chrome://extensions` (in Edge, `edge://extensions`); nothing is left behind.
+A page with one question opens: whether numbers, dates, file paths and commands in the replies may have their own colours too. The look is there already. To change your answer later, click the berkeDark icon in the browser's toolbar. To uninstall berkeDark, remove it in `chrome://extensions` (in Edge, `edge://extensions`); its saved answer goes with it.
+
+**If you had version 2.0**, which knew only claude.ai: after the update the browser switches berkeDark off until you agree that it may work on the new sites too. Then the page with the question opens once more, because the answer now holds for all seven chats. Until you answer, claude.ai stays as you chose, and nothing is read on the other six. After any update, reload the chats that are open: until then the numbers and paths in them have no colour of their own.
+
+## Where it works
+
+| Site | The look | Colours for numbers, dates, paths and commands, with your yes |
+|---|---|---|
+| claude.ai | Chats and Code sessions | In the replies and all code in them; numbers and paths in the tools' status lines |
+| chatgpt.com, gemini.google.com, grok.com, chat.qwen.ai, chat.deepseek.com, www.kimi.com, www.kimi.ai | Chats, start pages, menus and shared chats | In the replies; in a code block, only if its label names a shell such as Bash |
+| github.com, gist.github.com | Code, changes, issues, pull requests, README pages and lists | None: here the stylesheet does everything, and nothing is read |
+
+No other website is touched.
 
 ## What changes
+
+In the chats:
 
 | Where | What you see |
 |---|---|
@@ -20,36 +34,57 @@ A page with one question opens: whether numbers, dates, file paths and code may 
 | Your message | Turquoise italic on the wine-red band, behind a white `▶` |
 | The input | Two lines with a white `❯` between them; what you type is spring green italic, the cursor is orange |
 | A reply | A turquoise `●` in the first column and cream words; headings by level, lists, tasks, links, quotes, tables and inline code in berkeDark's `prose` colours; one empty line between blocks |
-| Tools at work | One quiet row for each step, a moving mark while it runs |
-| Edits | berkeDark's `diff` colours: calm backgrounds under added and removed rows |
-| With your yes | Numbers in magenta, dates and times in orchid, labels in pink; file paths in gold where they are written as code, in commands and in tool rows; the parts of a command line and the words of code in berkeDark's `command` and `code` colours |
+| Program code | The words of code in berkeDark's `code` colours, as in the editor; on claude.ai after your yes |
+| Tools at work, on claude.ai | One quiet row for each step, a moving mark while it runs |
+| Edits, on claude.ai | berkeDark's `diff` colours: calm backgrounds under added and removed rows |
+| With your yes | Numbers in magenta, dates and times in orchid, labels in pink; file paths in gold, web addresses in turquoise; the parts of a command line in berkeDark's `command` colours |
 
-The site may be set to Dark or to Light; berkeDark looks the same. Printing stays as the site made it. No other website is touched.
+On GitHub:
+
+| Where | What you see |
+|---|---|
+| The page | The same navy background and the same font, thin blue lines, sky-blue titles |
+| Code and changes | The colours berkeDark has in VS Code; calm green and red backgrounds under added and removed lines, or blue and orange ones if you have chosen GitHub's theme for protanopia and deuteranopia |
+| Text (README, issues, comments) | Headings, lists, tasks, tables, quotes, alerts and inline code as in the replies of a chat |
+| Lists and details | Folders, files, commits, branches, people, dates, numbers and topics each have a colour of their own |
+| States | Open, merged, closed and draft, passed and failed keep colours that tell them apart |
+
+A site may be set to Dark or to Light; berkeDark looks the same. Printed pages keep the site's own look.
 
 ## What it reads
 
-The stylesheet (`berkedark.css`) only gives the look. It takes no text from the page and loads nothing but berkeDark's own font.
+The stylesheets (`berkedark.css` for claude.ai; `chats.css` and one small file for each of the other chats; `github.css`) only give the look. They take no text from the page and load nothing but berkeDark's own font, which is in the package.
 
-The script (`berkedark.js`) is loaded with the page but reads nothing until you have said yes. Then, while a reply, its code or a tool's row is on the screen or near it, the script reads that text and marks where the numbers, dates, labels, paths, addresses, commands and words of code are, in a tool's row only the numbers and paths (CSS Custom Highlight API); the stylesheet colours the marks. The page itself is not changed. The input box and your own messages are left out, and other websites, cookies and the network are not touched. Nothing that is read is saved or sent. The one thing saved is your yes or no, in the extension's own storage in this browser; that is what the permission `storage` is for. `PRIVACY.md` is the full statement.
+The script (`berkedark.js`) is loaded with the pages of the seven chats, not with GitHub's. Until you have said yes it only looks up your saved answer. Then it reads the replies that are on the screen or near it, and marks where the numbers, dates, labels, paths, addresses and commands are. On claude.ai it also reads all code in the replies, and the tools' status lines, in which it marks numbers and paths. On the other six it reads the language label of a code block, and the code only if the label names a shell such as Bash. The marks are ranges of the CSS Custom Highlight API: the stylesheet colours them, and the page itself is not changed.
+
+The input box, your own messages, your account and your history are left out, and other websites, cookies and the network are not touched. Nothing that is read is saved or sent. What is saved is your yes or no, as two values, one for claude.ai and one for all seven chats, in the extension's own storage in this browser; that is what the permission `storage` is for. `PRIVACY.md` is the full statement.
 
 ## Colours and font
 
-Every colour comes from `pool/pool.json`, under the name of its class: `prose.number` is `--bd-prose-number` in the stylesheet, and `@{prose.number}` in the template `pool/targets/web/berkedark.css`. Change the pool or the template, then run `python3 pool/tools/generate.py`; the stylesheet itself is never edited by hand.
+Every colour comes from `pool/pool.json`, under the name of its class: `prose.number` is `--bd-prose-number` in the stylesheets, and `@{prose.number}` in their templates in `pool/targets/web`. Change the pool or a template, then run `python3 pool/tools/generate.py`; the stylesheets themselves are never edited by hand.
 
-The font is JetBrains Mono, cut down so that it travels with the extension and nothing has to be installed: 1,616 characters in four faces, without the icons of Nerd Fonts. `tools/make-fonts.mjs` makes the files; they stay under the SIL Open Font License (`fonts/OFL.txt`).
+The font is JetBrains Mono, cut down so that it travels with the extension and nothing has to be installed: 1,616 characters in four faces, without the icons of Nerd Fonts. `tools/make-fonts.mjs` makes the files; they stay under the SIL Open Font License (`fonts/OFL.txt`). Latin, Greek and Cyrillic letters are in it. Japanese, Chinese and Korean ones come from a font of your computer. When the page is in one of these languages, they stay upright where the others are italic.
+
+## Languages
+
+The question and the extension's own texts are in English, Turkish, Japanese and Russian; the browser's language decides. In replies the script knows the dates, numbers and units of these four languages, and Japanese text, which has no spaces between words, is read character by character.
 
 ## Tests and package
 
     node web/tests/run_tests.mjs
+    node web/tests/chats_tests.mjs
+    node web/tests/github_tests.mjs
     python3 web/tools/package.py
 
-The tests need Node 22 or later, openssl and Chromium. A separate Chromium without a window loads this folder; a small server on the same computer plays claude.ai with a made-up conversation. Nothing is installed and nothing is sent. The second line packs the extension as one ZIP, the form in which the Chrome Web Store and Microsoft Edge Add-ons take it; `berkeDark-web-2.0.zip` in this folder is that package.
+The tests need Node 22 or later, openssl and Chromium. They start a Chromium of their own, without a window, and a small server on the same computer that stands in for the sites with made-up pages. Your own browser is not touched, and nothing goes to the internet. The last line packs the extension as one ZIP, the form in which the Chrome Web Store and Microsoft Edge Add-ons take it; `berkeDark-web-2.1.0.zip` in this folder is that package.
 
 ## Limits
 
-- The script and the stylesheet find things by the names the site gives its parts. Where a later version of the site changes them, that part keeps the site's own look until berkeDark follows it.
+- The script and the stylesheets find things by the names a site gives its parts. Where a later version of the site changes them, a part may have the site's own look or a wrong colour until berkeDark follows.
+- GitHub was looked at with and without signing in. ChatGPT and Gemini were looked at without an account, and after signing in only on their start pages; Grok, Qwen, DeepSeek and Kimi only without an account. On all six, replies were looked at in shared chats, which are finished; a reply that is still being written was tried only on the test pages, and so were Kimi's tables and task lists.
 - Numbers in your own messages stay turquoise, because the script leaves those messages out.
-- Words of code are told apart by the colours of the site's own Dark and Light code themes. Under another code theme fewer kinds are recognised.
+- GitHub's pages about itself (its start page before you sign in, features, prices) keep GitHub's look, and so do notebooks, PDFs, maps and 3D models, which it shows in frames of their own. Kimi's pages about itself (help, features, blog and the like) and its design tool are left out: they keep Kimi's look, and nothing is read there. In GitHub's light themes some README pictures that come in two versions stay in the light one; with GitHub set to Dark this does not happen.
+- On claude.ai, words of code are told apart by the colours of the site's own Dark and Light code themes. Under another code theme fewer kinds are recognised.
 - Tested with Chromium 159 on Linux. Other systems and other browsers built on Chromium have not been tried.
 
-berkeDark is an independent project. It is not made, endorsed or supported by Anthropic; Claude is a trademark of Anthropic, PBC. The licences are those of the whole repository (`LICENSE`), except for the font, as said above.
+berkeDark is an independent project. It is not made, endorsed or supported by the companies behind these sites. Claude is a trademark of Anthropic, PBC; the other names belong to their owners. The licences are those of the whole repository (`LICENSE`), except for the font, as said above.

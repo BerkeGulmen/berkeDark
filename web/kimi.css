@@ -1,0 +1,192 @@
+/*
+ * berkeDark 2.1: what Kimi needs besides chats.css
+ */
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  The site's variables */
+
+:root, body {
+  /* one flat ground */
+  --Bg-GroundPC: var(--bd-ground) !important; --Bg-Primary: var(--bd-ground) !important; --Bg-Primary70: var(--bd-ground) !important;
+  --Bg-Primary90: var(--bd-ground) !important; --Bg-Secondary: var(--bd-ground) !important; --Bg-Secondary90: var(--bd-ground) !important;
+  --Bg-Tertiary: var(--bd-ground) !important; --Bg-Tertiary90: var(--bd-ground) !important; --BgGp-Primary: var(--bd-ground) !important;
+  --BgGp-Secondary: var(--bd-ground) !important; --BgGp-Secondary90: var(--bd-ground) !important; --BgGp-Tertiary: var(--bd-ground) !important;
+  --MaskBg-ToastPC: var(--bd-ground) !important; --MaskBg-Icon: var(--bd-ground) !important;
+  --Fills-F1: transparent !important; --Fills-F2: transparent !important;
+  --Fills-F1-hover: var(--bd-hover) !important; --Fills-F1-active: var(--bd-hover) !important; --Fills-F2-hover: var(--bd-hover) !important;
+  --Fills-F2-active: var(--bd-hover) !important; --Bg-Primary-hover: var(--bd-hover) !important; --Bg-Primary70-hover: var(--bd-hover) !important;
+  --Bg-Secondary-hover: var(--bd-hover) !important; --Bg-Tertiary-hover: var(--bd-hover) !important; --Bg-Quaternary: var(--bd-hover) !important;
+  --Bg-Quaternary-hover: var(--bd-hover) !important; --MaskBg-ToastPC-hover: var(--bd-hover) !important; --MaskBg-Icon-hover: var(--bd-hover) !important;
+  --MaskBg-Icon-active: var(--bd-hover) !important; --Always-TransparencyWhite15: var(--bd-hover) !important; --Others-TextSelected: var(--bd-hover) !important;
+  --MaskBg-Base: var(--bd-veil) !important; --MaskBg-Dark: var(--bd-veil) !important; --MaskBg-Light: var(--bd-veil) !important;
+  --Always-TransparencyDarkFill: var(--bd-veil) !important; --Always-TransparencyTagFill: var(--bd-veil) !important;
+  /* lines; F3 is the ground of a switch that is off, F4 that of a scrollbar */
+  --Separators-S1: var(--bd-line) !important; --Fills-F3: var(--bd-line) !important; --Fills-F3-hover: var(--bd-edge) !important;
+  --Fills-F4: var(--bd-slide) !important; --Fills-F4-hover: var(--bd-slide) !important;
+  /* words */
+  --Labels-Primary: var(--bd-base-text) !important; --Labels-Primary-hover: var(--bd-base-text) !important; --Labels-Primary-active: var(--bd-base-text) !important;
+  --Always-White: var(--bd-base-text) !important; --Always-WhiteSecondary: var(--bd-base-text) !important; --Always-White-hover: var(--bd-base-bright) !important;
+  --Others-RunningTextHighlight: var(--bd-base-bright) !important;
+  --Labels-Secondary: var(--bd-base-muted) !important; --Labels-Secondary-hover: var(--bd-base-muted) !important;
+  --Labels-Secondary-active: var(--bd-base-muted) !important; --Labels-Tertiary: var(--bd-quiet) !important; --Labels-Tertiary-hover: var(--bd-quiet) !important;
+  --Always-WhiteTertiary: var(--bd-quiet) !important; --Labels-Quaternary: var(--bd-quiet) !important;
+  --Labels-Quaternary-hover: var(--bd-quiet) !important; --Always-WhiteQuaternary: var(--bd-base-disabled) !important;
+  --Others-KMBlueDisabled: var(--bd-base-disabled) !important; --Others-WhiteOnDarkDisabled: var(--bd-base-disabled) !important;
+  --Colors-KMBlue: var(--bd-chat-brand) !important; --Colors-KMBlue-hover: var(--bd-chat-brand) !important; --Colors-KMBlue-active: var(--bd-chat-brand) !important;
+  --Others-LinkBlue: var(--bd-prose-link-text) !important;
+  /* notices */
+  --Colors-Red: var(--bd-status-error) !important; --Colors-Red-hover: var(--bd-status-error) !important; --Colors-Red-active: var(--bd-status-error) !important;
+  --Colors-Orange: var(--bd-chat-agent-6) !important; --Colors-Yellow: var(--bd-chat-mode-auto) !important;
+  --Colors-PositiveGreen: var(--bd-status-success) !important;
+  --Colors-Red25: var(--bd-error-far) !important; --Others-LightRedBg: var(--bd-error-far) !important; --Others-LightOrangeBg: var(--bd-warning-far) !important;
+  --Colors-PositiveGreen25: var(--bd-success-far) !important; --Others-KMBlue10: var(--bd-info-far) !important; --Others-KMBlue10-hover: var(--bd-info-far) !important;
+  --Others-KMBlue10-active: var(--bd-info-far) !important;
+  /* your message; code in the site's editors */
+  --Others-BubbleGray_PC: var(--bd-bg-chat-user-message) !important; --Others-BubbleBlue: var(--bd-bg-chat-user-message) !important;
+  --Syntax-Comment: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important; --Syntax-Keyword: var(--bd-code-keyword) !important;
+  --Syntax-String: var(--bd-code-string) !important; --Syntax-Mark: var(--bd-code-function-call) !important; --Syntax-Metadata: var(--bd-code-number) !important;
+}
+
+/* The main buttons: the site takes its colour of words as their ground and its ground as the colour of their words. Here they
+   are filled, and indigo under the pointer. */
+:is(
+  .km-button-primary, .kimi-button:is(.primary, .info), .action-primary, .action-card-button.primary, .send-button-container, .task-bar-stop, .membership-plan, .download-button, .btn-primary, .btn-primary-solid,
+  .editable-segment .button-container .confirm, .pua-ref-cite-tag:is(:hover, .show)
+) {
+  --Labels-Primary: var(--bd-bg-ui-button) !important; --Colors-KMBlue: var(--bd-bg-ui-button) !important;
+  --Labels-Primary-hover: var(--bd-press) !important; --Labels-Primary-active: var(--bd-press) !important; --Colors-KMBlue-hover: var(--bd-press) !important; --Colors-KMBlue-active: var(--bd-press) !important;
+  --Bg-Primary: var(--bd-ui-button) !important; --BgGp-Primary: var(--bd-ui-button) !important; --BgGp-Secondary90: var(--bd-ui-button) !important;
+}
+:is(:disabled, [data-disabled], .disabled, .is-disabled) { --Labels-Quaternary: var(--bd-base-disabled) !important; }
+:is(.km-button-primary, .kimi-button.primary):disabled { background: none !important; box-shadow: inset 0 0 0 1px var(--bd-line) !important; }
+/* the line around a box that can be ticked has the variable of the scrollbars */
+:is(.kimi-checkbox, .quick-start-checkbox, .form-radio) { --Fills-F4: var(--bd-edge) !important; --Fills-F4-hover: var(--bd-base-border-focus) !important; }
+/* the chosen entry of a menu: its name has a colour of its own */
+:is([role="menuitemradio"], [role="menuitemcheckbox"], [role="option"]):is([aria-checked="true"], [aria-selected="true"]) { --Labels-Primary: var(--bd-chat-dialog-option-selected) !important; }
+/* What lies under the pointer, and what is chosen, gets its ground from variables that give one to boxes too, and those have
+   none here. So they are set anew there. */
+:is(a, button, li, tr, [role="button"], [role^="menuitem"], [role="option"], [role="tab"], [class*="item"], [class*="-row"], [class*="card"], [class*="button"], [class*="-btn"], [class*="trigger"], [class*="option"], [class*="current-model"], [class*="-entry"], [class*="user-info"]):not(.chat-content-item, .markdown *):hover,
+:is(.is-hovered, .is-force-hover, .is-menu-open, .is-open, .is-show, .is-selected, .selected, .active, [aria-expanded="true"]):not(.toolcall-flow *, .toolcall-rollup *, .process-flow *, [aria-current="page"]) {
+  --Fills-F1: var(--bd-hover) !important; --Fills-F2: var(--bd-hover) !important;
+  --Labels-Tertiary: var(--bd-base-muted) !important;   /* the quiet words could hardly be read there */
+}
+
+/* ------------------------------------------------------------------ 2  The conversation */
+
+:is(.chat-content-list, .share-content-list) { max-width: calc(var(--bd-column) + 32px) !important; padding-inline: 16px !important; }
+.share-content-container { padding-inline: 0 !important; }
+/* an answer begins two lines below your message, and your message two lines below the answer before it */
+.share-content-list { gap: calc(var(--bd-row) * 2) !important; }
+.chat-content-list .chat-content-item + .chat-content-item:not(.share-mode) { margin-top: calc(var(--bd-row) * 2) !important; }
+
+/* your message is as wide as the column; the answer's dot stands where the site has a picture that moves */
+.segment-user :is(.segment-container, .segment-content, .segment-content-box) { width: 100% !important; max-width: none !important; }
+.user-content { display: block !important; }
+.user-content__text { vertical-align: baseline !important; }
+.segment-avatar { display: none !important; }
+.segment-assistant .segment-container { padding: 0 !important; }
+
+/* between the parts of an answer, and between what the site did before it, is an empty line too */
+.segment-assistant .markdown-container { margin-bottom: 0 !important; }
+.segment-assistant :is(.toolcall-rollup__part + .toolcall-rollup__part, .toolcall-rollup__part + .toolcall-rollup__tail.is-open) { margin-top: var(--bd-row) !important; }
+/* what the site did, and what it thought: the sign stands before the words, as the dot does; the thoughts keep their small quiet type */
+.segment-assistant :is(.toolcall-flow__summary, .toolcall-rollup-segment__summary, .toolcall-title-container, .toolcall-title-name) { gap: calc(var(--bd-gutter) - 1.25em) !important; }
+.segment-assistant .thinking-container .toolcall-content-text { padding-inline: var(--bd-gutter) 0 !important; }
+.segment-assistant .thinking-container li { font-size: var(--markdown-B1_Content-font-size) !important; }
+/* the sign or the number before an entry is as large as its words; the site gives it a size and a height of its own */
+.markdown li::marker { font-size: inherit !important; line-height: inherit !important; }
+/* the site puts an empty element behind each block of code: it is no block of the answer */
+.markdown > div:empty:not([class]) { display: none !important; }
+/* tasks have their hyphen, and what follows it begins as in every other entry */
+.markdown .task-list-item { list-style: inherit !important; }
+.markdown .task-list-item input { margin: 0 !important; vertical-align: baseline !important; }
+.markdown a:not(.pua-ref-cite-tag) { text-decoration: underline 1px !important; }
+.markdown-web-link__label { padding: 0 !important; text-decoration: none !important; }
+/* the name of a source */
+.pua-ref-cite-tag { border-radius: 2px !important; text-decoration: none !important; }
+.pua-ref-cite-tag:not(:hover, .show) { box-shadow: inset 0 0 0 1px var(--bd-line) !important; }
+
+/* the line above the code stays in sight; the site keeps a room for it that is as high as its own */
+.segment-code .sticky-release { --sticky-header-height: 36px !important; }
+.segment-code-header-content { height: 36px; padding: 0 var(--bd-cell) !important; }
+.segment-code .syntax-highlighter { border: 0 !important; }
+.segment-code pre { padding: 0 var(--bd-cell) var(--bd-size) !important; }
+
+/* A table is two of them, one for the heads and one for the rows, so that the heads stay in sight. A script measures the
+   words and gives both the same columns: their widths are left alone, only the lines are drawn. */
+.markdown .table {
+  & table { min-width: 0 !important; border-collapse: collapse !important; font-size: var(--bd-size) !important; line-height: var(--bd-row) !important; }
+  & :is(th, td) { padding: 2px 1ch !important; border: 1px solid var(--bd-prose-table-border) !important; background: none !important; text-align: start !important; }
+  & tbody > tr:first-child > td { border-top: 0 !important; }
+  /* while it measures, the words get the room that the lines take from them afterwards */
+  & :is(th, td)[style*="max-content"] { padding-inline-end: calc(1ch + 2px) !important; }
+  & th:last-child:not([style*="max-content"]) { padding-inline-end: var(--md-table-actions-width, 80px) !important; }
+}
+
+/* ------------------------------------------------------------------ 3  The start page and the input */
+
+.home-page-layout, .chat-page { --chat-input-max-width: var(--bd-column) !important; }
+.chat-editor-content .chat-input { padding-inline: 0 !important; }
+.chat-input-editor-content { --bd-first: 12px; }
+.chat-action .chat-input-editor-content { --bd-first: 11px; }   /* in a chat the site begins one pixel higher */
+/* the hint is an element of its own, laid over the empty input */
+.chat-input-placeholder { left: calc(var(--bd-gutter) + var(--chat-input-inline-prepend-width, 0px)) !important; color: var(--bd-quiet) !important; font: normal 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; }
+@supports (caret-shape: block) { .chat-input-placeholder { text-indent: 1ch; } }
+.chat-editor-action { padding-inline: 0 !important; }
+.chat-action .to-bottom { border-color: transparent !important; }
+.ppt-template-select { font-size: 10px !important; line-height: 14px !important; }   /* the small card before the words: its own fit into it */
+/* the words at the foot of a shared chat are quiet by their colour alone; the site makes them weak a second time */
+.legal-footer { opacity: 1 !important; }
+/* the row below the input begins where the input does */
+.home-input-options { width: 100% !important; max-width: var(--bd-column) !important; }
+.input-options-tray-items { padding-inline: 0 !important; }
+.send-button-container.disabled { --Fills-F3: transparent !important; --Fills-F3-hover: transparent !important; color: var(--bd-base-disabled) !important; }
+
+/* with the site's light setting its name is a black picture, and the signs on the buttons below are black too */
+.linear-icon-button { --linear-icon-button-icon-solid-color: var(--bd-base-text) !important; }
+:root.light .home-banner img { filter: invert(1) hue-rotate(180deg) !important; }
+
+/* the entry about ideas has colours of its own */
+.home-inspiration-entry {
+  --home-inspiration-gold: var(--bd-chat-mode-auto) !important; --home-inspiration-hover-bg: var(--bd-hover) !important;
+  --home-inspiration-chevron-left: var(--bd-chat-mode-auto) !important; --home-inspiration-chevron-right: var(--bd-chat-mode-auto) !important;
+}
+/* a picture stays as it is under the pointer: nothing comes over it but its button, and that is filled like the main ones */
+:is(.hover-mask, .inspiration-card-mask) { background: none !important; }
+:is(.card-action, .inspiration-card-action-button, .pinterest-pin-card-action) { --Always-WhiteSecondary: var(--bd-bg-ui-button) !important; --Always-Black: var(--bd-ui-button) !important; }
+.user-ban-mask { --content-bg: var(--bd-ground) !important; }
+
+/* the site takes the line away from what the keyboard has reached: nobody would see where that is */
+.next-sidebar { --next-sidebar-focus-ring: none !important; --next-sidebar-focus-background: transparent !important; }
+:is(a, button, [role="button"], [tabindex]):not(.kimi-menu-positioner, .km-modal):focus-visible { outline: 2px solid var(--bd-blue) !important; outline-offset: -2px !important; }
+
+/* fields, second buttons and cards: a thin line shows where they end, for the grey behind them is gone */
+:is(
+  .phone-form__phone, .phone-form__code, .form-input, .form-textarea, .input-field, .inputs input, .domain-input-wrapper, .size-custom-input, .website-settings-form input, .goal-edit-dialog__editor,
+  .google-button, .km-button-secondary, .kimi-button.plain, .kimi-button.outline, .action-secondary, .action-card-button.plain, .editable-segment .button-container .cancel, .share-action-circle,
+  .settings-card, .file-card-container, .sandbox-file-card, .code-card, .url-container, .agent-card, .sub-agent-card, .product-card, .scenario-item, .system-card, .task-block, .task-dock-item, .personality-item,
+  .mode-switcher, .markdown-switch, .view-toggle, .terminal-detail-section, .text-tool-detail-section
+) { border-color: transparent !important; box-shadow: inset 0 0 0 1px var(--bd-line) !important; }
+:is(.phone-form__phone, .phone-form__code):is(:hover, :focus-within) { background: none !important; }
+:is(.phone-form__phone, .phone-form__code, .form-input, .form-textarea, .input-field, .goal-edit-dialog__editor):is(:focus, :focus-within) { box-shadow: inset 0 0 0 1px var(--bd-base-border-focus) !important; }
+/* the box for logging in is no "dialog", but looks like one */
+:is(.login-desktop-oversea, .login-desktop-cn) { outline: 1px solid var(--bd-blue) !important; }
+/* and what a button says under the pointer has no role */
+:is(.n-tooltip, .kimi-tooltip) { outline: 1px solid var(--bd-edge) !important; outline-offset: -1px !important; }
+
+/* menus and what hangs over the page: a thin line instead of a shadow; and corners that are square, as everywhere */
+@layer berkedark {
+  :is(.kimi-menu, .kimi-popover) { box-shadow: inset 0 0 0 1px var(--bd-edge) !important; }
+  /* corners: names */
+  :is(.btn, .tool-switch, [class*="phone-form__"], [class*="template"],
+    [class*="card"], [class*="menu"], [class*="popover"], [class*="modal"], [class*="dialog"], [class*="tooltip"], [class*="panel"], [class*="item"], [class*="-row"], [class*="tab"], [class*="-tag"], [class*="badge"],
+    [class*="chip"], [class*="button"], [class*="btn"], [class*="trigger"], [class*="input"], [class*="-tray"], [class*="-entry"], [class*="-info"], [class*="-close"], [class*="option"],
+    [class*="switcher"], [class*="container"], [class*="wrapper"], [class*="shortcut"], [class*="toggle"], [class*="-create"], [class*="-link"], [class*="-more"], [class*="login-"],
+    [class*="current-model"], [class*="cover"], [class*="image"], [class*="list"], [class*="section"], [class*="banner"], [class*="skeleton"], [class*="block"], [class*="box"], [class*="-tip"], [class*="action"],
+    [class*="file-"], [class*="form-"], [class*="detail"], [class*="to-bottom"], [class*="sidebar-claw"], [class*="-bubble"]):not([class*="avatar"], [class*="dot"], [class*="unread"], [class*="switch-icon"], [class*="checkbox"],
+    [class*="status"], [class*="loading"], [class*="progress"], [class*="site-icon"], [class*="indicator"], [class*="circle"], [class*="arrow"], [class*="tick"], [class*="retry"], [class*="qrcode"],
+    [class*="color-item"], [class*="play"], [class*="not-login"], [class*="radio"], [class*="slider"], [class*="spinner"], [class*="thumb"], [class*="join"], [class*="tai-"]) { border-radius: 2px !important; }
+}
+
+}

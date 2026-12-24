@@ -6,19 +6,19 @@
     "message": "berkeDark"
   },
   "summary": {
-    "message": "claude.ai’ye berkeDark terminalinin görünümünü verir: derin mavi zemin, eş aralıklı yazı tipi, her türe kendi rengi."
+    "message": "Yapay zekâ sohbetlerine ve GitHub’a berkeDark terminalinin görünümünü verir: derin mavi, eş aralıklı yazı, her tür metne ayrı renk."
   },
   "welcomeLook": {
-    "message": "claude.ai artık bir berkeDark terminali gibi görünüyor. Bu kısım hazır, ayar gerektirmiyor."
+    "message": "claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek, Kimi ve GitHub artık birer berkeDark terminali gibi görünüyor. Bu kısım hazır, ayar gerektirmiyor."
   },
   "welcomeQuestion": {
-    "message": "Sayılar, tarihler, dosya yolları ve kod da kendi renklerini alsın mı?"
+    "message": "Yanıtlardaki sayılar, tarihler, dosya yolları ve komutlar da kendi renklerini alsın mı?"
   },
   "welcomeSample": {
-    "message": "[date 2026-12-23] günü saat [date 16:05]’te, [number 90] metrede ışığın [number %3,5]’i kalmıştı. Bkz. [path src/light.py:12]."
+    "message": "[date 2026-12-23] günü saat [date 16:05]’te, [number 90] metre derinlikte ışığın [number %3,5]’i kalmıştı. Bkz. [path src/light.py:12]."
   },
   "welcomeReads": {
-    "message": "berkeDark bunları, ayrıca etiketleri ve web adreslerini bulmak için claude.ai’deki yanıtları, içlerindeki kodu ve araçların durum satırlarını ekrana geldiklerinde ya da yaklaştıklarında okur. Bu metni yalnızca bu renkler için kullanır. Yazı kutusunu ve sizin iletilerinizi okumaz."
+    "message": "Evet derseniz berkeDark bunları, ayrıca etiketleri ve web adreslerini bulmak için claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek ve Kimi’deki yanıtların ekranda görünen bölümünü ve hemen çevresini okur. claude.ai’de yanıtlardaki bütün kodu ve araçların durum satırlarını da okur. Öbür altı sitede kod bloğunun dil etiketini okur, kodu ise yalnız etikette Bash gibi bir kabuğun adı varsa okur. Bu metni yalnız bu renkler için kullanır. Yazı kutusunu ve sizin iletilerinizi okumaz. GitHub’da hiçbir şey okumaz."
   },
   "welcomeKeeps": {
     "message": "Bu iş bilgisayarınızda yapılır. Bu soruya verdiğiniz yanıt dışında hiçbir şey saklanmaz, hiçbir yere bir şey gönderilmez."
@@ -30,7 +30,10 @@
     "message": "Hayır, yalnız görünüm"
   },
   "welcomeIsOn": {
-    "message": "Renkler açık. Görmek için claude.ai’yi açın."
+    "message": "Renkler açık. Görmek için yedi sohbet sitesinden birini açın."
+  },
+  "welcomeIsOnlyClaude": {
+    "message": "claude.ai’de renkler, daha önce seçtiğiniz gibi açık. Şimdi vereceğiniz yanıt yedi sohbet sitesinin hepsi için geçerli."
   },
   "welcomeIsOff": {
     "message": "Görünüm açık, bu renkler kapalı."
