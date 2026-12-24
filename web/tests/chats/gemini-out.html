@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- A made-up chat about light in the sea, with a plan that waits for a yes, a card, a long question and a report. The parts
+     have the names and the nesting that gemini.google.com gives them for visitors without an account; chats_tests.mjs plays the
+     site with it. The ids are ours: the tests find the parts by them. -->
+<html lang="en" dir="ltr" data-theme="dark" style="color-scheme: dark; background-color: rgb(0, 0, 0);">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Light in the sea</title>
+<style>
+/* As on the site: no colour has a readable name, a class sets all of them, and it stands again on what holds a menu. (The
+   other classes say nothing on the site; here they are words, but for three that make the veil under the pointer. The last
+   variables are what berkeDark does not know: such names change with a new version of the site.) */
+@layer reset, base, priority1, priority2;
+:root, .light-set { --x12ijoim: #fff; --x2md6tt: color-mix(in srgb, currentColor 8%, transparent); --xjci6gd: #7372fe; --x1mbesy8: gray; --xes8i4n: #f2f0f0; --x13pcbat: #000; --xxvc16v: #0000008c; --x1lxru9b: #fff; --xyj9pdk: #141414; --x1hisu5v: #fff; --x1q3ozso: #ff5e16; --x1ht9wpk: #0000001f; --xun3vkn: #0000001f; --xuw4o75: #00000061; --new-main: #bbe2ff; --new-tab: #fff; --new-thumb: #c8c8c8; }
+.dark-set.dark-set, .dark-set.dark-set:root { --x12ijoim: #000; --xjci6gd: #7372fe; --x1mbesy8: gray; --xes8i4n: #171717; --x13pcbat: #e6e6e6; --xxvc16v: #ffffff8c; --x1lxru9b: #1f1f1f; --xyj9pdk: #171717; --x1hisu5v: #fff; --x1q3ozso: #ff5e16; --x1ht9wpk: #ffffff1f; --xun3vkn: #e6e6e61f; --xuw4o75: #e6e6e661; --new-main: #1f3b9b; --new-tab: #353637; --new-thumb: #353637; }
+@layer reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  body, h1, h2, h3, h4, h5, h6, p { margin: 0; font-size: inherit; font-weight: inherit; }
+  button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+}
+@layer priority1 {
+  .room { color: var(--x13pcbat); font: 17px/24px "Google Sans Flex", sans-serif; }
+  aside { position: fixed; inset-block: 0; inset-inline-start: 0; width: 240px; padding: 60px 12px; background: var(--xes8i4n); font-size: 15px; }
+  aside a { display: block; padding: 6px 12px; border-radius: 9999px; color: inherit; text-decoration: none; }
+  aside a[aria-current] { background: var(--x1ht9wpk); }
+  .head { display: flex; justify-content: flex-end; margin-inline-start: 240px; padding: 12px; }
+  .pill { height: 36px; padding: 0 16px; border: 1px solid var(--x1ht9wpk); border-radius: 9999px; color: inherit; text-decoration: none; }
+  .pill:disabled { color: var(--xuw4o75); }
+  [data-test-id$="get-app-button"] { border: 0; background: var(--xes8i4n); line-height: 36px; }
+  .xtnhwn2 { position: relative; }
+  .xtnhwn2::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-color: var(--x2md6tt); opacity: 0; pointer-events: none; }
+  :is(.x1d9senm:hover, .x1rw2j67)::after { opacity: 1; }
+  article, .dock { margin-inline-start: 240px; }
+  article, .dock { padding-inline: 24px; }
+  article > div { width: 100%; max-width: var(--x-maxWidth); margin: auto; }
+  .greeting { margin: 24px 0; font-size: 32px; line-height: 40px; text-align: center; }
+
+  /* your message */
+  .turn { display: flex; flex-direction: column; gap: 24px; }
+  .mine { display: flex; flex-direction: column; align-items: flex-end; margin: -8px 0; padding: 8px 0; }
+  .mine > div { display: flex; flex-direction: column; gap: 4px; max-width: var(--x-maxWidth); }
+  [data-testid="user-turn-actions"] { display: flex; justify-content: flex-end; padding: 0 20px; }
+  [data-testid="user-turn-actions"] button { width: 32px; height: 32px; border-radius: 9999px; }
+  [data-testid="user-prompt-bubble"] { position: relative; max-width: 31.75rem; padding: 20px 28px; border-radius: 40px; background: var(--xes8i4n); }
+  [data-testid="user-prompt-content"] p { white-space: pre-wrap; }
+  .folded { max-height: 96px; overflow: hidden; }
+  .fold { position: absolute; inset: 8px 8px auto auto; }
+  .fold button { width: 32px; height: 32px; border-radius: 9999px; background: var(--xes8i4n); }
+
+  /* the answer: the signs of a list are a column of their own, the lines of a table are elements, a block of code is dark */
+  [data-test-id="model-response"] { margin: -8px -16px; padding: 8px 16px; }
+  [data-model-response-turn-id] { padding: 8px 0; }
+  .blocks { display: flex; flex-direction: column; }
+  .blocks > * + * { margin-top: 16px; }
+  .blocks > .before-code { margin-top: 40px; }
+  h1, h2, h3, h4, h5, h6 { font-weight: 600; }
+  b { font-weight: 600; }
+  b[data-standalone-bold-line] { display: inline-block; margin: 0 0 8px; }
+  p code { padding: 2px 6px; border-radius: 6px; background: var(--xes8i4n); font: 15px/24px "Google Sans Code", monospace; }
+  p a { color: inherit; }
+  :is(ul, ol) { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 4px; margin: 0; padding: 0; padding-inline-start: 4px; list-style: none; }
+  li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; list-style: none; }
+  li > [data-hide-from-message-actions] { min-width: 32px; }
+  li > div:last-child { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .scrolls { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  :is(th, td) { position: relative; padding: 12px 16px; font-size: 15px; line-height: 20px; text-align: start; }
+  [data-table-cell-divider] { position: absolute; inset: auto 12px 0 0; height: 1px; background: var(--x1ht9wpk); }
+  blockquote { margin: 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--x1ht9wpk); color: var(--xxvc16v); }
+  hr { height: 1px; margin: 0; border: 0; background: var(--x1ht9wpk); }
+  [data-testid="code-block"] { position: relative; margin-inline: -16px; padding-top: 16px; border-radius: 40px; overflow: clip; background: var(--xyj9pdk); color: var(--x1hisu5v); }
+  [data-testid="code-block"] > .bar { position: sticky; top: 0; display: flex; justify-content: space-between; padding: 8px 16px 8px 28px; background: var(--xyj9pdk); font-size: 15px; line-height: 20px; }
+  [data-testid="code-block"] .bar button { width: 32px; height: 32px; border-radius: 9999px; }
+  [data-testid="code-block"] .inside { min-width: fit-content; padding: 0 28px 28px; }
+  [data-testid="code-block"] pre { width: max-content; white-space: pre; }
+  [data-testid="code-block"] pre code { font: 15px/24px "Google Sans Code", monospace; }
+  .keyword { color: var(--xjci6gd); }
+  .built-in { color: var(--x1q3ozso); }
+  .comment { color: var(--x1mbesy8); }
+  .icon { font: 24px/24px "Google Symbols"; }
+  .chip { display: inline-flex; margin: -8px 0 -8px 4px; }
+  .chip button { height: 24px; padding: 0 8px; border-radius: 9999px; background: var(--xes8i4n); color: var(--xxvc16v); font-size: 13px; line-height: 17px; }
+
+  /* a plan, a card and a report */
+  [data-test-id="deep-research-confirmation"] { margin-top: 24px; padding: 24px; border-radius: 28px; background: var(--xes8i4n); }
+  .cut { width: fit-content; border-radius: 48px; overflow: hidden; }
+  [data-test-id="action-button-wrapper"] button { height: 36px; padding: 0 12px; border-radius: 9999px; color: var(--xuw4o75); }
+  [data-test-id="confirm-button"] { background: var(--xun3vkn); }
+  [data-test-id="canvas-artifact-card"] { display: flex; justify-content: space-between; width: 100%; margin: 24px 0; padding: 16px; border-radius: 24px; background: var(--x1lxru9b); }
+  [data-test-id="canvas-artifact-status"] { padding: 4px 8px; border-radius: 9999px; background: var(--x1ht9wpk); font-size: 13px; line-height: 17px; }
+  .report { display: flex; flex-direction: column; gap: 16px; max-width: var(--x-maxWidth); margin: 40px auto 160px; padding: 28px; }
+  .report .blocks { gap: 16px; }
+  .report .pictures { display: flex; gap: 12px; padding: 0; }
+  .report .pictures li { display: block; width: 80px; height: 60px; border: 1px solid var(--x1ht9wpk); }
+  .report [role="grid"] { width: auto; border-collapse: separate; border-spacing: 4px; }
+  .report [role="grid"] td { padding: 4px; }
+  [data-testid="json-yaml-tree-view"] { margin-inline: -16px; }
+  [data-testid="code-block-header-shell"] { padding: 12px; border-radius: 40px; background: var(--x1lxru9b); font-size: 13px; line-height: 20px; }
+  [data-testid="code-block-header-label"] { font-size: 15px; }
+  .tabs { position: relative; display: inline-flex; width: fit-content; border-radius: 9999px; background: var(--xes8i4n); }
+  .tabs > span { position: absolute; inset: 2px auto 2px 2px; width: 60px; border-radius: 9999px; background: var(--new-tab); box-shadow: 0 1px 2px #0003; }
+  .tabs > button { position: relative; width: 62px; height: 32px; }
+  [data-testid="shared-artifact-cta-button"] { display: flex; align-items: center; gap: 8px; width: fit-content; }
+  .bar-of-page { position: fixed; inset: 0 2px auto auto; width: 8px; height: 400px; }
+  .bar-of-page > div { border-radius: 9999px; background: var(--new-thumb); }
+
+  /* the input */
+  .dock { position: fixed; inset-block-end: 0; inset-inline: 0; padding-bottom: 24px; background: linear-gradient(transparent, var(--x1lxru9b) 24px); }
+  .dock > div { max-width: var(--x-maxWidth); margin: auto; }
+  form > div { position: relative; display: grid; grid-template-columns: var(--x-gridTemplateColumns); align-items: center; padding: 12px; border-radius: 9999px; background: var(--x1lxru9b); box-shadow: 0 2px 12px #0003; }
+  form > div > div { grid-column: var(--x-gridColumn); grid-row: var(--x-gridRow); display: flex; align-items: center; min-width: 0; }
+  form > div > .field { padding: 8px 0; }
+  .field > div, .field > div > div { position: relative; width: 100%; }
+  .hint { position: absolute; inset: 0 auto auto 0; height: 24px; color: var(--xxvc16v); pointer-events: none; }
+  [data-test-id="prompt-input"] { min-height: 24px; outline: none; white-space: pre-wrap; }
+  form button { display: grid; place-items: center; width: 32px; height: 32px; margin-inline-end: 8px; border-radius: 9999px; }
+  [data-test-id="send-button"] { background: var(--new-main); }
+
+  .over { position: fixed; inset: 60px 20px auto auto; }
+  [role="tooltip"] { position: fixed; inset: 8px auto auto 8px; padding: 8px 16px; border-radius: 12px; background-color: var(--x13pcbat); color: var(--x12ijoim); font-size: 13px; }
+  [role="menu"] { width: 240px; padding: 8px; border-radius: 20px; background: var(--x1lxru9b); box-shadow: 0 4px 16px #0004; color: var(--x13pcbat); font-size: 15px; }
+  [role^="menuitem"] { padding: 6px 12px; border-radius: 12px; }
+  [role="dialog"] { position: fixed; inset: 260px 20px auto auto; width: 220px; padding: 16px; border-radius: 28px; background: var(--x1lxru9b); }
+  [role="dialog"] textarea { display: block; width: 100%; border: 1px solid var(--x1ht9wpk); background: none; color: var(--x13pcbat); font: 14px/20px "Google Sans Flex", sans-serif; }
+  @media (max-width: 900px) { aside { display: none; } article, .dock, .head { margin: 0; } [role="dialog"] { inset: auto 20px 100px auto; } }
+}
+</style>
+<script>
+var problems = [];
+addEventListener('error', event => problems.push(event.message));
+addEventListener('securitypolicyviolation', event => problems.push(event.violatedDirective + ' ' + event.blockedURI));
+/* the hint goes with the first letter */
+addEventListener('input', event => event.target.previousElementSibling?.remove());
+/* how somebody chooses the light or the dark theme of the site */
+function choose(theme) {
+  const root = document.documentElement;
+  root.dataset.theme = document.querySelector('[data-root-style]').dataset.rootStyle = theme;
+  root.style = `color-scheme: ${theme}; background-color: ${theme === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)'};`;
+  for (const element of document.querySelectorAll('.light-set')) element.classList.toggle('dark-set', theme === 'dark');
+}
+</script>
+</head>
+<body class="zero-state-theme"><div data-root-style="dark" class="room light-set dark-set">
+<aside><nav><a href="#" aria-current="page" id="nav-here">Light in the sea</a><a href="#" id="nav-other">Tides</a></nav></aside>
+<div class="head"><button class="pill" disabled id="locked">Save</button><a href="#" class="pill" data-test-id="top-bar-get-app-button" id="app">Get the app</a><button class="pill xtnhwn2 x1d9senm" id="button">Share</button></div>
+<article><div style="--x-maxWidth: 740px;" id="column">
+  <h1 class="greeting" id="title">Ask about the sea</h1>
+  <div class="turn"><section class="mine" data-test-id="user-query" aria-label="You"><div style="--x-minWidth: 0px; --x-maxWidth: 80%;"><div data-testid="user-prompt-bubble" dir="ltr" id="mine"><div data-testid="user-prompt-content"><p dir="ltr" id="mine-words">Which colours go first on the way down? I have 3 lamps.
+- name the depth for each
+- how deep do plants live, 40 m?</p></div><div class="fold"><button data-testid="user-prompt-collapse-toggle" aria-label="Fold" id="fold">v</button></div></div><div data-testid="user-turn-actions"><button data-testid="user-turn-copy-button" aria-label="Copy" id="mine-copy">c</button></div></div></section>
+  <section data-test-id="model-response" data-turn-status="complete"><div data-model-response-turn-id="1" data-inline-copy-host id="reply"><div><div data-inline-copy-host class="blocks" id="blocks">
+    <div><h1 dir="ltr" id="h1">Light in the sea</h1></div>
+    <div><p dir="ltr" id="text"><span>Most of the light is gone by 200 metres. On 2024-05-17 at 16:05 we measured 3.5% at 90 m, and <b id="strong">none</b> below 1,000 m; <i id="em">blue</i> goes deepest, <del id="del">green</del> <b><i id="both">red</i></b> goes first.</span></p></div>
+    <div><p dir="ltr" id="label"><span><b>Red:</b> gone within 10 m. See <code dir="ltr" id="code-word">k = 0.03</code> in <code dir="ltr" id="path">src/light.py:12</code>, the <a href="https://example.org/tides" id="link">tide tables</a> and <a href="https://example.org/sea" id="link-bare">https://example.org/sea</a>.</span></p></div>
+    <div><h2 dir="ltr" id="h2">What changes with depth</h2></div>
+    <div dir="ltr"><ul dir="ltr" id="bullets"><li id="bullet"><div aria-hidden="true" data-hide-from-message-actions>&bull;</div><div><div><p dir="ltr"><span><b>Red:</b> gone within 10 m</span></p></div></div></li><li id="holder"><div aria-hidden="true" data-hide-from-message-actions>&bull;</div><div><div><p dir="ltr"><span>Blue goes 5 times as deep:</span></p></div><div dir="ltr"><ol dir="ltr" id="nested"><li id="nested-item"><div aria-hidden="true" data-hide-from-message-actions>1.</div><div><div><p dir="ltr"><span>by day</span></p></div></div></li><li><div aria-hidden="true" data-hide-from-message-actions>2.</div><div><div><p dir="ltr"><span>by night, 0.1%</span></p></div></div></li></ol></div></div></li></ul></div>
+    <div><h3 dir="ltr" id="h3">How to measure</h3></div>
+    <div dir="ltr"><ol dir="ltr" id="numbers"><li id="number"><div aria-hidden="true" data-hide-from-message-actions>1.</div><div><div><p dir="ltr"><span>Lower the lamp by 5 m</span></p></div></div></li><li><div aria-hidden="true" data-hide-from-message-actions>2.</div><div><div><p dir="ltr"><span>Wait 30 seconds</span></p></div><div dir="ltr"><ul dir="ltr" id="nested-bullets"><li id="nested-bullet"><div aria-hidden="true" data-hide-from-message-actions>&bull;</div><div><div><p dir="ltr"><span>the ship drifts</span></p></div></div></li></ul></div></div></li></ol></div>
+    <div><h4 dir="ltr" id="h4">Still to do</h4></div>
+    <div dir="ltr"><ul dir="ltr" id="tasks"><li id="task"><div aria-hidden="true" data-hide-from-message-actions>&bull;</div><div><div><p dir="ltr"><input type="checkbox" disabled id="task-open"> <span>calm water</span></p></div></div></li><li><div aria-hidden="true" data-hide-from-message-actions>&bull;</div><div><div><p dir="ltr"><input type="checkbox" disabled checked id="task-done"> <span>lamp tested, 2 hours</span></p></div></div></li></ul></div>
+    <div><h5 dir="ltr" id="h5">Numbers</h5></div>
+    <div><div role="presentation"><div class="scrolls" data-id="1-viewport"><div role="presentation" style="min-width: fit-content;"><table id="table"><thead id="table-head"><tr><th scope="col" id="head"><div><p dir="ltr"><span>Depth</span></p></div><span aria-hidden="true" data-hide-from-message-actions data-table-cell-divider="true"></span></th><th scope="col"><div><p dir="ltr"><span>10 m</span></p></div></th><th scope="col"><div><p dir="ltr"><span>90 m</span></p></div></th></tr></thead><tbody><tr><td id="cell"><div><p dir="ltr"><span>Light</span></p></div><span aria-hidden="true" data-hide-from-message-actions data-table-cell-divider="true"></span></td><td><div><p dir="ltr"><span>45%</span></p></div></td><td><div><p dir="ltr"><span>3.5%</span></p></div></td></tr></tbody></table></div></div></div></div>
+    <div><h6 dir="ltr" id="h6">In one sentence</h6></div>
+    <div><blockquote dir="ltr" id="quote"><p dir="ltr" id="quote-words"><span>The sea keeps 0.1% for itself.</span></p></blockquote></div>
+    <div><hr id="rule"></div>
+    <div><p dir="ltr" id="formula-line"><span>Light falls with depth, says</span> <span class="chip" data-hide-from-message-actions><button id="chip"><span><span dir="auto"><span style="--x-maxWidth: 20ch;">Sea 3</span></span></span></button></span></p></div>
+    <div><p dir="ltr" id="bold-line"><span><b data-standalone-bold-line="true">In short, over 24 hours</b></span></p></div>
+    <div class="before-code"><div data-testid="code-block" translate="no" id="code"><div class="bar" data-suppress-highlight-to-ask id="code-head"><span id="language">Python</span><div><button aria-label="Copy code" id="copy"><span aria-hidden="true" class="icon" style='font-variation-settings: "FILL" 0, "wght" 400;' id="icon">c</span></button></div></div><div role="presentation"><div role="region" class="scrolls"><div class="inside" role="presentation"><pre dir="ltr"><code data-testid="code-content" id="code-words"><span class="keyword" id="code-keyword">def</span><span> light(depth):
+    </span><span class="keyword">return</span><span> </span><span>0.97</span><span> ** depth  </span><span class="comment" id="code-comment"># 3% less each metre</span></code></pre></div></div></div></div></div>
+    <div class="before-code"><div data-testid="code-block" translate="no" id="shell"><div class="bar" data-suppress-highlight-to-ask><span>Bash</span></div><div role="presentation"><div role="region" class="scrolls"><div class="inside" role="presentation"><pre dir="ltr"><code data-testid="code-content" id="shell-words"><span>python3 src/light.py --depth 90 | tee </span><span>"light today.txt"</span></code></pre></div></div></div></div></div>
+    <div><p dir="ltr" id="last"><span>Shall I draw it?</span></p></div>
+  </div></div></div></section></div>
+  <section data-test-id="deep-research-confirmation" id="plan"><h3 data-test-id="title" id="plan-title">Light in 3 seas</h3><div data-test-id="research-steps"><div data-step-type="search">Read 12 pages</div></div>
+    <div data-test-id="action-button-wrapper"><button data-test-id="edit-button" disabled id="plan-edit">Change it</button><div class="cut" id="plan-cut"><div><button data-test-id="confirm-button" disabled id="plan-confirm">Begin</button></div></div></div></section>
+  <button class="xtnhwn2 x1d9senm" data-test-id="canvas-artifact-card" id="card"><span data-test-id="canvas-artifact-title">Light in 3 seas</span><span data-test-id="canvas-artifact-status" id="card-state">Open</span></button>
+  <section class="mine" data-test-id="user-query" aria-label="You"><div style="--x-minWidth: 0px; --x-maxWidth: 80%;"><div data-testid="user-prompt-bubble" dir="ltr" id="long"><div data-testid="user-prompt-content" class="folded" id="long-content"><p dir="ltr" id="long-words">These are the lamps:
+- red
+- orange
+- yellow
+- green
+- blue
+- violet</p></div><div class="fold"><button data-testid="user-prompt-collapse-toggle" aria-expanded="false" aria-label="Unfold">v</button></div></div></div></section>
+</div></article>
+<div class="report" data-testid="side-panel-deep-research-content" style="--x-maxWidth: 840px;" id="report"><h1 data-testid="deep-research-report-title" id="report-title">Light in three seas</h1><div data-inline-copy-host class="blocks" id="report-blocks"><h1 dir="ltr" id="report-h1">Red</h1><p dir="ltr" id="report-words"><span><span>Red is gone by 10 m in all 3 seas.</span></span> <span class="chip" data-hide-from-message-actions><button><span>Sea 3</span></button></span></p><div dir="ltr"><ul dir="ltr"><li id="report-item"><div aria-hidden="true" data-hide-from-message-actions>&bull;</div><div><div><p dir="ltr"><span>the clearest: 9 m</span></p></div></div></li><li><div aria-hidden="true" data-hide-from-message-actions>&bull;</div><div><div><p dir="ltr"><span>as data:</span></p></div>
+    <div data-testid="json-yaml-tree-view" id="data"><div data-mode="view" data-testid="code-block-header-shell"><span data-testid="code-block-header-label" id="data-label">YAML</span> <div class="tabs" role="tablist"><span data-orientation="horizontal" data-activation-direction="none" role="presentation" id="slider"></span><button role="tab" aria-selected="true" id="tab">Tree</button><button role="tab" aria-selected="false">Text</button></div><div role="treegrid"><div role="row"><div role="gridcell"><span id="data-key">depth</span><span>:</span></div></div></div></div></div></div></li></ul></div>
+  <div dir="ltr"><ul role="list" class="pictures" id="pictures"><li id="picture"></li><li></li></ul></div>
+  <div><table role="grid" id="days"><tbody><tr><td id="day">1</td><td>2</td></tr></tbody></table></div></div>
+  <a href="#" class="pill" data-testid="shared-artifact-cta-button" id="cta"><img alt="" width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"><span>Write one of your own</span></a></div>
+<div data-orientation="vertical" data-id="base-ui-1-scrollbar" aria-hidden="true" class="bar-of-page" id="scroll-track" style="--scroll-area-thumb-height: 80px;"><div data-orientation="vertical" style="height: var(--scroll-area-thumb-height);" id="scroll-thumb"></div></div>
+<div class="dock" data-chat-composer-dock><div style="--x-maxWidth: 740px;"><form><span aria-live="polite"></span><div style="--x-gridTemplateColumns: auto minmax(0, 1fr) auto;" id="composer">
+  <div style="--x-gridColumn: 1 / 2; --x-gridRow: 1 / 2;"><button type="button" aria-label="Add files" id="plus">+</button></div>
+  <div class="field" style="--x-minWidth: 0px; --x-gridColumn: 2 / 3; --x-gridRow: 1 / 2;"><div><div id="input-room"><span class="hint" aria-hidden="true" id="hint"><span>Ask about the sea</span></span><div contenteditable="true" data-test-id="prompt-input" role="textbox" aria-multiline="true" id="input"><p></p></div></div></div></div>
+  <div style="--x-gridColumn: 3 / 4; --x-gridRow: 1 / 2;"><button type="button" aria-label="Dictate" id="dictate">o</button><button type="submit" aria-label="Send" data-test-id="send-button" id="send">u</button></div>
+</div></form></div></div>
+<div role="dialog" aria-label="Share" id="dialog"><h2 id="dialog-title">Share this chat</h2><p>Anyone with the link can read it.</p><textarea rows="2" id="note">Only for the crew.</textarea><button class="pill" id="dialog-button">Copy the link</button></div>
+</div>
+<div data-base-ui-portal class="light-set dark-set"><div role="presentation" data-side="bottom"><div data-side="bottom" tabindex="-1" data-base-ui-focusable role="tooltip" id="tip"><span>Copy</span></div></div><div role="presentation" class="over"><div role="menu" id="menu"><div role="menuitem" class="xtnhwn2 x1d9senm" id="menu-item">Add a picture</div><div role="menuitemradio" aria-checked="true" class="xtnhwn2 x1d9senm" id="menu-chosen">Think longer</div><div role="menuitemradio" aria-checked="false" class="xtnhwn2 x1d9senm">Answer at once, in short lines</div></div></div></div>
+</body>
+</html>

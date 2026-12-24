@@ -1,0 +1,184 @@
+<!doctype html>
+<!-- A made-up chat about light in the sea. Its parts have the names and the nesting that chat.deepseek.com gives them;
+     chats_tests.mjs plays the site with it. The ids are ours: the tests find the parts by them. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Light in the sea</title>
+<style>
+/* As on the site: two sets of variables on <body>, and a few important rules for the space above and below. (Most of the
+   site's own classes say nothing and change with every version; here they are words. The input, the task list and the
+   source chips were never seen, they follow the site's stylesheet.) */
+:root { --message-list-max-width: 840px; }
+body { --dsw-alias-tooltip-bg: #2c2c2e; --dsw-alias-bg-base: #fff; --dsw-alias-bg-layer-3: #fff; --dsw-alias-label-primary: #0f1115; --dsw-alias-label-secondary: #42464e; --dsw-alias-label-tertiary: #61666d; --dsw-alias-label-caption: #adb2b8; --dsw-alias-brand-text: #3964fe; --dsw-alias-brand-primary: #3964fe; --dsw-alias-label-primary-foreground: #fff;
+  --dsw-specific-bubble: #edf3fe; --dsw-specific-input-major: #fff; --dsw-specific-menu: #fff; --dsw-specific-sidebar-fill: #f9fafb; --dsw-specific-sidebar-nav-item-active: #ebeef2; --dsw-alias-interactive-bg-hover: #2631480f; --dsw-alias-button-primary-fill: var(--dsw-alias-brand-primary);
+  --dsw-alias-markdown-code-block: #f9fafb; --dsw-alias-markdown-code-block-banner: #f9fafb; --dsw-alias-markdown-inline-code: #ebeef2; --dsw-alias-markdown-placeholder: #f1f3f7; --dsw-alias-border-l1: #0000000a; --dsw-alias-border-l2: #0000001a; --dsw-alias-border-l3: #0000001f; --keyword: #a626a4; --string: #50a14f; --comment: #a0a1a7; --number: #b76b01; }
+body[data-ds-dark-theme] { --dsw-alias-tooltip-bg: #43454a; --dsw-alias-bg-base: #151517; --dsw-alias-bg-layer-3: #353638; --dsw-alias-label-primary: #f9fafb; --dsw-alias-label-secondary: #cfd3d6; --dsw-alias-label-tertiary: #adb2b8; --dsw-alias-label-caption: #81858c; --dsw-alias-brand-text: #7a9bff; --dsw-alias-brand-primary: #5686fe; --dsw-alias-label-primary-foreground: #fff;
+  --dsw-specific-bubble: #2c2c2e; --dsw-specific-input-major: #2c2c2e; --dsw-specific-menu: #353638; --dsw-specific-sidebar-fill: #1b1b1c; --dsw-specific-sidebar-nav-item-active: #353638; --dsw-alias-interactive-bg-hover: #ffffff14; --dsw-alias-button-primary-fill: var(--dsw-alias-brand-primary);
+  --dsw-alias-markdown-code-block: #1b1b1c; --dsw-alias-markdown-code-block-banner: #2c2c2e; --dsw-alias-markdown-inline-code: #2c2c2e; --dsw-alias-markdown-placeholder: #2c2c2e; --dsw-alias-border-l1: #ffffff0f; --dsw-alias-border-l2: #ffffff1f; --dsw-alias-border-l3: #ffffff29; --keyword: #c678dd; --string: #98c379; --comment: #8da1b9; --number: #e6d37a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: 16px/28px Inter, sans-serif; }
+button { border: 0; background: none; color: inherit; font: inherit; }
+aside { position: fixed; inset-block: 0; inset-inline-start: 0; width: 240px; padding: 60px 12px; background: var(--dsw-specific-sidebar-fill); font-size: 14px; line-height: 22px; }
+aside a { display: block; padding: 6px 12px; border-radius: 12px; color: inherit; text-decoration: none; }
+aside a[aria-current] { background: var(--dsw-specific-sidebar-nav-item-active); }
+header { position: sticky; top: 0; z-index: 7; display: flex; justify-content: flex-end; margin-inline-start: 240px; padding: 8px 16px; background: var(--dsw-alias-bg-base); }
+.ds-button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 10px; border-radius: 4096px; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 20px; cursor: pointer; }
+.ds-button.outlined { border: 1px solid var(--dsw-alias-border-l3); }
+.ds-button__background { position: absolute; inset: 0; border-radius: inherit; }
+.ds-button:hover > .ds-button__background { background: var(--dsw-alias-interactive-bg-hover); }
+.ds-button[aria-disabled="true"] { color: var(--dsw-alias-label-caption); cursor: default; }
+.filled { background: var(--dsw-alias-button-primary-fill); color: var(--dsw-alias-label-primary-foreground); }
+main { margin-inline-start: 240px; padding-bottom: 180px; }
+.greeting { margin: 40px 0; font-size: 28px; line-height: 36px; text-align: center; }
+
+.ds-scroll-area { position: relative; overflow: auto; }
+
+/* the messages stand 44 pixels in from the measure that the input uses too */
+.messages { margin: 0 44px; }
+[data-virtual-list-item-key] { padding-bottom: 16px; }
+.ds-message { display: flex; flex-direction: column; width: 100%; }
+.yours { align-items: flex-end; }
+.bubble { position: relative; max-width: calc(100% - 88px); padding: 10px 16px; border-radius: 22px; background: var(--dsw-specific-bubble); color: var(--dsw-alias-label-primary); line-height: 24px; }
+.ds-collapsible-text { overflow: hidden; white-space: pre-wrap; }
+.mine-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+.mine-actions > div { opacity: 0; }
+
+/* the answer */
+.ds-markdown { --dsl-code-block-border-radius: 12px; line-height: 28px; }
+.ds-markdown :is(h1, h2, h3) { margin: 32px 0 16px; font: 600 20px/30px Inter, sans-serif; }
+.ds-markdown :is(h4, h5, h6) { margin: 16px 0; font: 600 16px/28px Inter, sans-serif; }
+.ds-markdown .ds-markdown-paragraph { margin: 16px 0; }
+.ds-markdown .ds-markdown-paragraph:first-child { margin-top: 0 !important; }
+.ds-markdown .ds-markdown-paragraph:last-child { margin-bottom: 0 !important; }
+.ds-markdown > :first-child { margin-top: 0 !important; }
+.ds-markdown > :last-child { margin-bottom: 0 !important; }
+.ds-markdown a:not(.ds-a) { position: relative; margin: 0 -3px; border: 2px solid transparent; border-width: 2px 3px; color: var(--dsw-alias-brand-text); text-decoration: none; }
+.ds-markdown :is(ul, ol) { margin: 16px 0; padding-left: 18px; }
+.ds-markdown li:not(:first-child) { margin-top: 6px; }
+.ds-markdown li > :is(ul, ol) { margin-top: 4px; }
+.ds-markdown li::marker { color: var(--dsw-alias-label-secondary); line-height: 28px; }
+.ds-markdown li > .ds-markdown-paragraph { margin: 8px 0; }
+.ds-markdown :is(ul, ol) ol { padding-left: 0; list-style-position: inside; }
+.ds-markdown :is(ul, ol) ol li p { display: inline; }
+.ds-markdown ul > .ds-markdown-task-list-item { list-style: none; }
+.ds-markdown ul > .ds-markdown-task-list-item > .ds-markdown-task-checkbox { margin-left: -18px; color: var(--dsw-alias-label-secondary); }
+.ds-markdown .ds-markdown-task-checkbox + .ds-markdown-paragraph { display: inline; }
+.ds-markdown hr { display: block; height: 1px; margin: 32px 0; border: none; background: var(--dsw-alias-border-l2); }
+.ds-markdown blockquote { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--dsw-alias-label-caption); }
+.ds-markdown table { width: max-content; max-width: max-content; border-collapse: collapse; }
+.ds-markdown :is(th, td) { min-width: 100px; max-width: min(30vw, 320px); padding: 10px 16px; border-bottom: 1px solid var(--dsw-alias-border-l2); font-size: 14px; text-align: start; }
+.ds-markdown :is(th, td):first-child { padding-left: 0; }
+.ds-markdown code { display: inline-flex; align-items: center; padding: 0 5px; border-radius: 6px; background-color: var(--dsw-alias-markdown-inline-code); font: 500 14px/20px Menlo, monospace; font-size: .875em !important; }
+.ds-markdown pre { margin: 16px 0; overflow: auto; font-family: Menlo, monospace; }
+.ds-markdown-cite { display: inline-block; min-width: 14px; height: 14px; margin-left: 4px; border-radius: 6px 6px 6px 0; background: var(--dsw-alias-markdown-placeholder); box-shadow: inset 0 0 0 .5px var(--dsw-alias-border-l1); color: var(--dsw-alias-label-tertiary); font: 500 9px/14px Menlo, monospace; text-align: center; vertical-align: middle; }
+.ds-markdown-cite-number { min-width: 19px; height: 20px; padding: 0 6px; border-radius: 8px 8px 8px 0; font-size: 11px; line-height: 20px; }
+.katex { font: 1.21em/1.2 KaTeX_Main, "Times New Roman", serif; }
+.flowchart text { font: 16px "trebuchet ms", sans-serif; }
+
+/* a block of code: its head stays in sight, and a strip of the page's ground above it covers the code that moves on below */
+.ds-markdown .md-code-block { position: relative; margin: 16px 0 11px; border-radius: 12px; background: var(--dsw-alias-markdown-code-block); }
+.md-code-block-banner-wrap { position: sticky; top: calc(12px - var(--dsl-virtual-list-transform-y)) !important; z-index: 6; border-radius: 12px 12px 0 0; background-color: var(--dsw-alias-bg-base); }
+.md-code-block-banner-wrap::before { content: ""; position: absolute; top: -12px; width: 100%; height: 12px; background-color: var(--dsw-alias-bg-base); }
+.md-code-block-banner { display: flex; border-radius: 12px 12px 0 0; background: var(--dsw-alias-markdown-code-block-banner); font: 13px/20px Inter, sans-serif; }
+.md-code-block-banner > div { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 6px; }
+.md-code-block-banner .language { margin-left: 8px; color: var(--dsw-alias-label-primary); font: 12px/18px Menlo, monospace; }
+.md-code-block > pre { margin: 0 !important; padding: 16px; font: 13px/22px Menlo, monospace; }
+.md-code-block > svg { position: absolute; bottom: 0; left: 0; color: var(--dsw-alias-bg-base); }
+.token.keyword { color: var(--keyword); }
+.token.string { color: var(--string); }
+.token.comment { color: var(--comment); }
+.token.number { color: var(--number); }
+
+/* the marks for jumping at the right edge: another list of the kind that holds the messages */
+.jump { position: fixed; inset: 350px 16px auto auto; width: 34px; }
+.jump > :first-child { position: absolute; inset: 0; background: linear-gradient(to left, var(--dsw-alias-bg-base) 60%, transparent); }
+.jump .ds-virtual-list { position: relative; width: 34px; }
+.jump .bar { width: 8px; height: 2px; margin: 13px 0 15px auto; background: var(--dsw-alias-border-l3); }
+
+/* the input: a field with a number of rows, and under it a copy of its words that gives it its height */
+.dock { position: fixed; inset-block-end: 0; inset-inline: 240px 0; z-index: 7; padding-bottom: 24px; background: var(--dsw-alias-bg-base); }
+.dock > div { margin: 0 32px; padding: 0 calc((100% - var(--message-list-max-width)) / 2); }
+.writing { display: flex; flex-direction: column; border: 1px solid var(--dsw-alias-border-l2); border-radius: 24px; background: var(--dsw-specific-input-major); overflow: hidden; --input-padding-top: 12px; --line-height: 24px; line-height: var(--line-height); }
+.writing > .field { position: relative; }
+.field > textarea, .field > .height { display: block; width: 100%; margin: 0; padding: var(--input-padding-top) 12px 0 16px; border: none; background: transparent; color: var(--dsw-alias-label-primary); font: 16px/24px Inter, sans-serif; white-space: pre-wrap; }
+.field > textarea { position: absolute; height: 100%; resize: none; outline: none; }
+.field > textarea::placeholder { color: var(--dsw-alias-label-caption); }
+.field > .height { min-height: calc(var(--line-height) * 2 + var(--input-padding-top)); visibility: hidden; pointer-events: none; }
+.writing > .below { display: flex; justify-content: space-between; padding: 12px; }
+
+.ds-tooltip { position: fixed; inset: 8px auto auto 8px; padding: 4px 8px; border-radius: 8px; background-color: var(--dsw-alias-tooltip-bg); color: #fff; font-size: 12px; }
+[role="menu"] { position: fixed; inset: 60px 20px auto auto; width: 220px; padding: 4px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 16px; background: var(--dsw-specific-menu); font-size: 14px; line-height: 22px; }
+[role^="menuitem"] { padding: 6px 12px; border-radius: 12px; }
+[role^="menuitem"]:hover { background: var(--dsw-alias-interactive-bg-hover); }
+[role="dialog"] { position: fixed; inset: 260px 20px auto auto; width: 220px; padding: 16px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 24px; background: var(--dsw-alias-bg-layer-3); font-size: 14px; line-height: 22px; }
+[role="dialog"] h2 { margin: 0; font-size: 16px; }
+.ds-textarea { border: 1px solid var(--dsw-alias-border-l2); border-radius: 12px; }
+.ds-textarea > textarea { display: block; width: 100%; padding: 4px 8px; border: none; background: transparent; color: var(--dsw-alias-label-primary); font: 14px/20px Inter, sans-serif; }
+@media (max-width: 1023px) { :root { --message-list-max-width: 712px; } }
+@media (max-width: 900px) { aside { display: none; } main, header { margin: 0; } .dock { inset-inline-start: 0; } [role="dialog"] { inset: auto 20px 130px auto; } }
+@media (max-width: 767px) { .messages { margin: 0 20px; } .dock > div { margin: 0 16px; } }
+@media (max-width: 439px) { .dock > div { padding: 0; } }
+</style>
+<script>
+var problems = [];
+addEventListener('error', event => problems.push(event.message));
+addEventListener('securitypolicyviolation', event => problems.push(event.violatedDirective + ' ' + event.blockedURI));
+/* how somebody chooses the light or the dark theme of the site */
+function choose(theme) {
+  document.body.classList.toggle('dark', theme === 'dark');
+  if (theme === 'dark') document.body.dataset.dsDarkTheme = 'dark'; else delete document.body.dataset.dsDarkTheme;
+}
+</script>
+</head>
+<body class="en_US dark" data-ds-dark-theme="dark" style="--app-height: 1000px;">
+<aside><nav><a href="#" aria-current="page" id="nav-here">Light in the sea</a><a href="#" id="nav-other">Tides</a></nav></aside>
+<header id="top"><div role="button" tabindex="-1" aria-disabled="true" class="ds-button" id="locked">Save</div><div role="button" tabindex="0" class="ds-button outlined" id="button"><div class="ds-button__background"></div><span class="ds-button__content">Share</span></div></header>
+<main>
+  <h1 class="greeting" id="title">Ask about the sea</h1>
+  <div class="ds-virtual-list ds-scroll-area"><div class="ds-virtual-list-items messages" style="box-sizing: content-box; padding-top: 0px; padding-left: calc((100% - var(--message-list-max-width)) / 2); padding-right: calc((100% - var(--message-list-max-width)) / 2);"><div class="ds-virtual-list-visible-items" style="position: relative; --dsl-virtual-list-transform-y: 0px;" id="column">
+  <div data-virtual-list-item-key="1"><div class="ds-message yours"><div class="bubble" id="mine"><div class="ds-collapsible-text" style="max-height: 192px;"><div><span id="mine-words">Which colours go first on the way down? I have 3 lamps.
+- name the depth for each
+- how deep do plants live, 40 m?</span></div></div></div></div><div class="mine-actions"><div><div role="button" tabindex="0" class="ds-button" aria-label="Copy" id="mine-copy"><div class="ds-button__background"></div>c</div></div></div></div>
+  <div data-virtual-list-item-key="2"><div class="ds-message"><div class="ds-markdown ds-assistant-message-main-content" id="reply">
+    <h1 id="h1"><span>Light in the sea</span></h1>
+    <p class="ds-markdown-paragraph" id="text"><span>Most of the light is gone by 200 metres. On 2024-05-17 at 16:05 we measured 3.5% at 90 m, and </span><strong id="strong"><span>none</span></strong><span> below 1,000 m; </span><em id="em"><span>blue</span></em><span> goes deepest, </span><del id="del"><span>green</span></del> <strong><em id="both"><span>red</span></em></strong><span> goes first.</span></p>
+    <p class="ds-markdown-paragraph" id="label"><strong><span>Red:</span></strong><span> gone within 10 m. See </span><code id="code-word">k = 0.03</code><span> in </span><code id="path">src/light.py:12</code><span>, the </span><a href="https://example.org/tides" target="_blank" rel="noopener" id="link"><span>tide tables</span></a><span> and </span><a href="https://example.org/sea" target="_blank" rel="noopener" id="link-bare"><span>https://example.org/sea</span></a><span>.</span></p>
+    <h2 id="h2"><span>What changes with depth</span></h2>
+    <ul id="bullets"><li id="bullet"><p class="ds-markdown-paragraph"><strong><span>Red:</span></strong><span> gone within 10 m</span></p></li><li id="holder"><p class="ds-markdown-paragraph"><span>Blue goes 5 times as deep:</span></p><ol start="1" id="nested"><li id="nested-item"><p class="ds-markdown-paragraph"><span>by day</span></p></li><li><p class="ds-markdown-paragraph"><span>by night, 0.1%</span></p></li></ol></li></ul>
+    <h3 id="h3"><span>How to measure</span></h3>
+    <ol start="1" id="numbers"><li id="number"><p class="ds-markdown-paragraph"><span>Lower the lamp by 5 m</span></p></li><li><p class="ds-markdown-paragraph"><span>Wait 30 seconds</span></p><ul id="nested-bullets"><li id="nested-bullet"><p class="ds-markdown-paragraph"><span>the ship drifts</span></p></li></ul></li></ol>
+    <h4 id="h4"><span>Still to do</span></h4>
+    <ul id="tasks"><li class="ds-markdown-task-list-item" id="task"><input type="checkbox" disabled class="ds-markdown-task-checkbox" id="task-open"><p class="ds-markdown-paragraph"><span> calm water</span></p></li><li class="ds-markdown-task-list-item"><input type="checkbox" disabled checked class="ds-markdown-task-checkbox" id="task-done"><p class="ds-markdown-paragraph"><span> lamp tested, 2 hours</span></p></li></ul>
+    <h5 id="h5"><span>Numbers</span></h5>
+    <div class="ds-scroll-area"><table id="table"><thead id="table-head"><tr><th id="head"><span>Depth</span></th><th><span>10 m</span></th><th><span>90 m</span></th></tr></thead><tbody><tr><td id="cell"><span>Light</span></td><td><span>45%</span></td><td><span>3.5%</span></td></tr></tbody></table></div>
+    <h6 id="h6"><span>In one sentence</span></h6>
+    <blockquote id="quote"><p class="ds-markdown-paragraph" id="quote-words"><span>The sea keeps 0.1% for itself.</span></p></blockquote>
+    <hr id="rule">
+    <p class="ds-markdown-paragraph" id="formula-line"><span>Light falls as </span><span class="ds-markdown-math"><span class="katex" id="formula"><span class="katex-html" aria-hidden="true"><span class="mord">I</span><span class="mrel">=</span><span class="mord">90</span></span></span></span><span> says the sea</span><span class="ds-markdown-cite ds-markdown-cite-number" id="chip">3</span></p>
+    <p class="ds-markdown-paragraph" id="bold-line"><strong><span>In short, over 24 hours</span></strong></p>
+    <div class="md-code-block md-code-block-dark" id="code"><div class="md-code-block-banner-wrap"><div class="md-code-block-banner md-code-block-banner-lite" id="code-head"><div><div><span class="language" id="language">python</span></div><div role="button" tabindex="0" class="ds-button ds-button--capsule" aria-label="Copy" id="copy"><div class="ds-button__background"></div><span class="ds-button__content"><span class="code-info-button-text">Copy</span></span></div></div></div></div><pre id="code-words"><span class="token keyword" id="code-keyword">def</span><span> light(depth):
+    </span><span class="token keyword">return</span><span> </span><span class="token number" id="code-number">0.97</span><span> ** depth  </span><span class="token comment" id="code-comment"># 3% less each metre</span></pre><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0A12 12 0 0 0 12 12H0Z" fill="currentColor"></path></svg></div>
+    <div class="md-code-block md-code-block-dark" id="shell"><div class="md-code-block-banner-wrap"><div class="md-code-block-banner md-code-block-banner-lite"><div><div><span class="language">bash</span></div></div></div></div><pre id="shell-words"><span>python3 src/light.py --depth 90 </span><span class="token operator">|</span><span> tee </span><span class="token string">"light today.txt"</span></pre></div>
+    <p class="ds-markdown-paragraph" id="last"><span>Shall I draw it?</span></p>
+  </div></div></div>
+  <div data-virtual-list-item-key="3"><div class="ds-message yours"><div class="bubble" id="long"><div class="ds-collapsible-text" style="max-height: 192px; transition: none;" id="long-content"><div><span id="long-words">These are the lamps:
+- red
+- orange
+- yellow
+- green
+- blue
+- violet
+- white
+- one that is broken</span></div></div></div></div></div>
+  </div></div></div>
+  <svg class="flowchart" width="120" height="24"><text y="18" id="drawing">the sea</text></svg>
+</main>
+<div class="jump" style="--scroll-nav-page-padding: 15px 0px 15px 24px;"><div></div><div class="ds-virtual-list"><div class="ds-virtual-list-items" style="box-sizing: content-box; padding-left: 0px; padding-right: 0px;"><div class="bar" id="jump-mark"></div><div class="bar"></div></div></div></div>
+<div class="dock"><div><div class="writing" id="composer"><div class="field" id="input-room"><textarea class="ds-scroll-area" rows="2" placeholder="Ask about the sea" id="input"></textarea><div class="height" id="input-height"></div></div><div class="below"><div role="button" tabindex="0" class="ds-button" aria-label="Attach" id="plus"><div class="ds-button__background"></div>+</div><div role="button" tabindex="0" class="ds-button filled" aria-label="Send" id="send">u</div></div></div></div></div>
+<div class="ds-tooltip ds-tooltip--s" id="tip">Copy</div>
+<div role="menu" id="menu"><div role="menuitem" id="menu-item">Add a picture</div><div role="menuitemradio" aria-checked="true" id="menu-chosen">Think longer</div><div role="menuitemradio" aria-checked="false">Answer at once</div></div>
+<div role="dialog" aria-label="Share" id="dialog"><h2 id="dialog-title">Share this chat</h2><p>Anyone with the link can read it.</p><div class="ds-textarea"><textarea rows="2" id="note">Only for the crew.</textarea></div><div role="button" tabindex="0" class="ds-button outlined" id="dialog-button"><div class="ds-button__background"></div><span class="ds-button__content">Copy the link</span></div></div>
+</body>
+</html>
