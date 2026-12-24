@@ -6,19 +6,19 @@
     "message": "berkeDark"
   },
   "summary": {
-    "message": "Gives claude.ai the look of a berkeDark terminal: deep blue background, monospaced font, a colour for each kind of text."
+    "message": "Gives AI chats and GitHub the look of a berkeDark terminal: deep blue, a monospaced font, a colour for each kind of text."
   },
   "welcomeLook": {
-    "message": "claude.ai now looks like a berkeDark terminal. This part is ready; there is nothing to set up."
+    "message": "claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek, Kimi and GitHub now look like a berkeDark terminal. This part is ready; there is nothing to set up."
   },
   "welcomeQuestion": {
-    "message": "Shall numbers, dates, file paths and code get their own colours too?"
+    "message": "Shall numbers, dates, file paths and commands in the replies get their own colours too?"
   },
   "welcomeSample": {
-    "message": "On [date 2026-12-23] at [date 16:05], [number 3.5%] of the light was left at [number 90] m. See [path src/light.py:12]."
+    "message": "On [date 2026-12-23] at [date 16:05], [number 3.5%] of the light was left at a depth of [number 90] m. See [path src/light.py:12]."
   },
   "welcomeReads": {
-    "message": "To find them, and also labels and web addresses, berkeDark reads the replies, their code and the tools' status lines on claude.ai when they are on the screen or near it. It uses that text for these colours only. It does not read the input box or your own messages."
+    "message": "If you say yes, berkeDark reads the replies on claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi while they are on the screen or near it, to find these and also labels and web addresses. On claude.ai it also reads all code in the replies and the tools’ status lines. On the other six it reads the language label of a code block, and the code only if the label names a shell such as Bash. It uses that text for these colours only. It does not read the input box or your own messages. On GitHub it reads nothing."
   },
   "welcomeKeeps": {
     "message": "This happens on your computer. Nothing is saved except your answer to this question, and nothing is sent anywhere."
@@ -30,12 +30,15 @@
     "message": "No, only the look"
   },
   "welcomeIsOn": {
-    "message": "The colours are on. Open claude.ai to see them."
+    "message": "The colours are on. Open one of the seven chats to see them."
+  },
+  "welcomeIsOnlyClaude": {
+    "message": "On claude.ai the colours are on, as you chose earlier. Your answer now is for all seven chats."
   },
   "welcomeIsOff": {
     "message": "The look is on; these colours are off."
   },
   "welcomeLater": {
-    "message": "You can change your answer at any time: click the berkeDark icon in the browser's toolbar."
+    "message": "You can change your answer at any time: click the berkeDark icon in the browser’s toolbar."
   }
 }
