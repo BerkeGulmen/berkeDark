@@ -2,10 +2,15 @@
 
 All notable changes to the "berkeDark" extension will be documented in this file.
 
+Since 2.1.0 the VS Code extension, the browser extension and the release on GitHub carry one number, X.Y.Z: X for a change that turns much around, Y for something new, Z for repairs. A part that did not change skips a number.
+
 ## [Unreleased]
 
 ### Added
-- Microsoft Edge: the part for claude.ai is in [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj); the README says how to install it there, and how the browser theme gets into Edge
+- ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi in the browser (`web`): the look claude.ai has. After the update the browser switches berkeDark off until you accept the new sites; then berkeDark asks its one question once more, now for all seven chats, and on the new ones nothing is read before your yes
+- GitHub in the browser: code and changes in the colours of the VS Code theme, README pages, issues and comments in those of a reply, and a colour each for folders, files, commits, branches, people, dates and numbers. Whoever has chosen GitHub's theme for protanopia and deuteranopia sees added and removed lines in blue and orange, all others in green and red. A stylesheet does all of it; nothing is read
+- Japanese and Russian: the extension's own texts, and in replies the dates, numbers and units of these languages. Japanese, Chinese and Korean letters stand upright where others are italic
+- Microsoft Edge: the browser part is in [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj); the README says how to install it there, and how the browser theme gets into Edge
 
 ## [1.6.0] - 2026-12-23
 
