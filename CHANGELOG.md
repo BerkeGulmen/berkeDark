@@ -4,7 +4,7 @@ All notable changes to the "berkeDark" extension will be documented in this file
 
 Since 2.1.0 the VS Code extension, the browser extension and the release on GitHub carry one number, X.Y.Z: X for a change that turns much around, Y for something new, Z for repairs. A part that did not change skips a number.
 
-## [Unreleased]
+## [2.1.0] - 2026-12-24
 
 ### Added
 - ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi in the browser (`web`): the look claude.ai has. After the update the browser switches berkeDark off until you accept the new sites; then berkeDark asks its one question once more, now for all seven chats, and on the new ones nothing is read before your yes
