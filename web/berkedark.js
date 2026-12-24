@@ -1,13 +1,14 @@
 /*
- * berkeDark 2.0: where the numbers, dates, paths and commands are
+ * berkeDark 2.1.0: where the numbers, dates, paths and commands are
  *
  * A stylesheet cannot tell a number from a word. This script finds such places in the replies on claude.ai and in the
- * rows of its tools, by the rules of berkeDark's terminal version, and names them to the browser (CSS Custom Highlight
- * API). It knows no colours of its own: they are in section 12 of berkedark.css, under the same names.
+ * rows of its tools, and in the replies on ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi, by the rules of berkeDark's
+ * terminal version and some more for Japanese and Russian, and names them to the browser (CSS Custom Highlight API). It
+ * knows no colours of its own: they are in section 12 of berkedark.css and in section 9 of chats.css, under the same names.
  *
  * It starts only after you have said yes on the page that opens when berkeDark is installed (welcome.html), and it
- * stops at once when you take that back there. It reads those two places only. The page's elements, texts and events
- * stay as they are; the input and your own messages are not read; nothing of what it reads is kept or sent anywhere.
+ * stops at once when you take that back there. It reads those places only. The page's elements, texts and events stay as
+ * they are; the input and your own messages are not read; nothing of what it reads is kept or sent anywhere.
  */
 (() => {
   'use strict';
@@ -15,20 +16,58 @@
 
   /* ---------------------------------------------------------------- where it looks */
 
-  const REPLY = '[data-cds="AssistantMessage"] :is([data-cds="Prose"], .standard-markdown, .progressive-markdown)';
-  const ROW = '[data-cds="TurnStatus"] :is(.cds-row-label, [data-cds-row-subject])';
-  const CODE = '[data-cds="AssistantMessage"] :is(diffs-container, pre)';
+  /* What each site calls its replies and the code in them. On claude.ai the script reads all code and the rows of the tools
+     too. The other sites tell the words of code apart themselves, and berkeDark's stylesheets colour them; there only
+     commands are read, and "box" is what holds the code together with the name of its language. */
+  const SITES = {
+    'claude.ai': {
+      reply: '[data-cds="AssistantMessage"] :is([data-cds="Prose"], .standard-markdown, .progressive-markdown)',
+      row: '[data-cds="TurnStatus"] :is(.cds-row-label, [data-cds-row-subject])',
+      code: '[data-cds="AssistantMessage"] :is(diffs-container, pre)',
+      never: '[data-cds="UserMessage"], [data-cds="ChatComposer"]',
+      answer: 'words',
+    },
+    'chatgpt.com': {
+      reply: '[data-markdown-text-style="assistant-message"], [data-assistant-markdown-root]',
+      code: '[data-code-block-source], [data-assistant-markdown-root] pre', box: '[data-code-block], [data-assistant-markdown-root] div:has(> pre)',
+      never: '[data-user-message-bubble]',
+    },
+    'gemini.google.com': {
+      reply: '.markdown-main-panel, [data-model-response-turn-id], [data-testid="side-panel-deep-research-content"]',
+      code: ':is(.code-block, [data-testid="code-block"]) pre', box: '.code-block, [data-testid="code-block"]',
+      never: '.user-query-bubble-with-background, [data-testid="user-prompt-bubble"]',
+    },
+    'grok.com': { reply: '[data-response-markdown]', code: '[data-code-card] pre', box: '[data-code-card]', never: '[data-testid="user-message"]' },
+    'chat.qwen.ai': { reply: '.qwen-markdown', code: '.qwen-markdown-code :is(code, .view-lines)', box: '.qwen-markdown-code', never: '.chat-user-message' },
+    'chat.deepseek.com': { reply: '.ds-markdown', code: '.md-code-block pre', box: '.md-code-block', never: '.ds-collapsible-text' },
+    'www.kimi.com': {   // the last one named here holds its thoughts and what its tools found
+      reply: '.segment-assistant .markdown-container > .markdown', code: '.segment-assistant .segment-code pre', box: '.segment-code',
+      never: '.user-content, .toolcall-container',
+    },
+  };
+  SITES['www.kimi.ai'] = SITES['www.kimi.com'];   // one service, two addresses
+  const SITE = SITES[location.hostname];
+  if (!SITE) return;
+
+  const { reply: REPLY, row: ROW = ':not(*)', code: CODE, answer: ANSWER = 'chats' } = SITE;   // :not(*) is nothing
   const PLACE = `${REPLY}, ${ROW}, ${CODE}`;
-  const NEVER = '[data-cds="UserMessage"], [data-cds="ChatComposer"], [contenteditable]';
-  const BLOCK = 'p, li, td, dt, dd';
-  const LINE = '[data-line], [data-code-line-group]';
+  const NEVER = `${SITE.never}, [contenteditable]`;
+  const BLOCK = 'p, li, td, dt, dd, .qwen-markdown-paragraph, .paragraph';   // the last two: Qwen, Kimi
+  const INLINE_CODE = 'code, [data-markdown-copy="inline-code"]';
+  /* the last four: the sources that Gemini, Qwen, DeepSeek and Kimi name in the text, often by a number */
+  const APART = `${INLINE_CODE}, a, em, i, del, s, button, svg, .katex, [data-hide-from-message-actions], .qwen-markdown-citation, .ds-markdown-cite, .pua-ref-cite-tag`;
+  const LINE = '[data-line], [data-code-line-group], .view-line';
 
   /* ---------------------------------------------------------------- the rules: words */
 
   /* a number, range, percentage, date or time, with at most a bracket or a quote before it and a suffix or punctuation
-     after it */
-  const NUMBER = /^[(["'“‘«„]?(%?(?:(\d{4}-\d\d-\d\d|\d{1,2}:\d\d(?::\d\d)?)(?!\d)|\d+(?:[.,]\d+)*(?:[-–]\d+(?:[.,]\d+)*)?%?))(?:['’]\p{L}+)?[,.;:)\]?!…"'“”’»]*$/u;
+     after it. In Russian the ending of its case may stand there: 5-й, 90-х, 2026-го. */
+  const NUMBER = /^[(["'“‘«„]?(%?(?:(\d{4}-\d\d-\d\d|\d{1,2}:\d\d(?::\d\d)?)(?!\d)|\d+(?:[.,]\d+)*(?:[-–]\d+(?:[.,]\d+)*)?%?))(?:['’]\p{L}+|[-\u2011][аеёиоуы]?(?:[йяеюмх]|го|му|ми|ти|мя))?[,.;:)\]?!…"'“”’»]*$/u;
   const LIST_NUMBER = /^\d+\.$/;
+  const CYRILLIC = /[а-яё]/i, RUSSIAN_DATE = /^[0-3]?\d\.[01]?\d\.\d{4}(?![\d.])/;
+  /* what steps aside for a number, but only in Russian and Japanese texts: a symbol before it, as in −5 °C, $12 500 and №7
+     (not the one that stands for code in readBlock), and the sign between two times, as in 10:00–18:00 */
+  const ASIDE = /(?<![^\s(["'“‘«„])(?!\ufffc)[\p{S}–-]+(?=\d)|(?<=:\d\d)[–—-](?=\d{1,2}:\d\d)/gu;
   const ADDRESS = /^(?:https?:\/\/|www\.)\S+$/;
   const PATH_SIGNS = /^[\p{L}\d/._~+@%,=-]+$/u;
   const FILE = new RegExp('[^/]\\.(?:' + ('c h cc cpp hpp py pyi js mjs cjs ts tsx jsx json jsonl md txt sh zsh bash toml yaml yml ini conf cfg lock log ' +
@@ -45,6 +84,57 @@
     const path = word.replace(/:\d[\d:-]*$/, '');
     if (path.length < 2 || !PATH_SIGNS.test(path) || !/\p{L}/u.test(path)) return false;
     return /^(?:~?\/|\.\.?\/)/.test(path) || FILE.test(path) || /\/.*\/|.\/$/.test(path);
+  }
+
+  /* ---------------------------------------------------------------- the rules: Japanese */
+
+  /* Japanese and Chinese have no spaces, so a number stands between letters there. Such a text is opened before the rules
+     above read it: what parts a number from its neighbours becomes a space, sign for sign, and every place stays where it
+     is. A word like GPT-4 or 3D stays in one piece. */
+  const JAPANESE = /[\u3041-\u3096\u30a1-\u30fa\u3400-\u4dbf\u4e00-\u9fff]/;   // a letter: hiragana, katakana, kanji
+  const PARTING = /[\u3000-\u30ff\u3200-\u9fff\uff01-\uffef℃№※→×]+/g;       // letters and the signs that stand among them
+
+  /* Full-width signs become the usual ones. "，" and "：" do so only within a number or time (１，０００, 10：00). Elsewhere they are
+     the comma and the colon of the text, as in 手順3：10分, where a counter follows. */
+  const WIDE = /[０-９Ａ-Ｚａ-ｚ％．－／]|(?<=[０-９])，(?=[０-９]{3}(?![０-９]))|(?<=[\d０-９])：(?=[0-5０-５][\d０-９](?![\w０-９.．%％ァ-ヺ分秒時日月年週個个件人名点回次本枚台歳話章倍度種种円元万億千百割位問题題]|か月))/g;
+
+  /* Dates carry their own signs: 2026年12月23日, 1990年代, 12月24〜26日, 午前9時30分. A day alone is one if its weekday or a time
+     follows: 23日（水）, 12/29 18:00. How long something takes is a number: 3日, 3年間, 1000年後, 1300年の歴史, 16時間, and with
+     "about" before it 約1500年 (in 予約12月25日 the same sign belongs to another word). */
+  const YEAR = /(?:(?:令和|平成|昭和|大正|明治)(?:\d{1,2}|元)|[12]\d{3}|\d{1,2}(?=年[\d〜～~–—-]{1,5}月))年(?!間|ぶり|以上|ほど|余|あまり|近く|続[くい]|もの[間長歴]|にわた|に[1一]度|の歴史(?!的)|[前後](?![半後期]))/.source;
+  const MONTH = /\d{1,2}月(?!曜)(?:(?:\d{1,2}日?[〜～~–—-])?\d{1,2}[日号])?/.source;
+  const HOUR = /(?:午前|午後)?\d{1,2}時(?![間限])(?:\d{1,2}分(?:\d{1,2}秒)?|半)?/.source;
+  const DAY = /(?<![\d/])\d{1,2}(?:日|\/\d{1,2})(?= ?(?:[（(][月火水木金土日][）)・、曜祝]|午[前後]|\d{1,2}(?::\d\d|時(?!間))))/.source;
+  const DATE = new RegExp(`(?<!\\d|(?<![予契解条])約)(?:\\d{1,4}[〜～~–—-])?(?:${YEAR}(?:[代度]|${MONTH})?|\\d\\d年代|${MONTH}|${HOUR})|${DAY}|(?<![\\w/.])\\d{4}/\\d{1,2}/\\d{1,2}(?![\\w/])`, 'g');
+
+  /* the units that stand directly behind a number there: 90m, 3.5GB */
+  const UNIT = new RegExp('(?<![\\w.,%])(\\d[\\d.,]{0,20})(?:' + ('m km cm mm nm μm µm g kg mg t ha L mL ml dL dl ℓ cc s ms μs µs ns h min bit KB kB MB GB TB KiB MiB GiB ' +
+    'bps kbps Mbps Gbps Hz kHz MHz GHz rpm V mA mAh W kW MW GW Wh kWh kJ kcal hPa MPa mmHg ppm dB lm lx px pt em rem fps dpi ° °C').replaceAll(' ', '|') + ')(?!\\w)', 'g');
+
+  /* what stands between two words: Japanese signs, with a slash before and punctuation behind them; and the bracket in 25%(50人) */
+  const BETWEEN = new RegExp('/?' + PARTING.source + '(?:[:;,.!?)\\]/…—”’]+(?=\\d))?|(?<=[\\d%])\\(', 'g');
+  const blank = signs => ' '.repeat(signs.length);
+
+  /* A date or unit that has been dealt with becomes "、", a sign that parts words like any other here. */
+  function withSpaces(text, foundDate) {
+    const isCell = !JAPANESE.test(text);   // of a Japanese table
+    return text
+      .replace(WIDE, sign => String.fromCharCode(sign.charCodeAt() - 0xfee0))
+      .replace(DATE, (date, at) => { foundDate(at, at + date.length); return '、'.repeat(date.length); })
+      /* in an English sentence with a Japanese word in it "90m" stays a word */
+      .replace(UNIT, (all, number, at, whole) => isCell || whole.slice(Math.max(0, at - 4), at + all.length + 4).search(PARTING) >= 0 ? number.padEnd(all.length, '、') : all)
+      .replace(/(?<=\d)[〜～~—](?=\d)/g, '–')   // a range
+      .replace(BETWEEN, blank);
+  }
+
+  /* The same for a tool's row. A path in it may hold Japanese letters: it ends where grammar begins, as in 売上2026.xlsxを編集
+     and src/で3件. A slash between two words, as in Web/モバイル, is no folder. */
+  const GRAMMAR = /^[ぁ-ん](?=[\w./~])|(?<=\.\w+)[ぁ-ん]|(?<=[\w/])[ぁ-ん](?!.*\.\w+$)/, IN_ROW = new RegExp('(?:/(?=[\\u30a1-\\u9fff]))?' + PARTING.source, 'g');
+  function withSpacesInRow(text) {
+    return text.replace(/(?![\p{L}\p{N}])[\u3000-\u30ff（）]/gu, ' ').replace(/[^\s,()]+/g, word => {
+      const [path] = word.split('を', 1)[0].split(GRAMMAR, 1), rest = isPath(path) ? path.length : 0;
+      return word.slice(0, rest) + word.slice(rest).replace(IN_ROW, blank);
+    });
   }
 
   /* ---------------------------------------------------------------- the rules: shell commands */
@@ -194,10 +284,10 @@
           if (!isBold) isStart = isAllBold = false;
           else if (isStart) bold = text;
         } else if (node.nodeType === 1) {
-          if (node.matches('br, ul, ol, table, pre, blockquote, ' + BLOCK)) text += '\n';
-          else if (node.matches('code, a, em, i, del, s, button, svg, .katex')) {
+          if (node.matches('br, ul, ol, table, pre, blockquote, [contenteditable], ' + BLOCK)) text += '\n';
+          else if (node.matches(APART)) {
             if (node.localName === 'a') links.push(node);
-            codes.push(...(node.localName === 'code' ? [node] : node.querySelectorAll('code')));
+            codes.push(...(node.matches(INLINE_CODE) ? [node] : node.querySelectorAll(INLINE_CODE)));
             text += '\ufffc';
             isStart = isAllBold = false;
           } else walk(node, isBold || node.matches('strong, b'));
@@ -212,17 +302,29 @@
       }
     }
 
-    /* bold words with a colon at the start are a label; a line that is bold from end to end is a heading */
-    const isItem = block.matches('li, li > *');
-    let from = 0;
-    if (bold.trimEnd().endsWith(':') && (isItem || !isAllBold)) mark(block, 'prose-label', nodes, 0, from = bold.length);
-    else if (bold && isAllBold && !isItem && block.localName === 'p') return mark(block, 'prose-heading-line', nodes, 0, text.length);
+    /* a cell may hold no letter, as "¥980" or "9:05–10:40": the first row of its table tells the language (on Kimi the heads
+       are a table of their own, and both together are a box with that role) */
+    const around = text + ((block.closest('[role="table"]') ?? block.closest('table'))?.querySelector('tr')?.textContent ?? '');
+    const isJapanese = JAPANESE.test(around), isRussian = CYRILLIC.test(around);
 
+    /* bold words with a colon at the start are a label; a line that is bold from end to end is a heading */
+    if (bold && isJapanese && /[:：]/.test(text[bold.length])) bold += text[bold.length];   // **期間**：3日, because Markdown does not close **期間：**3日
+    const isItem = block.matches('li, li > *'), sign = bold.trimEnd().at(-1);
+    let from = 0;
+    if ((sign === ':' || (sign === '：' && isJapanese)) && (isItem || !isAllBold)) mark(block, 'prose-label', nodes, 0, from = bold.length);
+    else if (bold && isAllBold && !isItem && block.matches('p, .qwen-markdown-paragraph, .paragraph')) return mark(block, 'prose-heading-line', nodes, 0, text.length);
+
+    if (!/[\d０-９]/.test(text)) return;   // most paragraphs hold no digit at all
+    /* Japanese letters come from another font. A very long text with a mark at every change of the font would be slow to paint. */
+    if (isJapanese && text.length < 5000) text = withSpaces(' '.repeat(from) + text.slice(from), (at, end) => mark(block, 'prose-date', nodes, at, end));
+    if (isJapanese || isRussian) text = text.replace(ASIDE, blank);
     for (const { 0: word, index } of text.matchAll(/[^\s\u00a0\ufffc]+/g)) {
       const number = index >= from && word.length <= 48 && NUMBER.exec(word);
       if (!number || (index === 0 && LIST_NUMBER.test(word))) continue;
       const start = index + word.indexOf(number[1]);
-      mark(block, number[2] ? 'prose-date' : 'prose-number', nodes, start, start + number[1].length);
+      let end = start + number[1].length;
+      if (isRussian && /^\s%/.test(text.slice(end, end + 2))) end += 2;   // 3,5 %: a space belongs there
+      mark(block, number[2] || (isRussian && RUSSIAN_DATE.test(number[1])) ? 'prose-date' : 'prose-number', nodes, start, end);
     }
   }
 
@@ -230,7 +332,7 @@
   function readRow(row) {
     const [nodes, text] = textNodes(row);
     if (row.matches('[data-cds-row-subject]')) { if (isPath(text.trim())) mark(row, 'prose-path', nodes, 0, text.length); return; }
-    for (const { 0: word, index } of text.matchAll(/[^\s,()]+/g)) {
+    for (const { 0: word, index } of (text.length < 1000 && JAPANESE.test(text) ? withSpacesInRow(text) : text).matchAll(/[^\s,()]+/g)) {
       if (/^\d+$/.test(word)) mark(row, 'count', nodes, index, index + word.length);
       else if (isPath(word)) mark(row, 'prose-path', nodes, index, index + word.length);
     }
@@ -274,11 +376,18 @@
     plan([...high].filter(([piece, [top, height]]) => innerHeight - height > 300 || Math.abs(piece.getBoundingClientRect().top - top) > 300).map(([piece]) => piece));
   }
 
-  const linesOf = view => [...(view.shadowRoot || view).querySelectorAll(LINE)];
+  /* The editor that shows code on Qwen puts its lines at their places by "top", in any order. */
+  const linesOf = view => [...(view.shadowRoot || view).querySelectorAll(LINE)].sort((a, b) => (parseFloat(a.style.top) || 0) - (parseFloat(b.style.top) || 0));
 
   /* A view of code holds a command if the site puts "$" before it or names a shell as its language. A document that is
      handed to the command stands in a view of its own. */
   function isShell(view) {
+    if (SITE.box) {   // the first words in the box, if they stand before the code
+      const texts = document.createTreeWalker(view.closest(SITE.box) ?? view, NodeFilter.SHOW_TEXT);
+      let name;
+      do name = texts.nextNode(); while (name && !name.data.trim());
+      return !!name && !view.contains(name) && SHELL.test(name.data);
+    }
     const card = view.closest('.epitaxy-code-card');
     if (!card) return SHELL.test(view.closest('[role="group"][aria-label]')?.getAttribute('aria-label'));
     if (card.querySelector('.select-none')?.textContent.trim() !== '$') return false;
@@ -324,12 +433,12 @@
 
   function read(piece) {
     unmark(piece);
-    if (!piece.isConnected) return;
+    if (!piece.isConnected || piece.closest(NEVER)) return;   // some replies hold a field in which you can write
     marks.set(piece, []);
     if (piece.matches(LINE)) readCodeLine(piece);
-    else if (piece.matches(CODE)) { if (isShell(piece)) readCommand(piece); else if (!linesOf(piece).length) readCodeLine(piece); }
+    else if (piece.matches(CODE)) { if (isShell(piece)) readCommand(piece); else if (!SITE.box && !linesOf(piece).length) readCodeLine(piece); }
     else if (piece.matches(ROW)) readRow(piece);
-    else if (!piece.closest('blockquote, pre')) readBlock(piece);
+    else if (!piece.closest('blockquote, pre, th')) readBlock(piece);
   }
 
   /* ---------------------------------------------------------------- when it looks */
@@ -355,6 +464,7 @@
     if (isPlanned) requestIdleCallback(idle => work(Math.max(1, idle.timeRemaining() - 2)), { timeout: 300 });
   }
   function plan(pieces) {
+    if (!chrome.runtime?.id) return turn(false);   // berkeDark was updated or removed: this old copy would not hear a no any more
     for (const piece of pieces) waiting.add(piece);
     if (isPlanned || !waiting.size) return;
     isPlanned = true;
@@ -362,7 +472,7 @@
   }
 
   /* The pieces of a place are the paragraphs of a reply or the lines of code; a row or a command is one piece. */
-  const partOf = place => place.matches(REPLY) ? BLOCK : place.matches(CODE) && !isShell(place) ? LINE : null;
+  const partOf = place => place.matches(REPLY) ? BLOCK : place.matches(CODE) && !SITE.box && !isShell(place) ? LINE : null;
   function piecesOf(place) {
     const part = partOf(place), parts = part ? [...(place.shadowRoot || place).querySelectorAll(part)] : [];
     return part === BLOCK || parts.length ? parts : [place];
@@ -402,7 +512,7 @@
   }
 
   function meet(place) {
-    if (known.has(place) || place.closest(NEVER) || (place.matches(REPLY) && place.parentElement.closest(REPLY))) return;
+    if (known.has(place) || place.closest(NEVER) || (place.matches(REPLY) && place.parentElement?.closest(REPLY))) return;   // no parent: it came and went at once
     known.add(place);
     screen.observe(place);
   }
@@ -423,7 +533,7 @@
       if (piece && (part === LINE || place.contains(piece))) pieces.add(piece);
       else if (place && part !== BLOCK) pieces.add(place);
       for (const node of addedNodes) {
-        if (node.nodeType !== 1) continue;
+        if (node.nodeType !== 1 || !node.isConnected) continue;   // Kimi measures its tables with a copy that comes and goes at once
         for (const found of [node, ...node.querySelectorAll(PLACE)]) if (found.matches(PLACE)) meet(found);
         if (part) for (const found of [node, ...node.querySelectorAll(part)]) if (found.matches(part)) pieces.add(found);
       }
@@ -461,7 +571,7 @@
     }
   }
 
-  /* your answer on welcome.html */
-  chrome.storage.local.get('words', ({ words }) => turn(words === true));
-  chrome.storage.onChanged.addListener(({ words }, area) => { if (area === 'local' && words) turn(words.newValue === true); });
+  /* your answer on welcome.html: "words" is the one about claude.ai, "chats" the one about all seven sites */
+  chrome.storage.local.get(ANSWER, answers => turn(answers[ANSWER] === true));
+  chrome.storage.onChanged.addListener((changed, area) => { if (area === 'local' && changed[ANSWER]) turn(changed[ANSWER].newValue === true); });
 })();

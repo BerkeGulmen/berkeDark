@@ -1,0 +1,462 @@
+/*
+ * berkeDark 2.1: what Gemini needs besides chats.css
+ */
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  The site's variables */
+
+:root, body, [data-root-style], [data-base-ui-portal] {
+  /* one flat ground */
+  --gem-sys-color--surface: var(--bd-ground) !important; --gem-sys-color--surface-bright: var(--bd-ground) !important;
+  --gem-sys-color--surface-container: var(--bd-ground) !important; --gem-sys-color--surface-container-high: var(--bd-ground) !important;
+  --gem-sys-color--surface-container-highest: var(--bd-ground) !important; --gem-sys-color--surface-container-low: var(--bd-ground) !important;
+  --gem-sys-color--surface-container-lowest: var(--bd-ground) !important; --gem-sys-color--surface-dim: var(--bd-ground) !important;
+  --gem-sys-color--image-stop: var(--bd-ground) !important;
+  --lumi-sys-color--surface: var(--bd-ground) !important; --lumi-sys-color--surface-background: var(--bd-ground) !important;
+  --lumi-sys-color--surface-bright: var(--bd-ground) !important; --lumi-sys-color--surface-dim: var(--bd-ground) !important;
+  --lumi-sys-color--surface-accent: var(--bd-ground) !important; --lumi-sys-color--code-background: var(--bd-ground) !important;
+  --lumi-sys-color--black: var(--bd-ground) !important;
+  --bard-color-sidenav-background-desktop: var(--bd-ground) !important; --bard-color-sidenav-background-mobile: var(--bd-ground) !important;
+  --bard-color-sidenav-tile-background-aurora: var(--bd-ground) !important; --bard-color-surface-dim-tmp: var(--bd-ground) !important;
+  --bard-color-remy-surface: var(--bd-ground) !important; --bard-color-neutral-90: var(--bd-ground) !important; --bard-color-neutral-95: var(--bd-ground) !important;
+  --bard-color-neutral-96: var(--bd-ground) !important; --bard-color-custom-primary-container: var(--bd-ground) !important;
+  --bard-color-footer-background: var(--bd-ground) !important; --bard-color-draft-chip-background: var(--bd-ground) !important;
+  --bard-color-response-container-flipped-background: var(--bd-ground) !important; --bard-color-mode-switcher-container: var(--bd-ground) !important;
+  --bard-color-new-conversation-button: var(--bd-ground) !important; --bard-color-imagen-selection-dialog-background: var(--bd-ground) !important;
+  --bard-color-space-creating-luma-box-background: var(--bd-ground) !important; --bard-color-green-610-aurora: var(--bd-ground) !important;
+  --bard-color-red-610-aurora: var(--bd-ground) !important; --bard-color-get-app-mobile-dialog-background: var(--bd-ground) !important;
+  --bard-color-zero-state-prompt-chip-background: var(--bd-ground) !important; --bard-color-lightbox-input-background: var(--bd-ground) !important;
+  --bard-color-lightbox-input-button: var(--bd-ground) !important; --bard-color-progress-not-started: var(--bd-ground) !important;
+  --bard-color-immersive-learning-correct-background: var(--bd-ground) !important; --bard-color-immersive-learning-incorrect-background: var(--bd-ground) !important;
+  --bard-color-immersive-learning-answered-in-rehearsal-background: var(--bd-ground) !important; --bard-color-gemini-u-lesson-tile-hover-bg: var(--bd-ground) !important;
+  --bard-color-gemini-u-progress-banner-bg: var(--bd-ground) !important; --bard-color-tool-fuse-background-left: var(--bd-ground) !important;
+  --bard-color-tool-fuse-background-middle: var(--bd-ground) !important; --bard-color-tool-fuse-background-right: var(--bd-ground) !important;
+  --bard-color-synthetic--chat-window-surface: var(--bd-ground) !important; --bard-color-synthetic--chat-window-surface-container: var(--bd-ground) !important;
+  --bard-color-synthetic--chat-window-surface-container-high: var(--bd-ground) !important;
+  --bard-color-synthetic--chat-window-surface-container-highest: var(--bd-ground) !important; --bard-color-synthetic--mat-card-background: var(--bd-ground) !important;
+  --mat-app-background-color: var(--bd-ground) !important; --mat-bottom-sheet-container-background-color: var(--bd-ground) !important;
+  --mat-card-elevated-container-color: var(--bd-ground) !important; --mat-card-filled-container-color: var(--bd-ground) !important;
+  --mat-card-outlined-container-color: var(--bd-ground) !important; --mat-datepicker-calendar-container-background-color: var(--bd-ground) !important;
+  --mat-dialog-container-color: var(--bd-ground) !important; --mat-expansion-container-background-color: var(--bd-ground) !important;
+  --mat-form-field-filled-container-color: var(--bd-ground) !important; --mat-menu-container-color: var(--bd-ground) !important;
+  --mat-select-panel-background-color: var(--bd-ground) !important; --mat-sidenav-container-background-color: var(--bd-ground) !important;
+  --mat-sidenav-content-background-color: var(--bd-ground) !important;
+  /* the glow behind the start page */
+  --bard-color-lm-glow-bloom: transparent !important; --bard-color-lm-glow-chat: transparent !important; --bard-color-lm-glow-task-base: transparent !important;
+  --bard-color-lm-glow-task-mid: transparent !important; --bard-color-surface-3-opacity-11: transparent !important; --bard-color-surface-5-opacity-14: transparent !important;
+  --bard-color-lm-surface-overlay-container: transparent !important; --bard-color-lumi-learning-surface-dim: transparent !important;
+  --gem-sys-color--soft-glow-blue-1: transparent !important; --gem-sys-color--soft-glow-blue-2: transparent !important;
+  --gem-sys-color--soft-glow-pink-1: transparent !important; --gem-sys-color--soft-glow-pink-2: transparent !important;
+  /* behind a dialog */
+  --bard-color-sidenav-scrim: var(--bd-veil) !important; --bard-color-image-overlay-background: var(--bd-veil) !important;
+  --mat-sidenav-scrim-color: var(--bd-veil) !important;
+  /* lines */
+  --gem-sys-color--outline-low: var(--bd-line) !important; --gem-sys-color--outline-variant: var(--bd-line) !important;
+  --gem-sys-color--surface-variant: var(--bd-line) !important; --lumi-sys-color--on-surface-low: var(--bd-line) !important;
+  --bard-color-gallery-separator-line: var(--bd-line) !important; --bard-color-icon-separator: var(--bd-line) !important;
+  --bard-color-skeleton-loader-background-1: var(--bd-line) !important; --bard-color-skeleton-loader-background-alt-1: var(--bd-line) !important;
+  --bard-color-skeleton-loader-background-grayscale-1: var(--bd-line) !important; --bard-color-skeleton-loader-background-grayscale-3: var(--bd-line) !important;
+  --bard-color-image-placeholder-background: var(--bd-line) !important; --bard-color-lightbox-editing-tool-button-border: var(--bd-line) !important;
+  --bard-color-lightbox-input-scrollbar: var(--bd-line) !important; --bard-color-progress-bar-not-started: var(--bd-line) !important;
+  --mat-card-outlined-outline-color: var(--bd-line) !important; --mat-divider-color: var(--bd-line) !important; --mat-menu-divider-color: var(--bd-line) !important;
+  --mat-tab-divider-color: var(--bd-line) !important; --mat-progress-bar-track-color: var(--bd-line) !important; --mat-slider-inactive-track-color: var(--bd-line) !important;
+  --mat-slide-toggle-unselected-track-color: var(--bd-line) !important; --mat-slide-toggle-unselected-hover-track-color: var(--bd-line) !important;
+  --mat-slide-toggle-unselected-focus-track-color: var(--bd-line) !important; --mat-slide-toggle-unselected-pressed-track-color: var(--bd-line) !important;
+  --mat-button-toggle-divider-color: var(--bd-line) !important; --mat-expansion-actions-divider-color: var(--bd-line) !important;
+  --gem-sys-color--outline: var(--bd-edge) !important; --bard-color-form-field-outline: var(--bd-edge) !important;
+  --bard-color-share-title-card-border: var(--bd-edge) !important; --bard-color-skeleton-loader-background-2: var(--bd-edge) !important;
+  --bard-color-skeleton-loader-background-grayscale-2: var(--bd-edge) !important; --mat-button-outlined-outline-color: var(--bd-edge) !important;
+  --mat-chip-outline-color: var(--bd-edge) !important; --mat-form-field-outlined-outline-color: var(--bd-edge) !important;
+  --mat-form-field-filled-active-indicator-color: var(--bd-edge) !important; --mat-slide-toggle-track-outline-color: var(--bd-edge) !important;
+  --bard-color-form-field-outline-hover: var(--bd-base-border-focus) !important; --mat-chip-focus-outline-color: var(--bd-base-border-focus) !important;
+  --mat-form-field-outlined-hover-outline-color: var(--bd-base-border-focus) !important;
+  --mat-form-field-filled-hover-active-indicator-color: var(--bd-base-border-focus) !important;
+  --bard-color-form-field-outline-active: var(--bd-blue) !important; --bard-color-strong-focus-indicator: var(--bd-blue) !important;
+  --mat-focus-indicator-border-color: var(--bd-blue) !important; --mat-form-field-outlined-focus-outline-color: var(--bd-blue) !important;
+  --mat-form-field-filled-focus-active-indicator-color: var(--bd-blue) !important; --mat-datepicker-calendar-date-today-outline-color: var(--bd-blue) !important;
+  --mat-datepicker-calendar-date-preview-state-outline-color: var(--bd-blue) !important;
+  --bard-color-immersive-learning-answered-in-rehearsal-border: var(--bd-blue) !important;
+  /* words */
+  --gem-sys-color--on-surface: var(--bd-base-text) !important; --gem-sys-color--inverse-surface: var(--bd-base-text) !important;
+  --lumi-sys-color--on-surface: var(--bd-base-text) !important; --bard-color-on-new-conversation-button: var(--bd-base-text) !important;
+  --bard-color-get-app-banner-text: var(--bd-base-text) !important; --bard-color-get-app-mobile-dialog-disclaimer: var(--bd-base-text) !important;
+  --bard-color-lightbox-editing-text: var(--bd-base-text) !important; --bard-color-lightbox-editing-tool-selected-text: var(--bd-base-text) !important;
+  --bard-color-onegooglebar-product-controls: var(--bd-base-text) !important; --bard-color-sidenav-mobile-controls: var(--bd-base-text) !important;
+  --mat-app-text-color: var(--bd-base-text) !important; --mat-bottom-sheet-container-text-color: var(--bd-base-text) !important;
+  --mat-card-subtitle-text-color: var(--bd-base-text) !important; --mat-dialog-subhead-color: var(--bd-base-text) !important;
+  --mat-expansion-container-text-color: var(--bd-base-text) !important; --mat-expansion-header-text-color: var(--bd-base-text) !important;
+  --mat-form-field-filled-input-text-color: var(--bd-base-text) !important; --mat-form-field-outlined-input-text-color: var(--bd-base-text) !important;
+  --mat-form-field-select-option-text-color: var(--bd-base-text) !important; --mat-list-list-item-label-text-color: var(--bd-base-text) !important;
+  --mat-list-list-item-hover-label-text-color: var(--bd-base-text) !important; --mat-list-list-item-focus-label-text-color: var(--bd-base-text) !important;
+  --mat-menu-item-label-text-color: var(--bd-base-text) !important; --mat-option-label-text-color: var(--bd-base-text) !important;
+  --mat-select-enabled-trigger-text-color: var(--bd-base-text) !important; --mat-sidenav-content-text-color: var(--bd-base-text) !important;
+  --mat-tab-active-label-text-color: var(--bd-base-text) !important; --mat-tab-active-hover-label-text-color: var(--bd-base-text) !important;
+  --mat-tab-active-focus-label-text-color: var(--bd-base-text) !important; --mat-checkbox-label-text-color: var(--bd-base-text) !important;
+  --mat-radio-label-text-color: var(--bd-base-text) !important; --mat-slide-toggle-label-text-color: var(--bd-base-text) !important;
+  --mat-datepicker-calendar-container-text-color: var(--bd-base-text) !important; --mat-datepicker-calendar-body-label-text-color: var(--bd-base-text) !important;
+  --mat-datepicker-calendar-date-text-color: var(--bd-base-text) !important; --mat-datepicker-range-input-separator-color: var(--bd-base-text) !important;
+  --mat-button-toggle-text-color: var(--bd-base-text) !important;
+  --lumi-sys-color--white: var(--bd-base-bright) !important; --bard-color-get-app-mobile-dialog-text: var(--bd-base-bright) !important;
+  --bard-color-gallery-image-card-text: var(--bd-base-bright) !important; --bard-color-sentence-prefix-color: var(--bd-base-bright) !important;
+  --bard-color-lightbox-editing-tool-text: var(--bd-base-bright) !important;
+  --gem-sys-color--on-surface-variant: var(--bd-base-muted) !important; --mat-dialog-supporting-text-color: var(--bd-base-muted) !important;
+  --mat-sidenav-container-text-color: var(--bd-base-muted) !important; --mat-tab-inactive-label-text-color: var(--bd-base-muted) !important;
+  --mat-tab-inactive-hover-label-text-color: var(--bd-base-muted) !important; --mat-tab-inactive-focus-label-text-color: var(--bd-base-muted) !important;
+  --mat-tab-pagination-icon-color: var(--bd-base-muted) !important; --mat-chip-label-text-color: var(--bd-base-muted) !important;
+  --gem-sys-color--on-surface-low: var(--bd-quiet) !important; --gem-sys-color--universal-stop: var(--bd-quiet) !important;
+  --lumi-sys-color--on-surface-variant: var(--bd-quiet) !important; --bard-color-form-field-placeholder: var(--bd-quiet) !important;
+  --bard-color-image-lightbox-text: var(--bd-quiet) !important; --bard-color-sentence-words-color: var(--bd-quiet) !important;
+  --bard-color-sos-footer: var(--bd-quiet) !important; --bard-color-sidenav-tile-text-aurora: var(--bd-quiet) !important;
+  --bard-color-enterprise-greeting: var(--bd-quiet) !important; --bard-color-bot-logo-text-default: var(--bd-quiet) !important;
+  --bard-color-lightbox-input-placeholder-text: var(--bd-quiet) !important; --bard-color-lightbox-editing-tool-button: var(--bd-quiet) !important;
+  --bard-color-lightbox-editing-tool-inactive-text: var(--bd-quiet) !important;
+  --mat-expansion-header-description-color: var(--bd-quiet) !important; --mat-expansion-header-indicator-color: var(--bd-quiet) !important;
+  --mat-form-field-filled-input-text-placeholder-color: var(--bd-quiet) !important; --mat-form-field-filled-label-text-color: var(--bd-quiet) !important;
+  --mat-form-field-filled-hover-label-text-color: var(--bd-quiet) !important; --mat-form-field-outlined-input-text-placeholder-color: var(--bd-quiet) !important;
+  --mat-form-field-outlined-label-text-color: var(--bd-quiet) !important; --mat-form-field-outlined-hover-label-text-color: var(--bd-quiet) !important;
+  --mat-form-field-leading-icon-color: var(--bd-quiet) !important; --mat-form-field-trailing-icon-color: var(--bd-quiet) !important;
+  --mat-form-field-enabled-select-arrow-color: var(--bd-quiet) !important; --mat-icon-button-icon-color: var(--bd-quiet) !important;
+  --mat-list-list-item-leading-icon-color: var(--bd-quiet) !important; --mat-list-list-item-supporting-text-color: var(--bd-quiet) !important;
+  --mat-list-list-item-trailing-icon-color: var(--bd-quiet) !important; --mat-list-list-item-trailing-supporting-text-color: var(--bd-quiet) !important;
+  --mat-menu-item-icon-color: var(--bd-quiet) !important; --mat-optgroup-label-text-color: var(--bd-quiet) !important;
+  --mat-select-enabled-arrow-color: var(--bd-quiet) !important; --mat-select-placeholder-text-color: var(--bd-quiet) !important;
+  --mat-chip-with-icon-icon-color: var(--bd-quiet) !important; --mat-chip-with-trailing-icon-trailing-icon-color: var(--bd-quiet) !important;
+  --mat-checkbox-unselected-icon-color: var(--bd-quiet) !important; --mat-pseudo-checkbox-full-unselected-icon-color: var(--bd-quiet) !important;
+  --mat-radio-unselected-icon-color: var(--bd-quiet) !important; --mat-slide-toggle-unselected-handle-color: var(--bd-quiet) !important;
+  --mat-datepicker-calendar-header-text-color: var(--bd-quiet) !important; --mat-datepicker-calendar-navigation-button-icon-color: var(--bd-quiet) !important;
+  --mat-datepicker-calendar-period-button-icon-color: var(--bd-quiet) !important; --mat-datepicker-calendar-period-button-text-color: var(--bd-quiet) !important;
+  --mat-datepicker-toggle-icon-color: var(--bd-quiet) !important;
+  --lumi-sys-color--states--disabled-label-on-surface: var(--bd-base-disabled) !important; --mat-button-filled-disabled-label-text-color: var(--bd-base-disabled) !important;
+  --mat-button-outlined-disabled-label-text-color: var(--bd-base-disabled) !important; --mat-button-protected-disabled-label-text-color: var(--bd-base-disabled) !important;
+  --mat-button-text-disabled-label-text-color: var(--bd-base-disabled) !important; --mat-button-tonal-disabled-label-text-color: var(--bd-base-disabled) !important;
+  --mat-icon-button-disabled-icon-color: var(--bd-base-disabled) !important; --mat-form-field-disabled-input-text-placeholder-color: var(--bd-base-disabled) !important;
+  --mat-form-field-filled-disabled-input-text-color: var(--bd-base-disabled) !important;
+  --mat-form-field-outlined-disabled-input-text-color: var(--bd-base-disabled) !important; --mat-chip-disabled-label-text-color: var(--bd-base-disabled) !important;
+  --mat-select-disabled-trigger-text-color: var(--bd-base-disabled) !important;
+  /* the site's blue */
+  --gem-sys-color--primary: var(--bd-chat-brand) !important; --gem-sys-color--primary-emphasis-1: var(--bd-chat-brand) !important;
+  --gem-sys-color--primary-emphasis-2: var(--bd-chat-brand) !important; --gem-sys-color--primary-fixed: var(--bd-chat-brand) !important;
+  --gem-sys-color--primary-fixed-dim: var(--bd-chat-brand) !important; --gem-sys-color--on-primary-container: var(--bd-chat-brand) !important;
+  --gem-sys-color--on-primary-container-emphasis-1: var(--bd-chat-brand) !important; --gem-sys-color--inverse-primary: var(--bd-chat-brand) !important;
+  --gem-sys-color--blue-medium: var(--bd-chat-brand) !important; --gem-sys-color--blue-primary: var(--bd-chat-brand) !important;
+  --gem-sys-color--secondary: var(--bd-chat-brand) !important; --gem-sys-color--secondary-emphasis-1: var(--bd-chat-brand) !important;
+  --gem-sys-color--secondary-emphasis-2: var(--bd-chat-brand) !important; --gem-sys-color--secondary-fixed: var(--bd-chat-brand) !important;
+  --gem-sys-color--secondary-fixed-dim: var(--bd-chat-brand) !important; --gem-sys-color--on-secondary-container: var(--bd-chat-brand) !important;
+  --gem-sys-color--gems-blue-high: var(--bd-chat-brand) !important;
+  --gem-sys-color--brand-blue: var(--bd-chat-brand) !important; --gem-sys-color--brand-floaty-blue: var(--bd-chat-brand) !important;
+  --gem-sys-color--brand-transition-blue-1: var(--bd-chat-brand) !important; --gem-sys-color--brand-transition-blue-2: var(--bd-chat-brand) !important;
+  --gem-sys-color--outline-gradient-stop-3: var(--bd-chat-brand) !important; --gem-sys-color--outline-solid-2: var(--bd-chat-brand) !important;
+  --lumi-sys-color--acc-color--accent-fixed: var(--bd-chat-brand) !important; --bard-color-share-link: var(--bd-chat-brand) !important;
+  --bard-color-chrome-experiment-badge: var(--bd-chat-brand) !important; --bard-color-continue-chat-discovery-tooltip-button-text: var(--bd-chat-brand) !important;
+  --bard-color-on-tonal-container: var(--bd-chat-brand) !important; --bard-color-progress-on-track: var(--bd-chat-brand) !important;
+  --bard-color-planner-status-indicator-bar-update: var(--bd-chat-brand) !important; --bard-color-lumi-quiz-score-correct: var(--bd-chat-brand) !important;
+  --bard-color-zero-state-prompt-chip-text: var(--bd-chat-brand) !important; --bard-color-skeleton-loader-background-3: var(--bd-chat-brand) !important;
+  --bard-color-gemini-u-top-priority-text: var(--bd-chat-brand) !important; --bard-color-share-selected-title-card-border: var(--bd-chat-brand) !important;
+  --bard-color-brand-text-gradient-stop-1: var(--bd-chat-brand) !important; --bard-color-brand-text-gradient-stop-2: var(--bd-chat-brand) !important;
+  --bard-color-brand-text-gradient-stop-3: var(--bd-chat-brand) !important; --bard-color-brand-text-gradient-v2-stop-1: var(--bd-chat-brand) !important;
+  --bard-color-brand-text-gradient-v2-stop-2: var(--bd-chat-brand) !important; --bard-color-brand-text-gradient-v2-stop-3: var(--bd-chat-brand) !important;
+  --mat-button-outlined-label-text-color: var(--bd-chat-brand) !important; --mat-button-protected-label-text-color: var(--bd-chat-brand) !important;
+  --mat-button-text-label-text-color: var(--bd-chat-brand) !important; --mat-button-tonal-label-text-color: var(--bd-chat-brand) !important;
+  --mat-button-toggle-selected-state-text-color: var(--bd-chat-brand) !important; --mat-snack-bar-button-color: var(--bd-chat-brand) !important;
+  --mat-option-selected-state-label-text-color: var(--bd-chat-brand) !important; --mat-chip-selected-label-text-color: var(--bd-chat-brand) !important;
+  --mat-chip-selected-trailing-icon-color: var(--bd-chat-brand) !important; --mat-chip-with-icon-selected-icon-color: var(--bd-chat-brand) !important;
+  --mat-checkbox-selected-icon-color: var(--bd-chat-brand) !important; --mat-checkbox-selected-focus-icon-color: var(--bd-chat-brand) !important;
+  --mat-checkbox-selected-hover-icon-color: var(--bd-chat-brand) !important; --mat-checkbox-selected-pressed-icon-color: var(--bd-chat-brand) !important;
+  --mat-pseudo-checkbox-full-selected-icon-color: var(--bd-chat-brand) !important; --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--bd-chat-brand) !important;
+  --mat-radio-selected-icon-color: var(--bd-chat-brand) !important; --mat-radio-selected-focus-icon-color: var(--bd-chat-brand) !important;
+  --mat-radio-selected-hover-icon-color: var(--bd-chat-brand) !important; --mat-radio-selected-pressed-icon-color: var(--bd-chat-brand) !important;
+  --mat-progress-bar-active-indicator-color: var(--bd-chat-brand) !important; --mat-progress-spinner-active-indicator-color: var(--bd-chat-brand) !important;
+  --mat-slider-active-track-color: var(--bd-chat-brand) !important; --mat-slider-handle-color: var(--bd-chat-brand) !important;
+  --mat-slider-focus-handle-color: var(--bd-chat-brand) !important; --mat-slider-hover-handle-color: var(--bd-chat-brand) !important;
+  --mat-slider-label-container-color: var(--bd-chat-brand) !important; --mat-slide-toggle-selected-track-color: var(--bd-chat-brand) !important;
+  --mat-slide-toggle-selected-focus-track-color: var(--bd-chat-brand) !important; --mat-slide-toggle-selected-hover-track-color: var(--bd-chat-brand) !important;
+  --mat-slide-toggle-selected-pressed-track-color: var(--bd-chat-brand) !important; --mat-tab-active-indicator-color: var(--bd-chat-brand) !important;
+  --mat-tab-active-focus-indicator-color: var(--bd-chat-brand) !important; --mat-tab-active-hover-indicator-color: var(--bd-chat-brand) !important;
+  --mat-form-field-focus-select-arrow-color: var(--bd-chat-brand) !important; --mat-form-field-filled-focus-label-text-color: var(--bd-chat-brand) !important;
+  --mat-form-field-outlined-focus-label-text-color: var(--bd-chat-brand) !important; --mat-select-focused-arrow-color: var(--bd-chat-brand) !important;
+  --mat-list-list-item-selected-trailing-icon-color: var(--bd-chat-brand) !important; --mat-datepicker-toggle-active-state-icon-color: var(--bd-chat-brand) !important;
+  --mat-fab-foreground-color: var(--bd-chat-brand) !important; --mat-fab-small-foreground-color: var(--bd-chat-brand) !important;
+  --gem-sys-color--blue-high: color-mix(in srgb, var(--bd-chat-brand), var(--bd-base-bright) 70%) !important;
+  --gem-sys-color--blue-low: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --gem-sys-color--gems-blue-low: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --gem-sys-color--primary-container-emphasis-1: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --gem-sys-color--secondary-container-emphasis-1: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --gem-sys-color--on-primary-fixed: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --gem-sys-color--on-primary-fixed-variant: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --gem-sys-color--on-secondary-fixed: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --gem-sys-color--on-secondary-fixed-variant: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --lumi-sys-color--acc-color--accent: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --lumi-sys-color--acc-color--accent-container: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --bard-color-get-app-banner-background: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --bard-color-resize-canvas-background: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --bard-color-gemini-u-top-priority-bg: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  --bard-color-recitation-background: color-mix(in srgb, var(--bd-chat-brand), var(--bd-ground) 82%) !important;
+  /* under the pointer, and what is chosen */
+  --gem-sys-color--primary-container: var(--bd-hover) !important; --gem-sys-color--secondary-container: var(--bd-hover) !important;
+  --lumi-sys-color--states--hover-on-surface: var(--bd-hover) !important; --lumi-sys-color--states--focus-on-surface: var(--bd-hover) !important;
+  --lumi-sys-color--states--pressed-on-surface: var(--bd-hover) !important; --bard-color-input-area-buttons-hover-background: var(--bd-hover) !important;
+  --bard-color-input-companion-button-active-background: var(--bd-hover) !important; --bard-color-input-companion-button-hover-background: var(--bd-hover) !important;
+  --bard-color-lightbox-input-hover-background: var(--bd-hover) !important; --bard-color-lightbox-editing-tool-button-active-background: var(--bd-hover) !important;
+  --bard-color-onhover-conversation-metadata-button-v2: var(--bd-hover) !important; --bard-color-mode-switcher-slider: var(--bd-hover) !important;
+  --bard-color-zero-state-card-selected: var(--bd-hover) !important; --bard-color-fact-check-button-complete: var(--bd-hover) !important;
+  --mat-menu-item-hover-state-layer-color: var(--bd-hover) !important; --mat-menu-item-focus-state-layer-color: var(--bd-hover) !important;
+  --mat-option-hover-state-layer-color: var(--bd-hover) !important; --mat-option-focus-state-layer-color: var(--bd-hover) !important;
+  --mat-option-selected-state-layer-color: var(--bd-hover) !important; --mat-list-active-indicator-color: var(--bd-hover) !important;
+  --mat-expansion-header-hover-state-layer-color: var(--bd-hover) !important; --mat-expansion-header-focus-state-layer-color: var(--bd-hover) !important;
+  --mat-button-toggle-selected-state-background-color: var(--bd-hover) !important; --mat-chip-elevated-selected-container-color: var(--bd-hover) !important;
+  --mat-datepicker-calendar-date-hover-state-background-color: var(--bd-hover) !important;
+  --mat-datepicker-calendar-date-focus-state-background-color: var(--bd-hover) !important;
+  --mat-datepicker-calendar-date-in-range-state-background-color: var(--bd-hover) !important;
+  /* buttons: the main one is filled, the others have no box */
+  --mat-button-filled-container-color: var(--bd-bg-ui-button) !important; --mat-fab-container-color: var(--bd-bg-ui-button) !important;
+  --mat-fab-small-container-color: var(--bd-bg-ui-button) !important; --mat-datepicker-calendar-date-selected-state-background-color: var(--bd-bg-ui-button) !important;
+  --bard-color-lightbox-send-button-active: var(--bd-bg-ui-button) !important;
+  --gem-sys-color--on-primary: var(--bd-ui-button) !important; --gem-sys-color--on-secondary: var(--bd-ui-button) !important;
+  --mat-button-filled-label-text-color: var(--bd-ui-button) !important; --mat-button-filled-progress-active-indicator-color: var(--bd-ui-button) !important;
+  --mat-button-filled-state-layer-color: var(--bd-ui-button) !important; --mat-checkbox-selected-checkmark-color: var(--bd-ui-button) !important;
+  --mat-pseudo-checkbox-full-selected-checkmark-color: var(--bd-ui-button) !important;
+  --mat-datepicker-calendar-date-selected-state-text-color: var(--bd-ui-button) !important; --mat-slide-toggle-selected-handle-color: var(--bd-ui-button) !important;
+  --mat-slide-toggle-selected-focus-handle-color: var(--bd-ui-button) !important; --mat-slide-toggle-selected-hover-handle-color: var(--bd-ui-button) !important;
+  --mat-slide-toggle-selected-pressed-handle-color: var(--bd-ui-button) !important; --mat-slider-label-label-text-color: var(--bd-ui-button) !important;
+  --mat-button-tonal-container-color: transparent !important; --mat-button-protected-container-color: transparent !important;
+  --mat-button-filled-disabled-container-color: transparent !important; --mat-button-protected-disabled-container-color: transparent !important;
+  --mat-button-tonal-disabled-container-color: transparent !important; --bard-color-lightbox-editing-tool-button-background: transparent !important;
+  /* short notices of the program and hints under the pointer: a box with a line */
+  --mat-tooltip-container-color: var(--bd-ground) !important; --mat-snack-bar-container-color: var(--bd-ground) !important;
+  --mat-tooltip-supporting-text-color: var(--bd-base-text) !important; --mat-snack-bar-supporting-text-color: var(--bd-base-text) !important;
+  --gem-sys-color--inverse-on-surface: var(--bd-ground) !important;
+  /* states */
+  --gem-sys-color--error: var(--bd-status-error) !important; --gem-sys-color--on-error-container: var(--bd-status-error) !important;
+  --gem-sys-color--red-medium: var(--bd-status-error) !important; --gem-sys-color--red-primary: var(--bd-status-error) !important;
+  --gem-sys-color--brand-red: var(--bd-status-error) !important; --gem-sys-color--brand-transition-red: var(--bd-status-error) !important;
+  --lumi-sys-color--error: var(--bd-status-error) !important; --lumi-sys-color--on-error-container: var(--bd-status-error) !important;
+  --bard-color-planner-status-indicator-bar-error: var(--bd-status-error) !important; --bard-color-immersive-learning-incorrect-border: var(--bd-status-error) !important;
+  --bard-color-lumi-learning-red-icon: var(--bd-status-error) !important; --bard-color-lumi-learning-red-surface: var(--bd-status-error) !important;
+  --bard-color-lumi-question-incorrect-icon: var(--bd-status-error) !important; --bard-color-lumi-quiz-score-incorrect: var(--bd-status-error) !important;
+  --bard-color-status-needs-attention: var(--bd-status-error) !important; --mat-form-field-error-text-color: var(--bd-status-error) !important;
+  --mat-form-field-outlined-error-outline-color: var(--bd-status-error) !important; --mat-form-field-filled-error-active-indicator-color: var(--bd-status-error) !important;
+  --gem-sys-color--red-high: color-mix(in srgb, var(--bd-status-error), var(--bd-base-bright) 70%) !important;
+  --gem-sys-color--error-container: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --gem-sys-color--on-error: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --gem-sys-color--red-low: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --lumi-sys-color--error-container: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --gem-sys-color--green-medium: var(--bd-status-success) !important; --gem-sys-color--green-primary: var(--bd-status-success) !important;
+  --gem-sys-color--brand-green: var(--bd-status-success) !important; --gem-sys-color--tertiary: var(--bd-status-success) !important;
+  --gem-sys-color--tertiary-fixed-dim: var(--bd-status-success) !important; --gem-sys-color--on-tertiary-container: var(--bd-status-success) !important;
+  --lumi-sys-color--positive: var(--bd-status-success) !important; --lumi-sys-color--on-positive-container: var(--bd-status-success) !important;
+  --bard-color-fact-title: var(--bd-status-success) !important; --bard-color-immersive-learning-correct-border: var(--bd-status-success) !important;
+  --bard-color-lumi-learning-green-icon: var(--bd-status-success) !important; --bard-color-lumi-learning-green-surface: var(--bd-status-success) !important;
+  --bard-color-lumi-learning-green-surface-alt: var(--bd-status-success) !important; --bard-color-tertiary-60: var(--bd-status-success) !important;
+  --gem-sys-color--green-high: color-mix(in srgb, var(--bd-status-success), var(--bd-base-bright) 70%) !important;
+  --gem-sys-color--tertiary-fixed: color-mix(in srgb, var(--bd-status-success), var(--bd-base-bright) 70%) !important;
+  --gem-sys-color--green-low: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --gem-sys-color--tertiary-container: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --lumi-sys-color--positive-container: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --bard-color-fact-check-tooltip-entailed-highlight: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --bard-color-fact-check-tooltip-entailed-selected: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --gem-sys-color--orange-medium: var(--bd-chat-agent-6) !important; --gem-sys-color--orange-primary: var(--bd-chat-agent-6) !important;
+  --gem-sys-color--gems-orange-high: var(--bd-chat-agent-6) !important; --gem-sys-color--brand-transition-orange: var(--bd-chat-agent-6) !important;
+  --bard-color-fact-title-invalid: var(--bd-chat-agent-6) !important; --bard-color-planner-status-indicator-bar-warning: var(--bd-chat-agent-6) !important;
+  --bard-color-progress-still-working: var(--bd-chat-agent-6) !important;
+  --gem-sys-color--orange-high: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-base-bright) 70%) !important;
+  --gem-sys-color--orange-low: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --gem-sys-color--gems-orange-low: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --bard-color-fact-check-tooltip-contradictory-highlight: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --bard-color-fact-check-tooltip-contradictory-selected: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --bard-color-progress-still-working-text: color-mix(in srgb, var(--bd-chat-agent-6), var(--bd-ground) 82%) !important;
+  --gem-sys-color--brand-yellow: var(--bd-chat-mode-auto) !important; --gem-sys-color--gems-yellow-high: var(--bd-chat-mode-auto) !important;
+  --bard-color-pup-banner: var(--bd-chat-mode-auto) !important; --bard-color-remix-tarot-gold: var(--bd-chat-mode-auto) !important;
+  --gem-sys-color--gems-yellow-low: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --bard-color-immersive-editor-comment-selection: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --bard-color-immersive-editor-comment-selection-focused: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --gem-sys-color--purple-medium: var(--bd-chat-dialog-option-selected) !important; --gem-sys-color--purple-primary: var(--bd-chat-dialog-option-selected) !important;
+  --gem-sys-color--gems-purple-high: var(--bd-chat-dialog-option-selected) !important; --gem-sys-color--gems-violet-high: var(--bd-chat-dialog-option-selected) !important;
+  --gem-sys-color--outline-solid-1: var(--bd-chat-dialog-option-selected) !important;
+  --gem-sys-color--outline-gradient-stop-1: var(--bd-chat-dialog-option-selected) !important;
+  --gem-sys-color--brand-transition-purple: var(--bd-chat-dialog-option-selected) !important;
+  --gem-sys-color--primary-container-emphasis-2: var(--bd-chat-dialog-option-selected) !important;
+  --gem-sys-color--secondary-container-emphasis-2: var(--bd-chat-dialog-option-selected) !important;
+  --gem-sys-color--purple-high: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-base-bright) 70%) !important;
+  --gem-sys-color--purple-low: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --gem-sys-color--gems-purple-low: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --gem-sys-color--gems-violet-low: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --bard-color-lm-accent-task: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --bard-color-remy-surface-accent: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --gem-sys-color--gems-pink-high: var(--bd-chat-agent-7) !important; --gem-sys-color--brand-transition-pink: var(--bd-chat-agent-7) !important;
+  --bard-color-skeleton-loader-background-alt-3: var(--bd-chat-agent-7) !important;
+  --gem-sys-color--gems-pink-low: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --bard-color-skeleton-loader-background-alt-2: color-mix(in srgb, var(--bd-chat-agent-7), var(--bd-ground) 82%) !important;
+  --gem-sys-color--gems-cyan-high: var(--bd-status-info) !important; --gem-sys-color--gems-teal-high: var(--bd-status-info) !important;
+  --gem-sys-color--brand-transition-teal: var(--bd-status-info) !important;
+  --gem-sys-color--gems-cyan-low: color-mix(in srgb, var(--bd-status-info), var(--bd-ground) 82%) !important;
+  --gem-sys-color--gems-teal-low: color-mix(in srgb, var(--bd-status-info), var(--bd-ground) 82%) !important;
+  /* code */
+  --bard-color-code-keyword: var(--bd-code-keyword) !important; --lumi-sys-color--code-pink-text: var(--bd-code-keyword) !important;
+  --lumi-sys-color--code-purple-text: var(--bd-code-keyword) !important;
+  --bard-color-code-string: var(--bd-code-string) !important; --lumi-sys-color--code-green-text: var(--bd-code-string) !important;
+  --bard-color-code-literal: var(--bd-code-number) !important; --lumi-sys-color--code-yellow-text: var(--bd-code-number) !important;
+  --bard-color-code-comment: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important; --lumi-sys-color--code-grey-text: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important;
+  --bard-color-code-class: var(--bd-code-class) !important; --lumi-sys-color--code-turquoise-text: var(--bd-code-class) !important;
+  --bard-color-code-quotes-and-meta: var(--bd-code-decorator) !important;
+  --bard-color-code-variables: var(--bd-code-variable) !important;
+  --lumi-sys-color--code-blue-text: var(--bd-code-function-call) !important;
+  --lumi-sys-color--code-red-text: var(--bd-code-constant-language) !important; --lumi-sys-color--code-citron-text: var(--bd-code-constant-language) !important;
+  --lumi-sys-color--code-primary-text: var(--bd-code-text) !important;
+  /* the accent that can be chosen in the settings, and what lies under the pointer */
+  --lumi-sys-color-acc-color--accent: var(--bd-bg-ui-button) !important;
+  --lumi-sys-color-acc-color--accent-fixed: var(--bd-chat-brand) !important;
+  --lumi-sys-color-acc-color--accent-container: var(--bd-hover) !important; --lumi-sys-color-states--hover-on-surface: var(--bd-hover) !important;
+  --lumi-sys-color-states--focus-on-surface: var(--bd-hover) !important; --lumi-sys-color-states--pressed-on-surface: var(--bd-hover) !important;
+}
+
+/* Without an account the site is another program, whose variables have no speaking names. What each of them is for was
+   read from the site's own stylesheets. */
+:root, [data-root-style], [data-base-ui-portal] {
+  --x12ijoim: var(--bd-ground) !important; --x1bomq49: var(--bd-ground) !important; --x1diqisq: var(--bd-ground) !important; --x1lxru9b: var(--bd-ground) !important;
+  --x1oyaoqk: var(--bd-ground) !important; --x9rnydu: var(--bd-ground) !important; --xes8i4n: var(--bd-ground) !important; --xhrugro: var(--bd-ground) !important;
+  --xw5xr14: var(--bd-ground) !important; --xw7l8uk: var(--bd-ground) !important; --xwkew3y: var(--bd-ground) !important; --xyj9pdk: var(--bd-ground) !important;
+  --xzkn3nr: var(--bd-ground) !important;
+  --x1luvofi: var(--bd-veil) !important;
+  --x15344xe: var(--bd-hover) !important; --x1nh6le8: var(--bd-hover) !important; --xr86lwc: var(--bd-hover) !important;
+  --x1okaixm: transparent !important; --xgzc4ba: transparent !important; --xveqemf: transparent !important;
+  --x1ht9wpk: var(--bd-line) !important; --xad8s6a: var(--bd-line) !important; --xczjm72: var(--bd-line) !important; --xun3vkn: var(--bd-line) !important;
+  --x10pk9ts: var(--bd-edge) !important; --xex4qyt: var(--bd-edge) !important;
+  --x1ei42bj: var(--bd-blue) !important; --xfjemiy: var(--bd-blue) !important; --xxg5d7c: var(--bd-blue) !important;
+  --x16de7xw: var(--bd-base-bright) !important; --x1hisu5v: var(--bd-base-bright) !important;
+  --x13pcbat: var(--bd-base-text) !important; --x183vj29: var(--bd-base-text) !important; --xeluwi7: var(--bd-base-text) !important;
+  --xxmoypt: var(--bd-base-text) !important;
+  --xxvc16v: var(--bd-quiet) !important; --xzzcrc8: var(--bd-quiet) !important;
+  --xuw4o75: var(--bd-base-disabled) !important;
+  --xizc69u: var(--bd-bg-ui-button) !important; --xsnrajy: var(--bd-bg-ui-button) !important;
+  --x1fm5spw: var(--bd-ui-button) !important; --xxlnocg: var(--bd-ui-button) !important;
+  --x1pkccam: color-mix(in srgb, var(--bd-status-error), var(--bd-ground) 82%) !important;
+  --xxk15ih: color-mix(in srgb, var(--bd-status-success), var(--bd-ground) 82%) !important;
+  --x18je237: color-mix(in srgb, var(--bd-chat-dialog-option-selected), var(--bd-ground) 82%) !important;
+  --x1vidi2l: color-mix(in srgb, var(--bd-chat-mode-auto), var(--bd-ground) 82%) !important;
+  --x1uyhldl: var(--bd-chat-brand) !important;
+  --x8154zi: var(--bd-status-error) !important; --xzvoup2: var(--bd-status-error) !important;
+  --x8xxu3v: var(--bd-status-info) !important; --x9ke2qx: var(--bd-status-info) !important;
+  --x18rkzr7: var(--bd-status-success) !important; --x1janfvm: var(--bd-status-success) !important; --xl57qxa: var(--bd-status-success) !important;
+  --xr7y0b5: var(--bd-status-success) !important;
+  --x1fjxycm: var(--bd-chat-agent-6) !important;
+  --xj0hf7d: var(--bd-chat-agent-7) !important;
+  --x4cjs8l: var(--bd-chat-dialog-option-selected) !important;
+  --xalsio7: var(--bd-chat-mode-auto) !important; --xwewx6r: var(--bd-chat-mode-auto) !important;
+  --xjci6gd: var(--bd-code-keyword) !important;
+  --x1q3ozso: var(--bd-code-function-call) !important;
+  --x1mbesy8: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important;
+  --xhfastc: var(--bd-code-number) !important;
+  --xi6mgsh: var(--bd-code-string) !important;
+  --x146r1ad: var(--bd-code-type) !important;
+}
+
+/* ------------------------------------------------------------------ 2  The conversation */
+
+/* with an account */
+:root, body { --bard-chat-window-max-width-default: var(--bd-column) !important; }
+:is(.conversation-container, .input-area-container, .zero-state-block-container) { max-width: var(--bd-column) !important; }
+.share-viewer_chat-container > .chat-history { max-width: calc(var(--bd-column) + 64px) !important; }
+/* without one */
+article > div[style*="--x-maxWidth"], [data-chat-composer-dock] > div[style*="--x-maxWidth"] { max-width: var(--bd-column) !important; }
+/* the elements around your message are only as wide as its words, and set in from the side */
+.user-query-container .query-content { margin-inline: 0 !important; }
+response-container .container { padding-inline: 0 !important; }
+div:has(> [data-testid="user-prompt-bubble"]), div:has(> * > [data-testid="user-prompt-bubble"]), :has(> .user-query-bubble-with-background), .user-query-container { width: 100% !important; max-width: none !important; align-items: stretch !important; }
+[data-testid="user-prompt-bubble"] button { background: none !important; }
+/* of a long message the site shows four lines, until you open it: four of ours */
+[data-testid="user-prompt-content"]:has(+ * [aria-expanded="false"]) { max-height: calc(var(--bd-row) * 4) !important; }
+/* a plan the site wants to have confirmed: its buttons lie in round frames that cut them off */
+[data-test-id="deep-research-confirmation"], [data-test-id="deep-research-confirmation"] div { border-radius: 2px !important; }
+[data-test-id="confirm-button"]:disabled { background: none !important; box-shadow: inset 0 0 0 1px var(--bd-line) !important; }
+.luminous-toggle-pill { background: var(--bd-bg-chat-user-message) !important; }
+.luminous-expand-fade { background: linear-gradient(to right, transparent, var(--bd-bg-chat-user-message) 56px) !important; &:dir(rtl) { background: linear-gradient(to left, transparent, var(--bd-bg-chat-user-message) 56px) !important; } }
+[data-model-response-turn-id] { padding-block: 0 !important; }
+/* a copy button stands under your message: two lines are enough for it */
+[data-test-id="user-query"] + [data-test-id="model-response"] { margin-block-start: calc(var(--bd-row) * 2 - 68px) !important; }
+/* the site puts the points and numbers of a list into a column of their own */
+:is([data-model-response-turn-id], [data-testid="side-panel-deep-research-content"]) li > [data-hide-from-message-actions]:first-child, [data-table-cell-divider] { display: none !important; }
+:is([data-model-response-turn-id], [data-testid="side-panel-deep-research-content"]) li > div { gap: 0 !important; }
+:is([data-model-response-turn-id], [data-testid="side-panel-deep-research-content"]) :is(ul, ol):not([role]) { display: block !important; & > li { display: list-item !important; } }
+:is([data-model-response-turn-id], [data-testid="side-panel-deep-research-content"], .markdown-main-panel) li { list-style: inherit !important; }
+/* a bold line that heads the lines after it stands close to them */
+[data-standalone-bold-line] { margin: 0 !important; }
+/* a research report is a page of its own: words from the first column, no dot before them */
+[data-testid="side-panel-deep-research-content"] { gap: 0 !important; max-width: calc(var(--bd-column) + 56px) !important; padding-inline: 28px !important; }
+[data-testid="side-panel-deep-research-content"]::before { content: none !important; }
+[data-testid="side-panel-deep-research-content"] > [data-inline-copy-host] { display: block !important; }
+.markdown-main-panel li::before { content: none !important; }
+.markdown-main-panel li > :is(p, div) { padding-inline-start: 0 !important; }
+.markdown-main-panel ol { list-style-type: decimal !important; }
+.markdown-main-panel ol > li::marker { content: counter(list-item) ". " !important; }
+[data-testid="code-block"] { width: auto !important; margin-inline: 0 !important; }
+[data-testid="code-block"] > div:first-child { padding: 2px var(--bd-cell) !important; background: var(--bd-ground) !important; }
+[data-testid="code-block"] > div:first-child > span { color: var(--bd-quiet) !important; font: italic 400 calc(var(--bd-size) * .85) / var(--bd-row) var(--bd-mono) !important; font-variant-ligatures: no-contextual !important; }
+[data-testid="code-block"] :has(> pre) { padding: 0 var(--bd-cell) var(--bd-size) !important; }
+[data-testid="code-block"] pre { margin: 0 !important; }
+/* the viewer for JSON and YAML stands in the same frame, and a card in an answer in a thin line instead of on a lighter ground */
+[data-testid="json-yaml-tree-view"] { margin-inline: 0 !important; outline: 1px solid var(--bd-prose-code-block-border) !important; outline-offset: -1px !important; }
+[data-test-id="canvas-artifact-card"], [data-test-id="deep-research-confirmation"] { box-shadow: inset 0 0 0 1px var(--bd-line) !important; }
+
+/* the same with an account; tables begin where the words begin, and the grid's own lines are enough */
+.code-block :is(.formatted-code-block-internal-container, pre) { margin: 0 !important; padding: 0 !important; }
+.code-block .code-block-decoration { padding: 2px var(--bd-cell) !important; }
+.code-block pre > code { padding: 0 var(--bd-cell) var(--bd-size) !important; }
+.markdown-main-panel :is(.horizontal-scroll-wrapper, .table-block-component) { inset-inline-start: 0 !important; width: auto !important; max-width: 100% !important; }
+.markdown-main-panel :is(.horizontal-scroll-wrapper, .table-block-component) table { margin-inline: 0 !important; }
+.markdown-main-panel :is(td, th)::after { content: none !important; }
+
+/* ------------------------------------------------------------------ 3  The page, the input and the buttons */
+
+/* the glow behind the start page */
+[data-masked-glow-layer] { display: none !important; }
+
+/* The hint lies over the field, in letters as large as yours. As long as you write a single line, the plus sign stands after your words. */
+[aria-hidden="true"]:has(+ [data-test-id="prompt-input"]) { inset-inline-start: var(--bd-gutter) !important; font: normal 400 var(--bd-size) / var(--bd-row) var(--bd-mono) !important; }
+@supports (caret-shape: block) { [aria-hidden="true"]:has(+ [data-test-id="prompt-input"]) { text-indent: 1ch; } }  /* behind the cursor, as in chats.css */
+form > div:has(> [style*="--x-gridColumn: 2 / 3"][style*="--x-gridRow: 1 / 2"] [data-test-id="prompt-input"]) { grid-template-columns: minmax(0, 1fr) auto auto !important; }
+form > div > [style*="--x-gridColumn: 2 / 3"][style*="--x-gridRow: 1 / 2"]:has([data-test-id="prompt-input"]) { grid-column: 1 / 2 !important; }
+form > div > [style*="--x-gridColumn: 1 / 2"]:has(+ [style*="--x-gridColumn: 2 / 3"][style*="--x-gridRow: 1 / 2"] [data-test-id="prompt-input"]) { grid-column: 2 / 3 !important; }
+/* with an account: the field takes the place of the plus sign too, and the plus sign its end */
+.text-input-field { padding-inline: 0 !important; }
+.single-line-input .single-line-format { grid-column: leading-actions-start / text-input-end !important; padding-inline-end: 44px; }
+.single-line-input .leading-actions-wrapper { grid-area: text-input !important; justify-self: end; }
+
+/* the filled buttons have the dark ink of the main button */
+:is(
+  .continue-button, .tts-button, .gem-button-type-accent, .fuse-confirm-button, .send-button-container .send-button,
+  [data-test-id$="sign-in-button"], [data-test-id="send-button"], section > div a[style*="--x-minWidth: 160px"]
+) {
+  &, & * { color: var(--bd-ui-button) !important; }
+}
+/* without an account they get their ground here too: dark ink must not depend on a variable that has no speaking name */
+:is([data-test-id$="sign-in-button"], [data-test-id="send-button"], section > div a[style*="--x-minWidth: 160px"]) { background-color: var(--bd-bg-ui-button) !important; }
+/* There the site lays a grey veil over what lies under the pointer or is open: here its ground is indigo, as everywhere. (These
+   three names say nothing: with a new version of the site they may be others, and the veil is back.) */
+.xtnhwn2:is(.x1d9senm:hover, .x1rw2j67):not([aria-current="page"], [data-test-id$="sign-in-button"], [data-test-id="send-button"], [style*="--x-minWidth: 160px"]) { background-color: var(--bd-hover) !important; &::after { opacity: 0 !important; } }
+/* the quiet button beside them has a line instead of a lighter ground */
+[data-test-id$="get-app-button"] { box-shadow: inset 0 0 0 1px var(--bd-edge) !important; }
+/* what the start page suggests stands under your words */
+.suggestion-block-container { max-width: none !important; padding-inline: 0 !important; }
+.suggestion-block-container .card-button { padding-inline: var(--bd-gutter) !important; }
+
+/* menus lie on the same ground as the page: a thin line shows where they end */
+[data-base-ui-portal] [role="menu"], gem-menu[role="menu"], .mat-mdc-menu-panel, .mat-mdc-select-panel { outline: 1px solid var(--bd-edge) !important; outline-offset: -1px !important; }
+
+/* our letters are wider than the site's: a menu is at least as wide as its longest entry */
+[data-base-ui-portal] [role="menu"] { min-width: max-content !important; }
+/* signed in, a menu lies in boxes of its own whose round corners would cut that line; what is chosen is lavender down to its words */
+.cdk-overlay-pane > .container, .cdk-overlay-pane .popover-menu, gem-menu-item-content { border-radius: 2px !important; }
+gem-menu-item[aria-checked="true"] :is(gem-menu-item-content, .label-container, .label) { color: inherit !important; }
+
+/* the choice between a chat and a task, and the site's own scrollbars */
+.gem-segmented-button-row { border-radius: 2px !important; }
+.gem-segmented-button-row-slider { border-radius: 2px !important; background: var(--bd-hover) !important; box-shadow: none !important; }
+.gem-segmented-button-action { background: none !important; }
+.gem-segmented-button-action[aria-pressed="true"] { &, & * { color: var(--bd-ui-tab-active) !important; } }
+span[data-activation-direction] { border-radius: 2px !important; outline: 1px solid var(--bd-line) !important; outline-offset: -1px !important; background: var(--bd-hover) !important; box-shadow: none !important; }
+/* square like the others: the state of a card, the head of a viewer, and a button that carries a small picture */
+[data-test-id="canvas-artifact-status"], [data-testid="code-block-header-shell"], [data-testid="shared-artifact-cta-button"] { border-radius: 2px !important; }
+[data-orientation] > [style*="var(--scroll-area-thumb"] { border-radius: 0 !important; background: var(--bd-slide) !important; }
+
+}

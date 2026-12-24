@@ -1,0 +1,181 @@
+/*
+ * berkeDark 2.1: what Grok needs besides chats.css
+ */
+
+@media screen {
+
+/* ------------------------------------------------------------------ 1  The site's variables */
+
+:root, body, [data-theme] {
+  /* one flat ground */
+  --background: var(--bd-ground) !important; --background-color: var(--bd-ground) !important; --color-theme-bg: var(--bd-ground) !important;
+  --card: var(--bd-ground) !important; --popover: var(--bd-ground) !important; --input: var(--bd-ground) !important; --surface-base: var(--bd-ground) !important;
+  --surface-elevated: var(--bd-ground) !important; --surface-inset: var(--bd-ground) !important; --surface-l1: var(--bd-ground) !important;
+  --surface-l2: var(--bd-ground) !important; --surface-l3: var(--bd-ground) !important; --surface-l4: var(--bd-ground) !important;
+  --cookie-consent-surface: var(--bd-ground) !important;
+  --terminal-bg: var(--bd-ground) !important; --terminal-editor-bg: var(--bd-ground) !important; --terminal-surface: var(--bd-ground) !important;
+  --terminal-panel: var(--bd-ground) !important; --mobile-phone-bg: var(--bd-ground) !important; --grok-bg-canvas: var(--bd-ground) !important;
+  --grok-bg-chat: var(--bd-ground) !important; --grok-bg-elevated: var(--bd-ground) !important; --grok-bg-pane: var(--bd-ground) !important;
+  --grok-bg-sidebar: var(--bd-ground) !important;
+  --grok-bot-pane-bg: var(--bd-ground) !important; --grok-canvas: var(--bd-ground) !important; --grok-elevated: var(--bd-ground) !important;
+  --grok-pane: var(--bd-ground) !important; --grok-glass-fill: var(--bd-ground) !important; --grok-glass-fill-active: var(--bd-ground) !important;
+  --grok-glass-fill-hover: var(--bd-ground) !important; --grok-gray-150: var(--bd-ground) !important;
+  --grok-bg-scrim: var(--bd-veil) !important;
+  --accent: var(--bd-hover) !important; --surface-l4-hover: var(--bd-hover) !important; --button-ghost-hover: var(--bd-hover) !important;
+  --sidebar-accent: var(--bd-hover) !important; --grok-bg-active: var(--bd-hover) !important; --grok-bg-hover: var(--bd-hover) !important;
+  --grok-bg-secondary-active: var(--bd-hover) !important; --grok-bg-secondary-hover: var(--bd-hover) !important; --grok-bg-accent-secondary-hover: var(--bd-hover) !important;
+  --grok-bg-accent-secondary-active: var(--bd-hover) !important; --grok-bg-text-selection: var(--bd-hover) !important;
+  --grok-bg-quaternary: transparent !important; --grok-bg-secondary-disabled: transparent !important; --grok-bg-tertiary: transparent !important;
+  --grok-bg-secondary: var(--bd-ground) !important; --grok-bg-accent-secondary: var(--bd-ground) !important;
+  /* lines */
+  --border-l1: var(--bd-line) !important; --border-l2: var(--bd-line) !important; --color-border: var(--bd-line) !important; --sidebar-border: var(--bd-line) !important;
+  --input-border: var(--bd-line) !important; --terminal-border: var(--bd-line) !important; --grok-border-secondary: var(--bd-line) !important;
+  --grok-border-secondary-translucent: var(--bd-line) !important; --grok-border-tertiary: var(--bd-line) !important;
+  --grok-border-tertiary-translucent: var(--bd-line) !important; --grok-border-luminous-tertiary-translucent: var(--bd-line) !important;
+  --border-l3: var(--bd-edge) !important; --ring: var(--bd-edge) !important; --grok-border-primary: var(--bd-edge) !important;
+  --grok-border-primary-translucent: var(--bd-edge) !important;
+  --grok-border-accent-primary: var(--bd-blue) !important; --grok-border-focus-primary: var(--bd-blue) !important; --sidebar-ring: var(--bd-blue) !important;
+  --grok-border-danger-primary: var(--bd-status-error) !important; --grok-border-removed-primary: var(--bd-status-error) !important;
+  --grok-border-added-primary: var(--bd-status-success) !important;
+  /* words */
+  --fg-primary: var(--bd-base-text) !important; --color-theme-fg: var(--bd-base-text) !important; --foreground: var(--bd-base-text) !important;
+  --accent-foreground: var(--bd-base-text) !important; --sidebar-foreground: var(--bd-base-text) !important; --sidebar-accent-foreground: var(--bd-base-text) !important;
+  --grok-base: var(--bd-base-text) !important; --grok-text-primary: var(--bd-base-text) !important; --grok-text-toolbar: var(--bd-base-text) !important;
+  --grok-icon-primary: var(--bd-base-text) !important;
+  --terminal-fg: var(--bd-base-text) !important; --terminal-white: var(--bd-base-text) !important;
+  --fg-secondary: var(--bd-quiet) !important; --fg-tertiary: var(--bd-quiet) !important; --muted-foreground: var(--bd-quiet) !important;
+  --grok-text-secondary: var(--bd-quiet) !important; --grok-text-tertiary: var(--bd-quiet) !important; --grok-icon-secondary: var(--bd-quiet) !important;
+  --grok-icon-tertiary: var(--bd-quiet) !important; --terminal-dim: var(--bd-quiet) !important;
+  --fg-quaternary: var(--bd-base-disabled) !important; --grok-text-quaternary: var(--bd-base-disabled) !important; --grok-icon-quaternary: var(--bd-base-disabled) !important;
+  --terminal-dimmer: var(--bd-base-disabled) !important;
+  --fg-accent: var(--bd-chat-brand) !important; --color-blue-400: var(--bd-chat-brand) !important; --grok-accent: var(--bd-chat-brand) !important;
+  --grok-blue: var(--bd-chat-brand) !important; --grok-text-accent-primary: var(--bd-chat-brand) !important; --grok-icon-blue-primary: var(--bd-chat-brand) !important;
+  --terminal-blue: var(--bd-chat-brand) !important;
+  --fg-danger: var(--bd-status-error) !important; --color-red-400: var(--bd-status-error) !important; --grok-danger: var(--bd-status-error) !important;
+  --grok-red: var(--bd-status-error) !important; --grok-removed: var(--bd-status-error) !important; --grok-text-danger-primary: var(--bd-status-error) !important;
+  --grok-text-removed-primary: var(--bd-status-error) !important; --grok-icon-danger-primary: var(--bd-status-error) !important;
+  --grok-icon-removed-primary: var(--bd-status-error) !important;
+  --grok-bg-danger-primary: var(--bd-status-error) !important; --grok-bg-removed-primary: var(--bd-status-error) !important;
+  --fg-success: var(--bd-status-success) !important; --grok-success: var(--bd-status-success) !important; --grok-green: var(--bd-status-success) !important;
+  --grok-added: var(--bd-status-success) !important; --grok-text-success-primary: var(--bd-status-success) !important;
+  --grok-text-added-primary: var(--bd-status-success) !important; --grok-icon-success-primary: var(--bd-status-success) !important;
+  --grok-icon-green-primary: var(--bd-status-success) !important; --grok-icon-added-primary: var(--bd-status-success) !important;
+  --grok-bg-success-primary: var(--bd-status-success) !important; --grok-bg-added-primary: var(--bd-status-success) !important;
+  --terminal-green: var(--bd-status-success) !important;
+  --fg-warning: var(--bd-chat-mode-auto) !important; --grok-warn: var(--bd-chat-mode-auto) !important; --grok-yellow: var(--bd-chat-mode-auto) !important;
+  --grok-modified: var(--bd-chat-mode-auto) !important; --grok-text-warn-primary: var(--bd-chat-mode-auto) !important;
+  --grok-icon-warn-primary: var(--bd-chat-mode-auto) !important; --grok-icon-modified-primary: var(--bd-chat-mode-auto) !important;
+  --grok-bg-warn-primary: var(--bd-chat-mode-auto) !important;
+  --grok-orange: var(--bd-chat-agent-6) !important; --grok-text-orange-primary: var(--bd-chat-agent-6) !important;
+  --grok-icon-orange-primary: var(--bd-chat-agent-6) !important; --grok-brown: var(--bd-chat-agent-6) !important;
+  --grok-magenta: var(--bd-chat-agent-7) !important; --grok-icon-magenta-primary: var(--bd-chat-agent-7) !important;
+  --grok-purple: var(--bd-chat-dialog-option-selected) !important; --terminal-purple: var(--bd-chat-dialog-option-selected) !important;
+  --grok-cyan: var(--bd-status-info) !important; --terminal-teal: var(--bd-status-info) !important;
+  --grok-bg-danger-secondary: var(--bd-error-far) !important; --grok-bg-danger-secondary-active: var(--bd-error-far) !important;
+  --grok-bg-danger-secondary-hover: var(--bd-error-far) !important; --destructive: var(--bd-error-far) !important;
+  --grok-bg-success-secondary: var(--bd-success-far) !important; --grok-bg-success-secondary-active: var(--bd-success-far) !important;
+  --grok-bg-success-secondary-hover: var(--bd-success-far) !important;
+  --grok-bg-warn-secondary: var(--bd-warning-far) !important; --grok-bg-warn-secondary-active: var(--bd-warning-far) !important;
+  --grok-bg-warn-secondary-hover: var(--bd-warning-far) !important;
+  /* buttons: the main one is filled; indigo under the pointer */
+  --button-filled: var(--bd-bg-ui-button) !important; --grok-bg-primary: var(--bd-bg-ui-button) !important; --grok-bg-primary-active: var(--bd-bg-ui-button) !important;
+  --grok-bg-accent-primary: var(--bd-bg-ui-button) !important; --grok-bg-accent-primary-active: var(--bd-bg-ui-button) !important;
+  --button-filled-hover: var(--bd-press) !important; --grok-bg-primary-hover: var(--bd-press) !important; --grok-bg-accent-primary-hover: var(--bd-press) !important;
+  --fg-invert: var(--bd-ui-button) !important; --primary-foreground: var(--bd-ui-button) !important; --grok-on-primary: var(--bd-ui-button) !important;
+  --grok-text-inverted: var(--bd-ui-button) !important; --grok-text-on-primary: var(--bd-ui-button) !important; --cookie-consent-on-primary: var(--bd-ui-button) !important;
+  --grok-bg-primary-disabled: transparent !important; --grok-bg-accent-primary-disabled: transparent !important;
+  /* corners */
+  --grok-radius-alert: 2px !important; --grok-radius-card: 2px !important; --grok-radius-control: 2px !important; --grok-radius-highlight: 2px !important;
+  --grok-radius-island: 2px !important; --grok-radius-lg: 2px !important; --grok-radius-md: 2px !important; --grok-radius-overlay: 2px !important;
+  --grok-radius-panel: 2px !important; --grok-radius-sm: 2px !important; --grok-radius-xl: 2px !important; --grok-radius-xs: 2px !important; --radius: 2px !important;
+  --radius-xs: 2px !important; --radius-xl: 2px !important; --radius-2xl: 2px !important; --radius-3xl: 2px !important; --radius-4xl: 2px !important;
+  --grok-radius-composer: 0px !important;
+  /* posts from X inside a reply bring a set of their own */
+  --x-bg-primary: var(--bd-ground) !important; --x-bg-secondary: var(--bd-ground) !important; --x-bg-tertiary: var(--bd-ground) !important;
+  --x-bg-quaternary: var(--bd-ground) !important; --x-bg-inputs: var(--bd-ground) !important; --x-bg-modal: var(--bd-ground) !important;
+  --x-bg-sheets: var(--bd-ground) !important; --x-toast-bg: var(--bd-ground) !important;
+  --x-fg-primary: var(--bd-base-text) !important;
+  --x-fg-secondary: var(--bd-quiet) !important; --x-fg-tertiary: var(--bd-quiet) !important;
+  --x-border-normal: var(--bd-line) !important; --x-border-elevated: var(--bd-line) !important; --x-border-media: var(--bd-line) !important;
+  --x-border-active: var(--bd-edge) !important; --x-border-hover: var(--bd-edge) !important; --x-ring: var(--bd-edge) !important;
+  --x-border-destructive: var(--bd-status-error) !important; --x-fg-destructive: var(--bd-status-error) !important;
+  --x-fg-brand: var(--bd-chat-brand) !important;
+  --x-fg-success: var(--bd-status-success) !important;
+  --x-fg-warning: var(--bd-chat-mode-auto) !important;
+  --x-btn-secondary: transparent !important; --x-btn-tertiary: transparent !important;
+  --x-btn-ghost-hover: var(--bd-hover) !important; --x-btn-ghost-pressed: var(--bd-hover) !important; --x-btn-secondary-hover: var(--bd-hover) !important;
+  --x-btn-secondary-pressed: var(--bd-hover) !important; --x-btn-tertiary-hover: var(--bd-hover) !important; --x-btn-tertiary-pressed: var(--bd-hover) !important;
+  --x-hover-subtle: var(--bd-hover) !important; --x-brand-subtle: var(--bd-hover) !important;
+  --x-btn-primary: var(--bd-bg-ui-button) !important; --x-btn-brand: var(--bd-bg-ui-button) !important;
+  --x-btn-primary-hover: var(--bd-press) !important; --x-btn-primary-pressed: var(--bd-press) !important; --x-btn-brand-hover: var(--bd-press) !important;
+  --x-btn-brand-pressed: var(--bd-press) !important;
+  --x-fg-on-brand: var(--bd-ui-button) !important; --x-fg-inverted: var(--bd-ui-button) !important;
+  --x-overlay-normal: var(--bd-veil) !important; --x-overlay-strong: var(--bd-veil) !important;
+}
+
+/* ------------------------------------------------------------------ 2  The conversation */
+
+/* The site takes 36 pixels from the width of its page: 16 and 2 on both sides. */
+:root, [data-theme] {
+  --grok-font-sans: var(--bd-mono) !important; --grok-font-display: var(--bd-mono) !important; --grok-font-mono: var(--bd-mono) !important;
+  --grok-page-max-width: calc(var(--bd-column) + 36px) !important; --grok-conversation-text-inset: 0px !important;
+}
+
+/* The site leaves 16 pixels between the messages: here an answer begins two lines below your message, and your message one line
+   below the small signs of the answer before it. */
+[data-testid="assistant-message"] { padding-block-start: calc(var(--bd-row) * 2 - 16px) !important; }
+[data-testid="user-message"] { margin-block-start: calc(var(--bd-row) - 16px) !important; }
+
+/* files that you gave with a message: their cards are wide enough for our wider letters, and the sheet of paper has its lines */
+[data-testid="user-turn-attachments"] [data-variant="file"] { width: 34ch !important; max-width: 100% !important; }
+[data-attachment-icon] > span > span { background: var(--bd-quiet) !important; }
+
+/* The table scrolls inside a card of the site; here it stands in the text, and its buttons in the empty line above it, where
+   they hide no words. */
+[data-markdown-table], [data-markdown-table] > div { padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+[data-markdown-table-controls] { inset: auto 0 100% auto !important; background: none !important; box-shadow: none !important; }
+/* the site sets links a little apart; the words after them would leave the columns */
+[data-response-markdown] a { padding: 0 !important; }
+[data-markdown-rule] > [role="separator"] { background: var(--bd-prose-rule) !important; }
+
+/* The site moves lists and code inside of a list with important rules of a layer. Only a layer that was named before it is
+   stronger, and ours was. */
+@layer berkedark {
+  [data-response-markdown] li :is(ul, ol, [data-code-card]) { margin-block: 0 !important; }
+}
+
+/* the language begins where the code begins; the picture of it says nothing more */
+[data-code-card] > div:first-child { padding: 2px var(--bd-cell) !important; }
+[data-code-card] > div:first-child > span > svg { display: none !important; }
+[data-code-card] pre { padding: 0 var(--bd-cell) var(--bd-size) !important; }
+/* The site gives the words of code its general hues: here they are the pool's colours for code. */
+[data-code-card] pre {
+  --grok-purple: var(--bd-code-keyword) !important; --grok-green: var(--bd-code-string) !important; --grok-orange: var(--bd-code-number) !important;
+  --grok-blue: var(--bd-code-function-call) !important; --grok-magenta: var(--bd-code-property-key) !important; --grok-cyan: var(--bd-code-class) !important;
+  --grok-text-secondary: var(--bd-code-punctuation) !important; --grok-text-tertiary: color-mix(in srgb, var(--bd-code-comment) 90%, var(--bd-base-bright)) !important;
+}
+
+/* ------------------------------------------------------------------ 3  The input and the buttons */
+
+/* as long as you write a single line, the plus sign stands after your words */
+form[data-composer][data-composer-layout="inline"] { grid-template-areas: "field leading actions" !important; grid-template-columns: minmax(0, 1fr) auto auto !important; }
+form[data-composer] [data-composer-field] { padding-inline: 0 !important; }
+form[data-composer][data-composer-layout="stacked"] [data-composer-surface]:not([data-composer-field]) { padding-inline: 0 !important; }
+
+/* the main button of a form, still locked: a thin line shows where it is */
+button[type="submit"]:disabled:not([data-icon-button]) { box-shadow: inset 0 0 0 1px var(--bd-line) !important; }
+
+/* the notice about cookies: all its buttons alike, none of them more inviting than the others */
+[data-cookie-banner] button:not([aria-label]) { border: 1px solid var(--bd-edge) !important; background: none !important; box-shadow: none !important; color: var(--bd-base-text) !important; }
+[data-cookie-banner] button:not([aria-label]):hover { background: var(--bd-hover) !important; }
+
+/* the button for the rest of a long message of yours: its grey words are too weak on the ground under the pointer */
+[data-testid="user-message"] > button:hover { color: var(--bd-base-text) !important; }
+
+/* The site gives every scrollbar a grey. This weighs more, but is not important: those that it hides stay hidden. */
+:root:root:root, :root:root:root * { scrollbar-color: var(--bd-slide) transparent; }
+
+/* the head of the page lies over the conversation: words that pass under it disappear */
+header:has([data-context-tray-yield]) { background: linear-gradient(var(--bd-ground) 80%, transparent) !important; }
+
+}
