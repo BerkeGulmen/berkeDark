@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- A made-up project page. Its parts carry the names that GitHub gives them; github_tests.mjs plays github.com with it. It
+     fills the first <style> with GitHub's fourteen themes, in made-up colours, so that no two of them look alike. -->
+<html lang="en" data-color-mode="dark" data-light-theme="light" data-dark-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>A project</title>
+<style>__THEMES__</style>
+<style>
+/* As on GitHub: nearly every colour is a variable, some rules stand in a layer, and some say "!important". */
+@layer primer-react {
+  [data-component="StateLabel"] { background-color: var(--bgColor-neutral-emphasis); color: var(--fgColor-onEmphasis); border-radius: 624px; }
+  [data-component="Button"] { background: var(--button-default-bgColor-rest); border: 1px solid var(--button-default-borderColor-rest); color: var(--button-default-fgColor-rest); }
+  [data-component="Button"][data-variant="primary"] { background: var(--button-primary-bgColor-rest); color: var(--button-primary-fgColor-rest); }
+  [data-component="Button"][aria-pressed="true"] { background: var(--control-bgColor-active); }
+  [data-component="CounterLabel"] { background: var(--buttonCounter-default-bgColor-rest); }
+  [data-component="BranchName"] { background: var(--bgColor-accent-muted); color: var(--fgColor-link); }
+  [data-component="TopicTag"] { background: var(--bgColor-accent-muted); color: var(--fgColor-link); }
+  [class*="PageHeader-Title"] { color: var(--fgColor-default); }
+  [class*="prc-IssueLabel-IssueLabel-"] { background-color: var(--label-bgColor-rest); color: var(--label-fgColor); }
+  [data-color-mode="light"] [class*="prc-IssueLabel-IssueLabel-"] { --label-bgColor-rest: var(--label-bgColor-light-rest); --label-fgColor: var(--label-fgColor-light); }
+  [data-color-mode="dark"] [class*="prc-IssueLabel-IssueLabel-"] { --label-bgColor-rest: var(--label-bgColor-dark-rest); --label-fgColor: var(--label-fgColor-dark); }
+  [role="menuitem"][data-is-active-descendant] { background: var(--control-transparent-bgColor-hover); }
+}
+body { margin: 0; background: var(--bgColor-default); color: var(--fgColor-default); font: 14px/21px var(--fontStack-sansSerif); }
+main, aside { width: 900px; margin: 20px auto; }
+a { color: var(--fgColor-accent); }
+h1, h2, h3, h4, h5, h6 { margin: 8px 0; }
+[data-component="UnderlineNav.Item"] { color: var(--fgColor-default); text-decoration: none; }
+input, textarea { background: var(--control-bgColor-rest); border: 1px solid var(--control-borderColor-rest); color: var(--fgColor-default); font: inherit; }
+::placeholder { color: var(--fgColor-muted); }
+:focus-visible { outline: 2px solid var(--focus-outlineColor); }
+.color-fg-muted, .fgColor-muted, .Link--muted { color: var(--fgColor-muted) !important; }
+.color-fg-success, .fgColor-success { color: var(--fgColor-success) !important; }
+.color-fg-danger, .fgColor-danger { color: var(--fgColor-danger) !important; }
+.text-bold { font-weight: 600 !important; }
+[class^="diffstat-block-"], .diffSquare { display: inline-block; width: 8px; height: 8px; border: 1px solid; }
+.diffstat-block-added, [data-testid="addition diffstat"] { background-color: var(--bgColor-success-emphasis); border-color: var(--borderColor-success-emphasis); }
+.diffstat-block-deleted, [data-testid="deletion diffstat"] { background-color: var(--bgColor-danger-emphasis); border-color: var(--borderColor-danger-emphasis); }
+.Link--primary { color: var(--fgColor-default) !important; }
+.Link--secondary { color: var(--fgColor-muted) !important; }
+.Box { background: var(--bgColor-default); border: 1px solid var(--borderColor-default); }
+.Box-header { background: var(--bgColor-muted); border-bottom: 1px solid var(--borderColor-default); }
+.Box-row { border-top: 1px solid var(--borderColor-muted); }
+.icon-directory { color: var(--treeViewItem-leadingVisual-iconColor-rest); }
+.signed-commit-badge { border: 1px solid var(--borderColor-default); }
+.State, .Label, .hx_IssueLabel { border-radius: 2em; }
+.subnav-item { border: 1px solid var(--control-borderColor-rest); }
+.subnav-link { border: 0; border-bottom: 2px solid #0000; }
+.subnav-link.selected { border-bottom-color: #1074e7; color: var(--fgColor-default) !important; }
+.author-text { color: var(--author-font-color); }
+.filter-item.selected, .subnav-item[aria-current], .select-menu-item.navigation-focus { background-color: var(--bgColor-accent-emphasis); color: var(--fgColor-onEmphasis); }
+.btn { border-radius: var(--borderRadius-medium); }
+.avatar { width: 20px; height: 20px; border-radius: 50%; }
+.AvatarStack-body .avatar { border: 1px solid var(--bgColor-muted); }
+.react-directory-commit-message { color: var(--fgColor-default); }
+.issues-reset-query-icon { background-color: var(--bgColor-neutral-emphasis); color: var(--fgColor-onEmphasis); }
+.signed-commit-badge.verified { color: var(--fgColor-success); }
+.State--merged { background-color: var(--bgColor-done-emphasis); color: var(--fgColor-onEmphasis); }
+.hue { color: var(--label-blue-fgColor-rest); background: var(--label-blue-bgColor-rest); }
+.label__a1b2c3 { color: var(--fgColor-muted); }
+.font-mktg { font-family: "A type of the site", sans-serif; }
+.form-select { appearance: none; padding-right: 24px; background: var(--bgColor-default) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/%3E") right 8px center no-repeat; border: 1px solid var(--control-borderColor-rest); color: var(--fgColor-default); }
+[data-color-mode="light"] .form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'/%3E"); }
+.flash { background-color: var(--bgColor-attention-muted); border: 1px solid var(--borderColor-attention-muted); }
+.auth-form-header { background-color: #f6f8fa; border: 1px solid #d8dee2; }
+.btn { background: var(--button-default-bgColor-rest); border: 1px solid var(--button-default-borderColor-rest); color: var(--button-default-fgColor-rest); }
+.btn-primary { background: var(--button-primary-bgColor-rest); color: var(--button-primary-fgColor-rest); }
+.btn-primary:disabled { background: var(--button-primary-bgColor-disabled); color: var(--button-primary-fgColor-disabled); }
+[data-inactive="true"] { background: var(--button-inactive-bgColor); color: var(--button-inactive-fgColor); }
+.styled-input-content { color: var(--fgColor-default); white-space: pre; }
+[role^="menuitem"] { color: var(--control-fgColor-rest); }
+.Popover-message, .SelectMenu-modal { background-color: var(--overlay-bgColor); border: 1px solid var(--borderColor-default); box-shadow: 0 0 0 1px var(--borderColor-muted); }
+.Popover-message::before { content: ""; border: 8px solid transparent; border-bottom-color: var(--borderColor-default); }
+.tooltipped::after { content: attr(aria-label); }
+.tooltipped::after, tool-tip { background: var(--bgColor-emphasis); color: var(--fgColor-onEmphasis); }
+.CodeMirror, .CodeMirror-gutters { background: #f7f7f7; }
+.CodeMirror-cursor { height: 1em; border-left: 1px solid #000; }
+.styled-input-content [data-type="filter-value"] { background: var(--bgColor-accent-muted); color: var(--fgColor-accent); }
+.ContributionCalendar-day { width: 10px; height: 10px; background-color: var(--contribution-default-bgColor-0); }
+.ContributionCalendar-day[data-level="1"] { background-color: var(--contribution-default-bgColor-1); }
+.ContributionCalendar-day[data-level="2"] { background-color: var(--contribution-default-bgColor-2); }
+.ContributionCalendar-day[data-level="3"] { background-color: var(--contribution-default-bgColor-3); }
+.ContributionCalendar-day[data-level="4"] { background-color: var(--contribution-default-bgColor-4); }
+
+.hx_IssueLabel { --perceived-lightness: calc(((var(--label-r) * .2126) + (var(--label-g) * .7152) + (var(--label-b) * .0722)) / 255); --lightness-switch: max(0, min(calc((1 / (var(--lightness-threshold) - var(--perceived-lightness)))), 1)); border: 1px solid; }
+[data-color-mode="light"][data-light-theme*="light"] .hx_IssueLabel { --lightness-threshold: .453; background: rgb(var(--label-r), var(--label-g), var(--label-b)); color: hsl(0deg, 0%, calc(var(--lightness-switch) * 100%)); }
+[data-color-mode="dark"][data-dark-theme*="dark"] .hx_IssueLabel { --lightness-threshold: .6; --background-alpha: .18; --border-alpha: .3; --lighten-by: calc(((var(--lightness-threshold) - var(--perceived-lightness)) * 100) * var(--lightness-switch));
+  background: rgba(var(--label-r), var(--label-g), var(--label-b), var(--background-alpha)); color: hsl(var(--label-h), calc(var(--label-s) * 1%), calc((var(--label-l) + var(--lighten-by)) * 1%));
+  border-color: hsla(var(--label-h), calc(var(--label-s) * 1%), calc((var(--label-l) + var(--lighten-by)) * 1%), var(--border-alpha)); }
+[data-color-mode="light"] a[href$="#gh-dark-mode-only"], [data-color-mode="dark"] a[href$="#gh-light-mode-only"] { display: none; }
+
+.markdown-body a { text-decoration: none; }
+.markdown-body h1, .markdown-body h2 { padding-bottom: .3em; border-bottom: 1px solid var(--borderColor-muted); font-size: 2em; }
+.markdown-body blockquote { margin: 0; padding: 0 1em; border-left: .25em solid var(--borderColor-default); color: var(--fgColor-muted); }
+.markdown-body code { padding: .2em .4em; background: var(--bgColor-neutral-muted); font: 85% var(--fontStack-monospace); }
+.markdown-body pre { padding: 16px; background: var(--bgColor-muted); color: var(--fgColor-default); font: 85%/1.45 var(--fontStack-monospace); }
+.markdown-body kbd { border: 1px solid var(--borderColor-neutral-muted); background: var(--bgColor-muted); }
+.markdown-body table tr { background: var(--bgColor-default); border-top: 1px solid var(--borderColor-muted); }
+.markdown-body th, .markdown-body td { border: 1px solid var(--borderColor-default); }
+.markdown-body hr { height: .25em; border: 0; background-color: var(--borderColor-default); }
+.markdown-alert { border-left: .25em solid var(--borderColor-default); padding: 8px 16px; }
+
+.react-code-text, .blob-code-inner, .diff-text { font: 12px/20px var(--fontStack-monospace); color: var(--fgColor-default); white-space: pre; }
+.pl-c { color: var(--color-prettylights-syntax-comment); }
+.pl-k { color: var(--color-prettylights-syntax-keyword); }
+.pl-s, .pl-pds { color: var(--color-prettylights-syntax-string); }
+.pl-c1, .pl-s .pl-v { color: var(--color-prettylights-syntax-constant); }
+.pl-e, .pl-en { color: var(--color-prettylights-syntax-entity); }
+.pl-ii { color: var(--color-prettylights-syntax-invalid-illegal-text); background-color: var(--fgColor-danger); }
+.pl-smi, .pl-s .pl-s1 { color: var(--color-prettylights-syntax-storage-modifier-import); }
+.pl-ent { color: var(--color-prettylights-syntax-entity-tag); }
+.pl-v { color: var(--color-prettylights-syntax-variable); }
+.pl-mb { color: var(--color-prettylights-syntax-markup-bold); }
+.pl-mh { color: var(--color-prettylights-syntax-markup-heading); }
+.pl-sr, .pl-sr .pl-cce { color: var(--color-prettylights-syntax-string); }
+.blob-code-addition { background-color: var(--diffBlob-additionLine-bgColor); }
+.blob-code-deletion { background-color: var(--diffBlob-deletionLine-bgColor); }
+.blob-code-addition .x, .addition [class~="x"] { background-color: var(--diffBlob-additionWord-bgColor); color: var(--diffBlob-additionWord-fgColor); }
+.blob-code-deletion .x, .deletion [class~="x"] { background-color: var(--diffBlob-deletionWord-bgColor); color: var(--diffBlob-deletionWord-fgColor); }
+.diff-text-cell { position: relative; }
+.diff-text-cell[data-selected="true"], [class*="LineHighlight__"] { background-color: var(--bgColor-attention-muted); }
+.selected-line { position: relative; }
+.selected-line::after { content: ""; position: absolute; inset: 0; background: var(--bgColor-attention-muted); pointer-events: none; }
+.blob-code-marker::before { content: attr(data-code-marker); }
+.blob-code-hunk { background-color: var(--bgColor-accent-muted); }
+.line-highlight { background-color: var(--bgColor-attention-muted); }
+/* what is read later and says more would win, were it not for the layer of the extension */
+:root[data-color-mode][lang] { --fgColor-default: #123456; }
+</style>
+</head>
+<body>
+<main>
+  <div><a class="Link--muted" href="/somebody/project/issues/1#comments" id="comments">7</a></div>
+  <ul><li><a class="Link--muted" href="/somebody/1#comments" id="comments-words">8 comments</a></li></ul>
+  <nav><a href="#" data-component="UnderlineNav.Item" aria-current="page" id="tab">Code</a> <a href="#" data-component="UnderlineNav.Item" id="tab-other">Issues <span data-component="CounterLabel" id="counter">274</span></a></nav>
+  <h1 id="title">A project</h1> <h2 class="prc-PageHeader-Title-a1b2c" id="title-newer">A newer page</h2>
+  <p id="words">Words of the page, <span class="color-fg-muted" id="muted">quiet words</span>, a <a href="#" id="link">link</a>.</p>
+  <p class="font-mktg" id="lost">a page that is not there</p>
+  <div data-color-mode="light" data-light-theme="light" data-dark-theme="dark" class="Box" id="nested"><div class="Box-header" id="nested-head">a part with a theme of its own</div><input value="typed" id="nested-input"> <span class="hue" id="nested-hue">one of the site's 19 hues</span></div>
+
+  <table class="Box"><tr class="react-directory-row"><td><svg class="octicon icon-directory" id="folder-sign" width="16" height="16"></svg><div><div class="react-directory-truncate"><a class="Link--primary" href="#" id="folder">src</a></div></div></td></tr>
+    <tr class="react-directory-row"><td><div><div class="react-directory-truncate"><a class="Link--primary" href="#" id="file">README.md</a></div></div></td><td><div class="react-directory-commit-message" id="message">Say what it is for</div></td></tr></table>
+  <p><relative-time datetime="2026-12-19T14:22:58Z" class="color-fg-muted" id="date">4 days ago</relative-time>
+    <a data-hovercard-type="commit" href="#"><code id="commit">9438a91</code></a>
+    <a data-component="BranchName" href="#" id="branch">master</a>
+    <a data-hovercard-type="user" class="Link--primary" href="#" id="person">somebody</a> or <span class="author-text" style="--author-font-color: var(--fgColor-default);" id="person-without-page">somebody without a page</span>
+    <a data-component="TopicTag" href="#" id="topic">terminal</a></p>
+  <p><a href="#top">A change</a><span class="fgColor-muted" id="title-number">#12</span> <a class="Link--muted" href="/somebody/project/forks"><strong id="number">34</strong> forks</a> with <span class="f6"><span id="stars"><svg class="octicon octicon-star" width="16" height="16"></svg> 56</span> <span class="float-sm-right color-fg-muted" id="stars-words"><svg class="octicon octicon-star" width="16" height="16"></svg> 7 stars today</span></span> <a class="Link--primary" href="https://github.com/apps/github-actions" id="program">GitHub Actions</a>
+    <button class="signed-commit-badge verified" id="signed">Verified</button> <span class="AvatarStack-body"><img class="avatar" alt="" id="face"></span></p>
+  <p><span data-component="StateLabel" data-status="open" style="background-color: var(--bgColor-open-emphasis)" id="open">Open</span>
+    <span class="State State--merged" id="merged">Merged</span>
+    <span data-component="StateLabel" data-status="closed" style="background-color: var(--bgColor-closed-emphasis)" id="closed">Closed</span>
+    <span data-component="StateLabel" data-status="draft" id="draft">Draft</span>
+    <svg class="octicon octicon-check color-fg-success" id="passed" width="16" height="16"></svg> <svg class="octicon octicon-x color-fg-danger" id="failed" width="16" height="16"></svg></p>
+  <p><a class="IssueLabel hx_IssueLabel" href="#" id="label" style="--label-r:0;--label-g:117;--label-b:202;--label-h:205;--label-s:100;--label-l:39;">docs</a>
+    <a class="IssueLabel hx_IssueLabel" href="#" id="label-light" style="--label-r:191;--label-g:212;--label-b:242;--label-h:215;--label-s:66;--label-l:85;">question</a>
+    <span class="prc-IssueLabel-IssueLabel-a1b2c" id="label-newer" style="--label-bgColor-light-rest: #d4e5ff; --label-fgColor-light: #003061; --label-bgColor-dark-rest: #0a2a4d; --label-fgColor-dark: #9cc7ff;">speed</span>
+    <a class="filter-item selected" href="#" id="filter-chosen">all of them</a> <a class="subnav-item" href="#" aria-current="page" id="side-chosen">one side of a switch</a>
+    <a class="subnav-link selected" href="#" aria-current="page" id="tab-explore">Trending</a></p>
+  <table><tr><td class="ContributionCalendar-day" data-level="0" id="day-0"></td><td class="ContributionCalendar-day" data-level="1" id="day-1"></td><td class="ContributionCalendar-day" data-level="2" id="day-2"></td><td class="ContributionCalendar-day" data-level="3" id="day-3"></td><td class="ContributionCalendar-day" data-level="4" id="day-4"></td></tr></table>
+
+  <article class="markdown-body" id="text">
+    <h1 id="h1">Title</h1><h2 id="h2">Part</h2><h3 id="h3">Chapter <a href="#" id="h3-link">of a book</a></h3><h4 id="h4">Section</h4><h5 id="h5">Point</h5><h6 id="h6">Note</h6>
+    <p>Words with <strong id="strong">bold</strong>, <em id="em">slanted</em>, <del id="del">gone</del>, <code id="code-word">a code word</code>, <kbd id="key">Ctrl</kbd> and <a href="#" id="text-link">a link</a>. <a href="#" id="badge"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'/%3E"></a></p>
+    <ul><li id="item">a point</li></ul>
+    <ol><li id="step">a step</li></ol>
+    <ul class="contains-task-list"><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled id="task-open"> to do</li><li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled checked id="task-done"> done</li></ul>
+    <table><tr id="row"><th id="head">Name</th></tr><tr><td id="cell">light</td></tr></table>
+    <blockquote id="quote">said by somebody</blockquote>
+    <hr id="rule">
+    <div class="markdown-alert markdown-alert-note" id="note"><p class="markdown-alert-title">Note</p></div>
+    <div class="markdown-alert markdown-alert-tip" id="tip"><p class="markdown-alert-title">Tip</p></div>
+    <div class="markdown-alert markdown-alert-important" id="important"><p class="markdown-alert-title">Important</p></div>
+    <div class="markdown-alert markdown-alert-warning" id="warning"><p class="markdown-alert-title">Warning</p></div>
+    <div class="markdown-alert markdown-alert-caution" id="caution"><p class="markdown-alert-title">Caution</p></div>
+    <div class="highlight highlight-source-shell"><pre id="block"><span class="pl-c1" id="command">cd</span> <span class="pl-smi" id="command-variable">$SEA</span> <span class="pl-k">&amp;&amp;</span> make</pre></div>
+    <p><a href="#gh-dark-mode-only" id="for-dark">a picture for dark pages</a> <a href="#gh-light-mode-only" id="for-light">a picture for light pages</a></p>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/%3E"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'/%3E" id="pair"></picture>
+    <iframe class="render-viewer" title="a diagram" id="diagram-light" src="about:blank?mermaid&amp;color_mode=light"></iframe> <iframe class="render-viewer" title="a diagram" id="diagram-dark" src="about:blank?mermaid&amp;color_mode=dark"></iframe>
+  </article>
+
+  <div class="react-code-text"><span class="pl-k" id="pl-k">def</span> <span class="pl-en" id="pl-en">light</span>(<span class="pl-s1" id="pl-s1">depth</span><span class="pl-kos" id="pl-kos">:</span> <span class="pl-smi" id="pl-smi">int</span>): <span class="pl-k">return</span> <span class="pl-v" id="pl-v">Sea</span>(<span class="pl-c1" id="pl-c1">None</span>, <span class="pl-s" id="pl-s"><span class="pl-pds">"</span>a<span class="pl-cce" id="pl-cce">\n</span><span class="pl-pds">"</span></span>, <span class="pl-sr" id="pl-sr">[a-z]</span>)  <span class="pl-c" id="pl-c"># how deep</span></div>
+  <div class="react-code-text"><span class="pl-ent" id="pl-ent">depth</span>: <span class="pl-e" id="pl-e">href</span> <span class="pl-s">"$<span class="pl-s1" id="in-string">depth</span> $<span class="pl-v" id="in-string-2">SEA</span>"</span> <span class="pl-ii" id="pl-ii">?!</span></div>
+  <div class="LineHighlight__a1b2c3" id="chosen">a line that the address points to</div> <div class="line-highlight" id="chosen-older">the same in a gist</div>
+  <div class="cm-editor"><div class="cm-content" contenteditable="true"><span class="pl-k" id="edited">def</span> light</div></div>
+  <table><tr><td class="blob-code blob-code-hunk" id="hunk">@@ -1,2 +1,2 @@</td></tr>
+    <tr><td class="blob-code blob-code-deletion" id="removed"><span class="blob-code-inner blob-code-marker" data-code-marker="-" id="removed-line">gone <span class="x" id="removed-word">by</span></span></td></tr>
+    <tr><td class="blob-code blob-code-addition" id="added"><span class="blob-code-inner blob-code-marker" data-code-marker="+" id="added-line">gone <span class="x" id="added-word">at</span> <span class="pl-en x" id="added-call">sea</span> <span class="pl-s">"<span class="x" id="added-in-string">b</span>"</span> <span class="pl-mb x" id="added-bold">**bold**</span> <span class="pl-c" id="added-comment"># deep <span class="x" id="added-comment-word">sea</span></span> <span class="pl-k x" id="added-keyword">if</span> <span class="pl-smi x" id="added-type">int</span> <span class="pl-e" id="added-attribute">hr<span class="x" id="added-attribute-part">ef</span></span> <span class="pl-e x" id="added-attribute-word">rel</span> <span class="pl-cce x" id="added-escape">\n</span></span></td></tr>
+    <tr><td class="blob-code blob-code-addition" id="added-title"><span class="blob-code-inner blob-code-marker" data-code-marker="+" id="added-title-line"><span class="pl-mh" id="added-heading"># A title with <span class="x" id="added-heading-word">words</span></span> <span class="pl-v x" id="added-class">Sea</span> <span class="pl-sr" id="added-search">/a<span class="x" id="added-regex">b+</span>/</span></span></td></tr>
+    <tr><td class="diff-text-cell" style="background-color: var(--diffBlob-additionLine-bgColor)" id="added-new"><code class="diff-text syntax-highlighted-line addition"><span class="diff-text-marker" id="added-new-sign">+</span><span class="diff-text-inner">gone <span class="x x-first x-last" id="added-new-word">at</span></span></code></td></tr>
+    <tr><td class="diff-text-cell" data-selected="true" style="background-color: var(--diffBlob-additionLine-bgColor)" id="added-new-chosen">a line that you have chosen</td></tr>
+    <tr><td class="blob-code blob-code-addition selected-line" id="added-chosen">the same in the older list</td></tr></table>
+  <p><span class="diffstat"><span class="color-fg-success" id="added-count">+2</span> <span class="color-fg-danger" id="removed-count">−1</span> <span class="diffstat-block-added" id="added-square"></span><span class="diffstat-block-deleted" id="removed-square"></span></span>
+    <span class="f6 fgColor-success text-bold" id="added-new-count">+2</span> <span class="f6 fgColor-danger text-bold" id="removed-new-count">-1</span> <span data-testid="addition diffstat" class="diffSquare" id="added-new-square"></span><span data-testid="deletion diffstat" class="diffSquare" id="removed-new-square"></span></p>
+  <div class="CodeMirror" id="old-editor"><div class="CodeMirror-gutters" id="old-editor-numbers">1</div><div class="CodeMirror-cursor" id="old-editor-cursor"></div></div>
+
+  <p><input placeholder="Search" value="typed" id="input"> <textarea id="area">typed</textarea> <input placeholder="Search" id="empty"> <input type="checkbox" id="box" checked> <select class="form-select" id="choice"><option>one of two</option></select> <select id="bare"><option>a field without a class</option></select>
+    <a class="issues-reset-query" href="#"><svg class="octicon octicon-x issues-reset-query-icon" id="clear" width="16" height="16"></svg> Clear</a></p>
+  <p><button aria-label="Search or jump to, type / to search"><span class="label__a1b2c3" id="search-hint">Search</span></button>
+    <button aria-label="blue whale, type / to search"><span class="label__a1b2c3" id="search-done">blue whale</span> <kbd id="search-key">/</kbd></button></p>
+  <div class="styled-input-content" id="filter">is:<span data-type="filter-value" id="filter-value">open</span></div>
+  <p><button class="btn" id="button">Fork</button> <button class="btn btn-primary" id="button-main">Code</button> <button class="btn btn-primary" disabled id="button-off">Merge</button>
+    <button data-component="Button" data-variant="primary" id="button-new">New issue <span data-component="CounterLabel" id="counter-in-button">3</span></button> <button data-component="Button" aria-pressed="true" id="button-pressed">Preview</button> <button data-component="Button" data-inactive="true" id="button-inactive">Wait</button></p>
+  <p><span class="tooltipped" aria-label="a hint" id="hint-old">?</span> <tool-tip id="hint">a hint</tool-tip></p>
+  <div role="dialog" class="Box"><h2 id="dialog-title">A dialog</h2><ul role="menu"><li role="menuitem" data-is-active-descendant="true" id="entry">an entry <span id="entry-words">of a menu</span></li><li role="menuitemradio" aria-checked="true" id="entry-chosen">the chosen entry</li></ul></div>
+  <div class="Popover-message" id="popover">a box with an arrow</div> <div class="SelectMenu-modal" id="old-menu"><div class="select-menu-list"><div class="select-menu-item navigation-focus" id="old-entry">an entry of an older menu</div></div></div>
+  <div class="flash" id="notice">a notice</div>
+  <div class="auth-form-header" id="old-part">a part with a light colour of its own</div>
+</main>
+<script>
+  window.problems = [];
+  addEventListener('error', event => problems.push(event.message));
+  addEventListener('securitypolicyviolation', event => problems.push('policy: ' + event.violatedDirective + ' ' + event.blockedURI));
+</script>
+</body>
+</html>
