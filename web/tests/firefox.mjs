@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Runs the tests in Firefox: FIREFOX=/path/to/firefox CHROMIUM=web/tests/firefox.mjs node web/tests/run_tests.mjs
+ * Runs the tests in Firefox, once this file may run (chmod +x web/tests/firefox.mjs): FIREFOX=/path/to/firefox CHROMIUM=web/tests/firefox.mjs node web/tests/run_tests.mjs
  *
  * The tests talk to the debugging port of Chromium. This program takes the place of Chromium: it starts a separate Firefox
  * without a window and with an empty profile, loads the package as Firefox gets it (tools/package.py), and answers the few
