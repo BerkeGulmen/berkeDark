@@ -219,7 +219,7 @@ QP --root $P > $S/o16b.txt 2>&1; st=$?; chmod 755 $P/chunks
 H=$S/h17; rm -rf $H; mkdir -p $H/.config/foot; printf 'shell=/usr/bin/fish\n' > $H/.config/foot/mine.ini
 printf 'font=x\ninclude=%s\n' "$H/.config/foot/mine.ini" > $H/.config/foot/foot.ini
 R $H install terminal > $S/o17.txt 2>&1; grep -q "berkeDark\" /usr/bin/fish; exec /usr/bin/fish'" $H/.config/foot/berkeDark.ini; ok $? "foot: a shell= in a file foot.ini includes is followed"
-grep -q "run ./berkedark install again" $S/o17.txt && grep -q "^# berkeDark: .*shell= live in berkeDark.ini" $H/.config/foot/foot.ini; ok $? "foot: a note and a comment say the shell is fixed at install"
+grep -q "run python3 berkedark install again" $S/o17.txt && grep -q "^# berkeDark: .*shell= live in berkeDark.ini" $H/.config/foot/foot.ini; ok $? "foot: a note and a comment say the shell is fixed at install"
 R $H uninstall >/dev/null 2>&1; [ "$(cat $H/.config/foot/foot.ini)" = "$(printf 'font=x\ninclude=%s' "$H/.config/foot/mine.ini")" ]; ok $? "foot: uninstall takes the comment out with the include"
 for v in 'sh -c "echo a; exec zsh"' '$HOME/bin/my shell' 'fish | tee' 'a`b`'; do
     H=$S/h17b; rm -rf $H; mkdir -p $H/.config/foot; printf 'shell=%s\n' "$v" > $H/.config/foot/foot.ini
