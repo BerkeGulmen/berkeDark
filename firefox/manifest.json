@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "version": "2.1.1",
+  "name": "berkeDark",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "homepage_url": "https://github.com/BerkeGulmen/berkeDark",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{6e978a5b-2557-473d-8fb5-03f3707259ed}",
+      "strict_min_version": "144.0"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "theme": {
+    "images": {
+      "additional_backgrounds": ["images/header.svg"]
+    },
+    "properties": {
+      "additional_backgrounds_alignment": ["left top"],
+      "additional_backgrounds_tiling": ["no-repeat"],
+      "additional_backgrounds_size": ["100% 120px"],
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#000000",
+      "frame_inactive": "#000000",
+      "tab_background_text": "#b2d9ff",
+      "tab_selected": "#160204",
+      "tab_text": "#ffe8c2",
+      "tab_line": "#aaff99",
+      "tab_loading": "#aaff99",
+      "toolbar": "#161a21",
+      "toolbar_text": "#cea686",
+      "bookmark_text": "#cea686",
+      "icons": "#ffb838",
+      "icons_attention": "#ff5f07",
+      "button_background_hover": "#292d37",
+      "button_background_active": "#252261",
+      "toolbar_field": "#010a01",
+      "toolbar_field_text": "#a9ff76",
+      "toolbar_field_border": "#23874f",
+      "toolbar_field_focus": "#000000",
+      "toolbar_field_text_focus": "#fff9c4",
+      "toolbar_field_border_focus": "#a3a5f5",
+      "toolbar_field_highlight": "#252261",
+      "toolbar_field_highlight_text": "#fafcff",
+      "toolbar_top_separator": "#161a21",
+      "toolbar_bottom_separator": "#161a21",
+      "toolbar_vertical_separator": "#6e7380",
+      "popup": "#000000",
+      "popup_text": "#fff9c4",
+      "popup_border": "#a3a5f5",
+      "popup_highlight": "#252261",
+      "popup_highlight_text": "#fafcff",
+      "sidebar": "#160204",
+      "sidebar_text": "#ffe8c2",
+      "sidebar_border": "#aaff99",
+      "sidebar_highlight": "#29181a",
+      "sidebar_highlight_text": "#fafcff",
+      "ntp_background": "#000000",
+      "ntp_card_background": "#161a21",
+      "ntp_text": "#e8f4fc"
+    }
+  }
+}
