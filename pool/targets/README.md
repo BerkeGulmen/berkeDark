@@ -123,15 +123,15 @@ berkeDark brings its remedies where a tool's own theme cannot reach.
 |---|---|
 | The editor theme | Install **berkeDark** from the Extensions sidebar of VS Code |
 | The browser theme | In Chrome and Edge, add **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg). In Firefox, add the theme **berkeDark** from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark-theme/) |
-| The look for AI chats and GitHub | In Microsoft Edge, add **berkeDark** from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj). In Firefox, add the extension **berkeDark** from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark/). In Chrome, load the `web` folder (see [AI chats and GitHub](#ai-chats-and-github)) |
-| The terminal and the AI tools, on Linux | Run `./berkedark install` in this folder |
+| The look for AI chats and GitHub | In Microsoft Edge, add **berkeDark** from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj). In Firefox, add the extension **berkeDark** from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark/). In Chrome, add the extension **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/mgolanllhgkjpbpoolgfihoigcdggbcd) |
+| The terminal and the AI tools, on Linux | Run `python3 berkedark install` in this folder |
 
 ```sh
-./berkedark install                 # everything: terminal (foot and the colour interpreter), claude, qwen, codex, grok, ohmyzsh
-./berkedark install qwen codex      # only these
-./berkedark install --dry-run       # say what would change, change nothing
-./berkedark status                  # what is installed, file by file
-./berkedark uninstall               # put every file back as it was
+python3 berkedark install                 # everything: terminal (foot and the colour interpreter), claude, qwen, codex, grok, ohmyzsh
+python3 berkedark install qwen codex      # only these
+python3 berkedark install --dry-run       # say what would change, change nothing
+python3 berkedark status                  # what is installed, file by file
+python3 berkedark uninstall               # put every file back as it was
 ```
 
 The installer needs Python 3.11 or later. The terminal part also needs clang and runs on Linux only.
@@ -215,7 +215,9 @@ This part makes the web chats of claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSee
 
 **In Firefox**, open [the extension berkeDark in Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark/) and click **Add to Firefox**.
 
-**In Chrome**, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `web` folder.
+**In Chrome**, open [the extension berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/mgolanllhgkjpbpoolgfihoigcdggbcd) and click **Add to Chrome**. The theme is a separate item there, so this link is the way to the extension.
+
+To load it from this repository instead, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `web` folder.
 
 It needs Chrome or Edge 125 or later, another browser built on Chromium, or Firefox 144 or later on a computer, and brings its own font.
 
@@ -253,7 +255,7 @@ berkeDark vim notes     # any one program
 berkeDark --filter      # standard input to standard output
 ```
 
-`./berkedark install terminal` does the same and also starts your shell inside the interpreter in every new foot window; without the interpreter the shell simply starts plainly. In another terminal, start programs as `berkeDark PROGRAM`, or start your shell with `berkeDark`.
+`python3 berkedark install terminal` does the same and also starts your shell inside the interpreter in every new foot window; without the interpreter the shell simply starts plainly. In another terminal, start programs as `berkeDark PROGRAM`, or start your shell with `berkeDark`.
 
 For the prompt alone: copy `terminal/oh-my-zsh/berkeDark.zsh-theme` to `~/.oh-my-zsh/custom/themes/` and set `ZSH_THEME="berkeDark"` in `~/.zshrc`.
 
@@ -271,11 +273,11 @@ Each tool takes from berkeDark what it can show through its own theme. What it c
 | **Qwen Code** | A theme file | A readable cursor and selection; numbers and dates; your words in italic, in turquoise and spring green |
 | **Antigravity CLI** | Nothing to set | Your words in italic |
 
-`./berkedark install` sets up Claude Code, Qwen Code, Codex and Grok. The Antigravity CLI needs only the interpreter around it: start it from a berkeDark terminal window, or as `berkeDark agy` where a launcher or tmux starts it for you.
+`python3 berkedark install` sets up Claude Code, Qwen Code, Codex and Grok. The Antigravity CLI needs only the interpreter around it: start it from a berkeDark terminal window, or as `berkeDark agy` where a launcher or tmux starts it for you.
 
 Where to read more: `terminal/README.md` for Claude Code and the interpreter, `cli/README.md` for Qwen Code, Codex and Grok (where each file goes by hand, and what each tool can and cannot show).
 
-Qwen Code has one more remedy that is never part of `install`, because it changes Qwen Code's own files: `./berkedark qwen-diff-patch` makes its ```diff blocks readable with a custom theme (see `cli/README.md`).
+Qwen Code has one more remedy that is never part of `install`, because it changes Qwen Code's own files: `python3 berkedark qwen-diff-patch` makes its ```diff blocks readable with a custom theme (see `cli/README.md`).
 
 ### How your words are recognised, and the limits
 
@@ -290,7 +292,7 @@ The interpreter recognises what each tool draws; it does not change the tool. A 
 ## Your own colours
 
 ```sh
-./berkedark settings                # creates ~/.config/berkeDark/berkeDark.toml with commented examples
+python3 berkedark settings                # creates ~/.config/berkeDark/berkeDark.toml with commented examples
 ```
 
 In that file you can change a colour of berkeDark's palette, or the colour of one class (what a colour is used for, from `pool/pool.json`):
@@ -304,7 +306,7 @@ cream = "#fff0d6"                              # the text colour, everywhere
 "chat.user.input.text" = { fg = "#00ff00" }    # what you type in Claude Code
 ```
 
-`./berkedark install` then writes every berkeDark file from the pool with your changes and installs them. Remove a line to go back to berkeDark's own colour.
+`python3 berkedark install` then writes every berkeDark file from the pool with your changes and installs them. Remove a line to go back to berkeDark's own colour.
 
 ## What the installer guarantees
 
