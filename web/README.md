@@ -94,6 +94,7 @@ The tests need Node 22 or later, OpenSSL and Chromium. They start a Chromium of 
 
 The same three programs run in Firefox. `web/tests/firefox.mjs` stands between them and a Firefox of its own, into which it loads the package exactly as Firefox gets it; it needs Python 3.9 or later. Put this in front of any of the three:
 
+    chmod +x web/tests/firefox.mjs
     FIREFOX=/path/to/firefox CHROMIUM=web/tests/firefox.mjs node web/tests/run_tests.mjs
 
 `package.py` writes three packages into the current folder, or into the one you name: the extension for the Chrome Web Store and Microsoft Edge Add-ons (`berkeDark-web-2.1.0.zip` in this folder is that package), the extension for Firefox Add-ons, and the theme for Firefox's own window from the folder `firefox`. `package.py --source FILE.zip` packs the source the way Mozilla's reviewers ask for it, with `web/store/BUILD.md` at the top.
