@@ -168,7 +168,8 @@ async function end(code) {
   rmSync(ROOM, { recursive: true, force: true });
   process.exit(code);
 }
-setTimeout(() => { console.log('FAILED  the tests did not end within a minute'); end(1); }, 60000).unref();
+const MINUTES = process.env.FIREFOX ? 2 : 1;
+setTimeout(() => { console.log(`FAILED  the tests did not end within ${MINUTES} min`); end(1); }, MINUTES * 60000).unref();
 process.on('uncaughtException', error => { console.log('FAILED  ' + error.message); end(1); });
 
 const portFile = join(ROOM, 'profile/DevToolsActivePort');
@@ -244,7 +245,7 @@ const html = await dark.run('document.documentElement.outerHTML');
 const look = async tab => [await tab.run(style, 'body', 'backgroundColor'), await tab.run(style, '#first', 'color'), await tab.run(style, '#sent', 'color'), await tab.run(style, '#sent', 'fontStyle'), await tab.run(style, '#input', 'color')];
 const LOOK = ['rgb(7, 15, 31)', 'rgb(255, 232, 194)', 'rgb(111, 220, 240)', 'italic', 'rgb(63, 255, 127)'];
 same('the look on claude.ai', await look(dark), LOOK);
-same('the type comes from the package', await dark.run(async () => { await document.fonts.ready; return [getComputedStyle(document.querySelector('#first')).fontFamily.split(',')[0], [...document.fonts].filter(face => face.family.includes('berkeDark') && face.status === 'loaded').length > 0]; }), ['"berkeDark Mono"', true]);
+same('the type comes from the package', await dark.run(async () => { await document.fonts.ready; return [getComputedStyle(document.querySelector('#first')).fontFamily.split(',')[0].replaceAll('"', ''), [...document.fonts].filter(face => face.family.includes('berkeDark') && face.status === 'loaded').length > 0]; }), ['berkeDark Mono', true]);
 const box = `(name => { const { left, right, top } = document.getElementById(name).getBoundingClientRect(); return { left, right, top }; })`;
 const input = () => dark.run(`(() => { const plus = ${box}('plus'), voice = ${box}('voice'), field = document.getElementById('field');
   const end = field.getBoundingClientRect().right - parseFloat(getComputedStyle(field).paddingRight);
@@ -253,7 +254,9 @@ same('the plus sign stands before the other buttons, and words end before it', a
 await dark.run(() => { document.getElementById('body').dataset.stacked = ''; });
 same('with several lines the site\'s own order stays', await dark.run(`${box}('plus').left < 400`), true);
 await dark.run(() => { delete document.getElementById('body').dataset.stacked; });
-same('in an empty input the hint begins behind the block of the cursor', [await dark.run(style, '#empty', 'textIndent', '::before'), await dark.run(style, '#hint', 'textIndent'), await dark.run(style, '#note', 'textIndent', '::placeholder'), await dark.run(style, '#note', 'textIndent')].map(indent => parseFloat(indent) > 5), [true, true, true, false]);
+/* What not every browser knows: the cursor as a block, and lines that end between Japanese words. */
+const [hasBlock, hasPhrases] = await dark.run(() => [CSS.supports('caret-shape', 'block'), CSS.supports('word-break', 'auto-phrase')]);
+same('in an empty input the hint begins behind the block of the cursor', [await dark.run(style, '#empty', 'textIndent', '::before'), await dark.run(style, '#hint', 'textIndent'), await dark.run(style, '#note', 'textIndent', '::placeholder'), await dark.run(style, '#note', 'textIndent')].map(indent => parseFloat(indent) > 5), [hasBlock, hasBlock, hasBlock, false]);
 same('the star moves without drawing the page anew', await dark.run(() => { const moves = document.getElementById('star').getAnimations({ subtree: true });
   return [moves.length, moves.every(move => move.effect.getKeyframes().every(frame => 'transform' in frame && !('content' in frame)))]; }), [1, true]);
 same('and it does not lengthen the conversation', await dark.run(async () => {
@@ -300,7 +303,7 @@ const isNamed = (tab, language, selector) => tab.run((language, selector) => {
   root.lang = language;
   const { fontFamily } = getComputedStyle(document.querySelector(selector));
   root.lang = before;
-  return /^"berkeDark Mono",.* "BIZ UDGothic",.* monospace$/.test(fontFamily);
+  return /^berkeDark Mono,.* BIZ UDGothic,.* monospace$/.test(fontFamily.replaceAll('"', ''));
 }, language, selector);
 same('Japanese pages name Japanese fonts, others do not', [await isNamed(dark, 'ja-JP', '#first'), await isNamed(dark, 'zh-CN', '#first'), await isNamed(dark, 'en', '#first')], [true, false, false]);
 same('so does the page with the question', [await isNamed(question, 'ja', 'h2'), await isNamed(question, 'ru', 'h2')], [true, false]);
@@ -325,7 +328,7 @@ for (const code of ['ja', 'ru', 'tr', 'en']) for (const [width, height] of [[pop
 }
 await question.send('Emulation.clearDeviceMetricsOverride');
 await question.run(html => { document.querySelector('.sample').innerHTML = html; }, sample);
-same('both answers are seen without scrolling, and Japanese lines end between words', answers, ['ja auto-phrase true true', 'ja auto-phrase true true', ...['ru', 'ru', 'tr', 'tr', 'en', 'en'].map(code => code + ' normal true true')]);
+same('both answers are seen without scrolling, and Japanese lines end between words', answers, [...['ja', 'ja'].map(code => `${code} ${hasPhrases ? 'auto-phrase' : 'normal'} true true`), ...['ru', 'ru', 'tr', 'tr', 'en', 'en'].map(code => code + ' normal true true')]);
 const synthesis = (language, font = {}) => dark.run((language, font) => {
   const root = document.documentElement, before = root.lang;
   root.lang = language; Object.assign(root.dataset, font);
@@ -566,6 +569,29 @@ same('another website is not touched', [await other.run(style, 'body', 'backgrou
 same('both languages have the same texts', Object.keys(texts.tr), Object.keys(texts.en));
 same('Japanese and Russian have them too, each under its own name', ['ja', 'ru'].map(code => [texts[code].language.message, Object.keys(texts[code])]), ['ja', 'ru'].map(code => [code, Object.keys(texts.en)]));
 same('the question page shows its texts', await question.run(() => [...document.querySelectorAll('[data-text]')].filter(element => !element.textContent).length), 0);
+
+/* A mark is of use only when the browser paints it: also on elements inside of others, and in the closed boxes in which claude.ai shows some code. */
+const canvas = await open('https://claude.ai/chat/4');
+await canvas.run(() => {
+  const box = Object.assign(document.createElement('diffs-container'), { id: 'closed' });
+  box.attachShadow({ mode: 'open' }).innerHTML = '<style>[data-line] { display: block; font: 15px monospace; }</style><pre><code><span data-line><span style="color: #cc7bf4">import</span> sea</span></code></pre>';
+  document.querySelector('#reply').append(box);
+  for (const message of document.querySelectorAll('[data-cds="UserMessage"]')) message.style.display = 'none';   // it covers the row
+});
+await sleep(700);
+for (const [where, selector, kind, colour] of [['a number', '#cell', 'bd-prose-number', 'rgb(255, 0, 255)'], ['a row of a tool', '#row', 'bd-count', 'color(srgb 0.728627 0.745882 0.776471)'], ['code in a closed box', '#closed', 'bd-code-keyword', BLUE]]) {
+  const { is, clip } = await canvas.run((selector, kind) => {
+    const [mark] = [...CSS.highlights.get(kind) ?? []].filter(({ startContainer }) => (startContainer.getRootNode().host ?? startContainer.parentElement).closest(selector));
+    if (!mark) return { is: 'no mark' };
+    const words = document.createRange();
+    words.setStart(mark.startContainer, mark.startOffset); words.setEnd(mark.endContainer, mark.endOffset);
+    const { x, y, width, height } = words.getBoundingClientRect();
+    return { is: getComputedStyle(mark.startContainer.parentElement, `::highlight(${kind})`).color, clip: { x, y, width, height, scale: 1 } };
+  }, selector, kind);
+  const shot = async () => (await canvas.send('Page.captureScreenshot', { format: 'png', clip })).result.data, marked = await shot();
+  await canvas.run(kind => { CSS.highlights.delete(kind); }, kind);
+  same(`the browser paints the marks: ${where}`, [is, await shot() !== marked], [colour, true]);
+}
 
 const list = await open('chrome://extensions/');
 const own = await list.run(() => new Promise(done => chrome.developerPrivate.getExtensionsInfo({ includeDisabled: true }, all => done(all.map(({ name, state, manifestErrors, runtimeErrors, permissions }) => [name, state, manifestErrors.length, runtimeErrors.length, permissions.simplePermissions.length, permissions.runtimeHostPermissions.hosts.map(host => host.host).join()])))));

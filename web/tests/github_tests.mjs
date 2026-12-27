@@ -120,7 +120,8 @@ async function end(code) {
   rmSync(ROOM, { recursive: true, force: true });
   process.exit(code);
 }
-setTimeout(() => { console.log('FAILED  the tests did not end within a minute'); end(1); }, 60000).unref();
+const MINUTES = process.env.FIREFOX ? 2 : 1;
+setTimeout(() => { console.log(`FAILED  the tests did not end within ${MINUTES} min`); end(1); }, MINUTES * 60000).unref();
 process.on('uncaughtException', error => { console.log('FAILED  ' + error.message); end(1); });
 
 const portFile = join(ROOM, 'profile/DevToolsActivePort');
@@ -163,8 +164,9 @@ async function open(address) {
       if (method === 'Tracing.tracingComplete') done();
     }));
     await run('document.body.offsetHeight');
-    await send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['devtools.timeline'], excludedCategories: ['*'] } });
+    const { error } = await send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['devtools.timeline'], excludedCategories: ['*'] } });
     await run(`(${work})(); document.body.offsetHeight`);
+    if (error) return null;   // only Chromium tells
     await send('Tracing.end');
     await ended;
     return count;
@@ -217,7 +219,8 @@ const veil = await github.run(style, '#added-chosen', GROUND, '::after');
 same('a chosen line in a list of changes has a veil over its green, the same in both kinds of list', [veil !== colour('nothing'), await github.run(style, '#added-new-chosen', GROUND, '::after')], [true, veil]);
 same('a link in a text has a line below, a picture that is one has none', [await github.run(style, '#text-link', 'textDecorationLine'), await github.run(style, '#badge', 'textDecorationLine')], ['underline', 'none']);
 same('corners are square, only people are round', await github.run(() => ['open', 'label', 'counter', 'topic', 'button', 'face'].map(id => getComputedStyle(document.getElementById(id)).borderTopLeftRadius)), ['2px', '2px', '2px', '2px', '2px', '50%']);
-same('the cursor is a block everywhere, and the hint of an empty field begins behind it', await github.run(() => [...['#input', '#edited', '#empty'].map(name => getComputedStyle(document.querySelector(name)).caretShape), getComputedStyle(document.querySelector('#empty'), '::placeholder').textIndent !== '0px']), ['block', 'block', 'block', true]);
+const hasBlock = await github.run(() => CSS.supports('caret-shape', 'block'));   // not every browser knows it
+same('the cursor is a block everywhere, and the hint of an empty field begins behind it', await github.run(() => [...['#input', '#edited', '#empty'].map(name => getComputedStyle(document.querySelector(name)).caretShape ?? null), getComputedStyle(document.querySelector('#empty'), '::placeholder').textIndent !== '0px']), [...Array(3).fill(hasBlock ? 'block' : null), hasBlock]);
 same('the bar at the side and what the browser draws itself belong to a dark page', await github.run(() => { const page = getComputedStyle(document.documentElement); return [page.scrollbarColor.endsWith(' rgba(0, 0, 0, 0)'), page.colorScheme, ...['box', 'choice'].map(id => getComputedStyle(document.getElementById(id)).colorScheme)]; }), [true, 'dark', 'dark', 'dark']);
 
 /* Every word can be read: at least 4.5 to 1 against what lies behind it. A thing that cannot be used is the exception. */
@@ -235,8 +238,8 @@ same('every word can be read, and only buttons, states, counters and busy days a
 
 /* the type */
 same('the type comes from the package, also under GitHub\'s policy', await github.run(async () => { await document.fonts.ready;
-  return [...['#words', '#pl-k', '#button', '#input', '#lost'].map(name => getComputedStyle(document.querySelector(name)).fontFamily.split(',')[0]), [...new Set([...document.fonts].filter(face => face.status === 'loaded').map(face => face.family.replaceAll('"', '')))].sort()]; }),
-  ['"berkeDark Mono Interface"', '"berkeDark Mono"', '"berkeDark Mono Interface"', '"berkeDark Mono Interface"', '"berkeDark Mono Interface"', ['berkeDark Mono', 'berkeDark Mono Interface']]);
+  return [...['#words', '#pl-k', '#button', '#input', '#lost'].map(name => getComputedStyle(document.querySelector(name)).fontFamily.split(',')[0].replaceAll('"', '')), [...new Set([...document.fonts].filter(face => face.status === 'loaded').map(face => face.family.replaceAll('"', '')))].sort()]; }),
+  ['berkeDark Mono Interface', 'berkeDark Mono', 'berkeDark Mono Interface', 'berkeDark Mono Interface', 'berkeDark Mono Interface', ['berkeDark Mono', 'berkeDark Mono Interface']]);
 same('words are set in nine tenths of the size of code', await github.run(() => { const [words, code] = ['Interface', ''].map(kind => { const line = Object.assign(document.createElement('span'), { textContent: 'a line of words' });
   line.style.cssText = `position: absolute; font: 100px "berkeDark Mono${kind && ' ' + kind}"`; document.body.append(line); const { width } = line.getBoundingClientRect(); line.remove(); return width; }); return Math.round(words / code * 100); }), 90);
 
@@ -286,7 +289,10 @@ await github.media();
    page hears of the end of the contrast setting with its next picture; only then the count begins.) */
 await github.run(() => new Promise(done => requestAnimationFrame(() => setTimeout(done))));
 for (const [what, work] of Object.entries({ 'a new element': () => { document.body.append(document.createElement('div')); }, 'a new field': () => { document.body.lastChild.append(document.createElement('input')); }, 'its end': () => { document.body.lastChild.remove(); } }))
-  same(`${what} costs little`, await github.looked(work) < 20, true);
+{
+  const looked = await github.looked(work);
+  if (looked === null) console.log(`not tested: whether ${what} costs little (this browser does not tell)`); else same(`${what} costs little`, looked < 20, true);
+}
 
 /* where it has to keep out */
 const plain = await look(other);
@@ -313,7 +319,7 @@ same('each variable that GitHub\'s themes set has a value here', [known.length >
 const manifest = JSON.parse(read(PACKAGE, 'manifest.json'));
 same('GitHub gets a stylesheet and no script', manifest.content_scripts.filter(entry => entry.matches.join().includes('github.com')), [{ matches: ['https://github.com/*', 'https://gist.github.com/*'], css: ['github.css'], run_at: 'document_start' }]);
 const claude = await open('https://claude.ai/');
-same('no script runs beside a page of GitHub, one runs beside claude.ai', [github.worlds, gist.worlds, claude.worlds], [[], [], ['berkeDark']]);
+if (hasBlock) same('no script runs beside a page of GitHub, one runs beside claude.ai', [github.worlds, gist.worlds, claude.worlds], [[], [], ['berkeDark']]);   // only Chromium tells
 const list = await open('chrome://extensions/');
 same('the browser takes the package without a complaint', await list.run(() => new Promise(done => chrome.developerPrivate.getExtensionsInfo({ includeDisabled: true }, all => done(all.map(({ name, state, manifestErrors, runtimeErrors, permissions }) => [name, state, manifestErrors.length, runtimeErrors.length, permissions.runtimeHostPermissions.hosts.map(host => host.host).sort().join(' ')]))))),
   [['berkeDark', 'ENABLED', 0, 0, 'https://chat.deepseek.com/* https://chat.qwen.ai/* https://chatgpt.com/* https://claude.ai/* https://gemini.google.com/* https://gist.github.com/* https://github.com/* https://grok.com/* https://www.kimi.ai/* https://www.kimi.com/*']]);
