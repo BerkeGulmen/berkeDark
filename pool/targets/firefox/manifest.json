@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "version": "2.1.1",
+  "name": "berkeDark",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "homepage_url": "https://github.com/BerkeGulmen/berkeDark",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{6e978a5b-2557-473d-8fb5-03f3707259ed}",
+      "strict_min_version": "144.0"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "theme": {
+    "images": {
+      "additional_backgrounds": ["images/header.svg"]
+    },
+    "properties": {
+      "additional_backgrounds_alignment": ["left top"],
+      "additional_backgrounds_tiling": ["no-repeat"],
+      "additional_backgrounds_size": ["100% 120px"],
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "@{kept:firefox:frame}",
+      "frame_inactive": "@{kept:firefox:frame_inactive}",
+      "tab_background_text": "@{kept:firefox:tab_background_text}",
+      "tab_selected": "@{kept:firefox:tab_selected}",
+      "tab_text": "@{kept:firefox:tab_text}",
+      "tab_line": "@{kept:firefox:tab_line}",
+      "tab_loading": "@{kept:firefox:tab_loading}",
+      "toolbar": "@{kept:firefox:toolbar}",
+      "toolbar_text": "@{kept:firefox:toolbar_text}",
+      "bookmark_text": "@{kept:firefox:bookmark_text}",
+      "icons": "@{kept:firefox:icons}",
+      "icons_attention": "@{kept:firefox:icons_attention}",
+      "button_background_hover": "@{kept:firefox:button_background_hover}",
+      "button_background_active": "@{kept:firefox:button_background_active}",
+      "toolbar_field": "@{kept:firefox:toolbar_field}",
+      "toolbar_field_text": "@{kept:firefox:toolbar_field_text}",
+      "toolbar_field_border": "@{kept:firefox:toolbar_field_border}",
+      "toolbar_field_focus": "@{kept:firefox:toolbar_field_focus}",
+      "toolbar_field_text_focus": "@{kept:firefox:toolbar_field_text_focus}",
+      "toolbar_field_border_focus": "@{kept:firefox:toolbar_field_border_focus}",
+      "toolbar_field_highlight": "@{kept:firefox:toolbar_field_highlight}",
+      "toolbar_field_highlight_text": "@{kept:firefox:toolbar_field_highlight_text}",
+      "toolbar_top_separator": "@{kept:firefox:toolbar_top_separator}",
+      "toolbar_bottom_separator": "@{kept:firefox:toolbar_bottom_separator}",
+      "toolbar_vertical_separator": "@{kept:firefox:toolbar_vertical_separator}",
+      "popup": "@{kept:firefox:popup}",
+      "popup_text": "@{kept:firefox:popup_text}",
+      "popup_border": "@{kept:firefox:popup_border}",
+      "popup_highlight": "@{kept:firefox:popup_highlight}",
+      "popup_highlight_text": "@{kept:firefox:popup_highlight_text}",
+      "sidebar": "@{kept:firefox:sidebar}",
+      "sidebar_text": "@{kept:firefox:sidebar_text}",
+      "sidebar_border": "@{kept:firefox:sidebar_border}",
+      "sidebar_highlight": "@{kept:firefox:sidebar_highlight}",
+      "sidebar_highlight_text": "@{kept:firefox:sidebar_highlight_text}",
+      "ntp_background": "@{kept:firefox:ntp_background}",
+      "ntp_card_background": "@{kept:firefox:ntp_card_background}",
+      "ntp_text": "@{kept:firefox:ntp_text}"
+    }
+  }
+}
