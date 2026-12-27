@@ -7,7 +7,7 @@ Most themes stop at the editor. berkeDark carries the same colours, with the sam
 | Where | What you get |
 |---|---|
 | **VS Code** | A full colour theme: editor, syntax, semantic tokens, sidebar, tabs and the integrated terminal |
-| **Web browser** | A Chrome theme: deep blue frame, turquoise tabs and icons, amber bookmarks |
+| **Web browser** | A theme for Chrome: deep blue frame, turquoise tabs and icons, amber bookmarks. A theme for Firefox: a thin five-colour line above the tabs, and different colours for the different parts of the window |
 | **AI chats and GitHub** | claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi with the look of berkeDark's terminal: one navy background, one monospaced font, your words in turquoise italic on the wine-red band, replies and code in berkeDark's colours; GitHub in the same colours |
 | **Terminal** | A colour interpreter, a palette for foot and an oh-my-zsh prompt: italic, strikethrough, headings, numbers and dates each get their own colour, in any program |
 | **AI tools** | Claude Code, Codex, Grok, Qwen Code and the Antigravity CLI in the same colours: replies, code, diffs, command lines, and your own words set apart from the answers |
@@ -122,16 +122,16 @@ berkeDark brings its remedies where a tool's own theme cannot reach.
 | You want | Do this |
 |---|---|
 | The editor theme | Install **berkeDark** from the Extensions sidebar of VS Code |
-| The browser theme | Add **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) |
-| The look for AI chats and GitHub | In Microsoft Edge, add **berkeDark** from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj). In Chrome, load the `web` folder (see [AI chats and GitHub](#ai-chats-and-github)) |
-| The terminal and the AI tools, on Linux | Run `./berkedark install` in this folder |
+| The browser theme | In Chrome and Edge, add **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg). In Firefox, add the theme **berkeDark** from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark-theme/) |
+| The look for AI chats and GitHub | In Microsoft Edge, add **berkeDark** from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj). In Firefox, add the extension **berkeDark** from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark/). In Chrome, add the extension **berkeDark** from the [Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/mgolanllhgkjpbpoolgfihoigcdggbcd) |
+| The terminal and the AI tools, on Linux | Run `python3 berkedark install` in this folder |
 
 ```sh
-./berkedark install                 # everything: terminal (foot and the colour interpreter), claude, qwen, codex, grok, ohmyzsh
-./berkedark install qwen codex      # only these
-./berkedark install --dry-run       # say what would change, change nothing
-./berkedark status                  # what is installed, file by file
-./berkedark uninstall               # put every file back as it was
+python3 berkedark install                 # everything: terminal (foot and the colour interpreter), claude, qwen, codex, grok, ohmyzsh
+python3 berkedark install qwen codex      # only these
+python3 berkedark install --dry-run       # say what would change, change nothing
+python3 berkedark status                  # what is installed, file by file
+python3 berkedark uninstall               # put every file back as it was
 ```
 
 The installer needs Python 3.11 or later. The terminal part also needs clang and runs on Linux only.
@@ -174,6 +174,10 @@ The two cursor settings change only the cursor of VS Code's editor. A terminal's
 
 ## Web browser
 
+A theme colours the browser's own window. There are two, because Firefox lets a theme colour far more than Chrome does.
+
+### Chrome and Edge
+
 A theme for Chrome and the browsers built on it: a deep blue frame and toolbar, turquoise tab titles and icons, amber bookmarks.
 
 Open [berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/chjlpodfnjmabnolmdnccglbigjdejkg) and click **Add to Chrome**.
@@ -181,6 +185,14 @@ Open [berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detai
 In Microsoft Edge, open that same page and add the theme from there; when Edge asks about extensions from other stores, choose **Allow**. Microsoft's own store does not accept such themes: the berkeDark you find there is the part for [AI chats and GitHub](#ai-chats-and-github).
 
 To load it from this repository instead, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `browser` folder.
+
+### Firefox
+
+In Firefox the parts of the window have different colours: a thin line in five colours along the top edge, a wine-red active tab and sidebar, a dark grey toolbar with amber icons, a dark forest-green address bar, and black menus outlined in lavender.
+
+![berkeDark in Firefox](./web/pictures/firefox-theme.png)
+
+Open [the theme berkeDark in Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark-theme/) and click **Install Theme**. It needs Firefox 144 or later on a computer. The folder is `firefox`.
 
 ## AI chats and GitHub
 
@@ -201,9 +213,13 @@ This part makes the web chats of claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSee
 
 **In Microsoft Edge**, open [berkeDark in Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj), click **Get** and then **Add extension**.
 
-**In Chrome**, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `web` folder.
+**In Firefox**, open [the extension berkeDark in Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark/) and click **Add to Firefox**.
 
-It needs Chrome or Edge 125 or later, or another browser built on Chromium, and brings its own font.
+**In Chrome**, open [the extension berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/mgolanllhgkjpbpoolgfihoigcdggbcd) and click **Add to Chrome**. The theme is a separate item there, so this link is the way to the extension.
+
+To load it from this repository instead, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `web` folder.
+
+It needs Chrome or Edge 125 or later, another browser built on Chromium, or Firefox 144 or later on a computer, and brings its own font.
 
 `web/README.md` says exactly what is read, how the parts work and where the limits are; `web/PRIVACY.md` is the privacy statement. berkeDark is an independent project, not made, endorsed or supported by the companies behind these sites.
 
@@ -239,7 +255,7 @@ berkeDark vim notes     # any one program
 berkeDark --filter      # standard input to standard output
 ```
 
-`./berkedark install terminal` does the same and also starts your shell inside the interpreter in every new foot window; without the interpreter the shell simply starts plainly. In another terminal, start programs as `berkeDark PROGRAM`, or start your shell with `berkeDark`.
+`python3 berkedark install terminal` does the same and also starts your shell inside the interpreter in every new foot window; without the interpreter the shell simply starts plainly. In another terminal, start programs as `berkeDark PROGRAM`, or start your shell with `berkeDark`.
 
 For the prompt alone: copy `terminal/oh-my-zsh/berkeDark.zsh-theme` to `~/.oh-my-zsh/custom/themes/` and set `ZSH_THEME="berkeDark"` in `~/.zshrc`.
 
@@ -257,11 +273,11 @@ Each tool takes from berkeDark what it can show through its own theme. What it c
 | **Qwen Code** | A theme file | A readable cursor and selection; numbers and dates; your words in italic, in turquoise and spring green |
 | **Antigravity CLI** | Nothing to set | Your words in italic |
 
-`./berkedark install` sets up Claude Code, Qwen Code, Codex and Grok. The Antigravity CLI needs only the interpreter around it: start it from a berkeDark terminal window, or as `berkeDark agy` where a launcher or tmux starts it for you.
+`python3 berkedark install` sets up Claude Code, Qwen Code, Codex and Grok. The Antigravity CLI needs only the interpreter around it: start it from a berkeDark terminal window, or as `berkeDark agy` where a launcher or tmux starts it for you.
 
 Where to read more: `terminal/README.md` for Claude Code and the interpreter, `cli/README.md` for Qwen Code, Codex and Grok (where each file goes by hand, and what each tool can and cannot show).
 
-Qwen Code has one more remedy that is never part of `install`, because it changes Qwen Code's own files: `./berkedark qwen-diff-patch` makes its ```diff blocks readable with a custom theme (see `cli/README.md`).
+Qwen Code has one more remedy that is never part of `install`, because it changes Qwen Code's own files: `python3 berkedark qwen-diff-patch` makes its ```diff blocks readable with a custom theme (see `cli/README.md`).
 
 ### How your words are recognised, and the limits
 
@@ -276,7 +292,7 @@ The interpreter recognises what each tool draws; it does not change the tool. A 
 ## Your own colours
 
 ```sh
-./berkedark settings                # creates ~/.config/berkeDark/berkeDark.toml with commented examples
+python3 berkedark settings                # creates ~/.config/berkeDark/berkeDark.toml with commented examples
 ```
 
 In that file you can change a colour of berkeDark's palette, or the colour of one class (what a colour is used for, from `pool/pool.json`):
@@ -290,7 +306,7 @@ cream = "#fff0d6"                              # the text colour, everywhere
 "chat.user.input.text" = { fg = "#00ff00" }    # what you type in Claude Code
 ```
 
-`./berkedark install` then writes every berkeDark file from the pool with your changes and installs them. Remove a line to go back to berkeDark's own colour.
+`python3 berkedark install` then writes every berkeDark file from the pool with your changes and installs them. Remove a line to go back to berkeDark's own colour.
 
 ## What the installer guarantees
 
@@ -317,8 +333,9 @@ cream = "#fff0d6"                              # the text colour, everywhere
 | ChatGPT and Gemini | The same browser. Without an account: start pages, menus and shared chats. Signed in: the start pages |
 | Grok, Qwen, DeepSeek and Kimi | The same browser, without an account: start pages, menus and shared chats |
 | GitHub | The same browser. Without an account: the pages of public repositories, code, changes, issues, people and search, in all of GitHub's own themes. Signed in: the pages, forms and settings of a repository of our own |
+| Firefox | Firefox 162 on Linux, without an account. The theme: tabs at the top and at the side, menus, sidebar, private window. The extension: one shared chat each on claude.ai, ChatGPT, Gemini, Grok, Qwen and Kimi, and pages of this repository; DeepSeek only on a test page |
 
-Not tested: other distributions and other terminals. The terminal part does not support macOS or Windows; the VS Code theme and the browser theme work wherever VS Code and Chrome do. Qwen Code's OpenTUI interface (under Bun) has not been measured for the italic.
+Not tested: other distributions, other terminals, and Firefox on Windows and macOS. For Firefox on Android berkeDark is not offered. The terminal part does not support macOS or Windows; the VS Code theme works wherever VS Code does, and the browser themes wherever Chrome and Firefox run on a computer. Qwen Code's OpenTUI interface (under Bun) has not been measured for the italic.
 
 The interpreter has its own tests, run against every change: `python3 terminal/tests/run_tests.py`.
 

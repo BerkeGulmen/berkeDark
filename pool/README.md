@@ -14,7 +14,7 @@ source: every file of berkeDark that carries a colour is written from this pool.
     python3 pool/tools/generate.py where sky    lists the places that use a colour or a class
 
 `targets/` holds one template for each target, at the target's own path: the VS Code theme, the browser
-theme, and for the terminal the interpreter's colours, the foot palette, Claude Code's theme, the shell
+themes, and for the terminal the interpreter's colours, the foot palette, Claude Code's theme, the shell
 prompt and the palette sheet. A template is the target file with a reference in place of each colour
 (`@{prose.label}`, `@{bg:diff.added}`, `@{=sky}`, `@{kept:browser:frame}`, `@{mark:prose.task.open}`;
 the forms are in `generate.py`). To change a look, change the class or the colour in `pool.json` and
@@ -35,7 +35,7 @@ What is not generated: the words of the README files (they name colours in prose
   - `alt`: other values on record for the same class.
   - `claude-code`: how Claude Code could show the class.
   - `kept`: decisions of the published theme not yet sorted into classes (155 workbench colours,
-    the browser theme, two of Claude Code's). A value is a palette name, `name/alpha`, `role:CLASS`,
+    the browser themes, two of Claude Code's). A value is a palette name, `name/alpha`, `role:CLASS`,
     `bg:CLASS`, or a number where no name exists yet.
 - `tools/pool.py`: `check` (faults, classes drawn alike, low contrast), `resolve` (writes
   `build/pool.resolved.json`, every class as plain values), `open` (what awaits the author), `list`.

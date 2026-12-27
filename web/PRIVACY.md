@@ -2,7 +2,7 @@
 
 Version 2.1.0, 24 December 2026
 
-This statement is about the berkeDark extension in this folder, which gives claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek, Kimi and GitHub the look of berkeDark. What these sites themselves do with your messages is in their own statements. The berkeDark theme for the browser's frame holds colours only and handles no data.
+This statement is about the berkeDark extension in this folder, which gives claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek, Kimi and GitHub the look of berkeDark. What these sites themselves do with your messages is in their own statements. The berkeDark themes for the browser's own window, one for Chrome and one for Firefox, hold colours only and handle no data.
 
 **In short:** berkeDark sends nothing anywhere. In the seven chats it reads the replies, on claude.ai also the tools' status lines, only to colour words in them, and only after you have said yes. On GitHub it reads nothing.
 
@@ -36,11 +36,13 @@ There is no server, no analytics, no advertising, no account and no program code
 
 A page with one question opens after installation. Without a yes you get the look alone; it comes from stylesheets, which take no text from the page. You can change your answer at any time: click the berkeDark icon in the browser's toolbar.
 
-In version 2.0 this question was about claude.ai alone. After the update the browser switches berkeDark off until you accept the new sites; then the page with the question opens once more. Until you answer it, your earlier choice holds for claude.ai, and on the other six chats berkeDark reads nothing. Your new answer then holds for all seven.
+In version 2.0, for Chrome and Edge, this question was about claude.ai alone. After the update the browser switches berkeDark off until you accept the new sites; then the page with the question opens once more. Until you answer it, your earlier choice holds for claude.ai, and on the other six chats berkeDark reads nothing. Your new answer then holds for all seven.
 
 ## Limited use
 
 berkeDark's use of information follows the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including its Limited Use requirements. The text is used only for the colours described here. It is not transferred, not used for advertising, not used to determine creditworthiness or for lending purposes, and berkeDark shows it to nobody.
+
+In Firefox the package itself declares that berkeDark collects no data, because nothing leaves your computer; Firefox shows this before you add it. The package for Firefox is made from the same files, reads the same things and asks the same question.
 
 ## Changes and questions
 
@@ -48,5 +50,5 @@ If this statement changes, the new text will be here, with its date. A later ver
 
 | Version | Date | What changed |
 |---|---|---|
-| 2.1.0 | 24 December 2026 | Six more chats, with the same question asked again; GitHub, where nothing is read |
+| 2.1.0 | 24 December 2026 | Six more chats, with the same question asked again in Chrome and Edge; GitHub, where nothing is read; Firefox, with the same sites and the same question |
 | 2.0 | 23 December 2026 | First statement, for claude.ai |

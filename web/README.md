@@ -1,18 +1,22 @@
 # berkeDark on AI chats and GitHub
 
-An extension for Chrome, Microsoft Edge and other browsers built on Chromium. It makes the web chats of claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi look like Claude Code in a berkeDark terminal, and it gives GitHub the same colours and the same type. Stylesheets give the look; in the chats a small script finds the words that get a colour of their own.
+An extension for Chrome, Microsoft Edge, other browsers built on Chromium, and Firefox. It makes the web chats of claude.ai, ChatGPT, Gemini, Grok, Qwen, DeepSeek and Kimi look like Claude Code in a berkeDark terminal, and it gives GitHub the same colours and the same type. Stylesheets give the look; in the chats a small script finds the words that get a colour of their own.
 
 ## Install
 
 **In Microsoft Edge**, open [berkeDark in Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/berkedark/fhohhilggaknmgdpmkbofbolhjkahlaj), click **Get** and then **Add extension**.
 
-**In Chrome**, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose this folder.
+**In Firefox**, open [berkeDark in Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berkedark/) and click **Add to Firefox**.
 
-It needs Chrome or Edge 125 or later.
+**In Chrome**, open [berkeDark in the Chrome Web Store](https://chromewebstore.google.com/detail/berkedark/mgolanllhgkjpbpoolgfihoigcdggbcd) and click **Add to Chrome**. The store also has the berkeDark theme for the browser's frame; this link leads to the extension.
 
-A page with one question opens: whether numbers, dates, file paths and commands in the replies may have their own colours too. The look is there already. To change your answer later, click the berkeDark icon in the browser's toolbar. To uninstall berkeDark, remove it in `chrome://extensions` (in Edge, `edge://extensions`); its saved answer goes with it.
+To load it from this repository instead, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose this folder.
 
-**If you had version 2.0**, which knew only claude.ai: after the update the browser switches berkeDark off until you agree that it may work on the new sites too. Then the page with the question opens once more, because the answer now holds for all seven chats. Until you answer, claude.ai stays as you chose, and nothing is read on the other six. After any update, reload the chats that are open: until then the numbers and paths in them have no colour of their own.
+It needs Chrome or Edge 125 or later, or Firefox 144 or later on a computer.
+
+A page with one question opens: whether numbers, dates, file paths and commands in the replies may have their own colours too. The look is there already. To change your answer later, click the berkeDark icon in the browser's toolbar. To uninstall berkeDark, remove it in `chrome://extensions` (in Edge `edge://extensions`, in Firefox `about:addons`); its saved answer goes with it.
+
+**If you had version 2.0** (Chrome or Edge), which knew only claude.ai: after the update the browser switches berkeDark off until you agree that it may work on the new sites too. Then the page with the question opens once more, because the answer now holds for all seven chats. Until you answer, claude.ai stays as you chose, and nothing is read on the other six. After any update, reload the chats that are open: until then the numbers and paths in them have no colour of their own. In Firefox that is not needed.
 
 ## Where it works
 
@@ -65,6 +69,16 @@ Every colour comes from `pool/pool.json`, under the name of its class: `prose.nu
 
 The font is JetBrains Mono, cut down so that it travels with the extension and nothing has to be installed: 1,616 characters in four faces, without the icons of Nerd Fonts. `tools/make-fonts.mjs` makes the files; they stay under the SIL Open Font License (`fonts/OFL.txt`). Latin, Greek and Cyrillic letters are in it. Japanese, Chinese and Korean ones come from a font of your computer. When the page is in one of these languages, they stay upright where the others are italic.
 
+## Firefox
+
+The same files make both packages; `tools/package.py` writes the one for Firefox from the other and says why each thing differs:
+
+- Chromium reads an extension's stylesheet before those of the page, Firefox after them. The rules that are to give way to the site, and those for the marks, are therefore user stylesheets there (`"css_origin": "user"`, supported since Firefox 144).
+- The cursor in the input is a thin orange line there instead of a block, because Firefox does not know `caret-shape`, and the hint in an empty input begins at the first column.
+- Its scrollbars are coloured by the one property Firefox has for them.
+
+Otherwise it looks the same; the pages of both browsers were laid side by side.
+
 ## Languages
 
 The question and the extension's own texts are in English, Turkish, Japanese and Russian; the browser's language decides. In replies the script knows the dates, numbers and units of these four languages, and Japanese text, which has no spaces between words, is read character by character.
@@ -76,7 +90,14 @@ The question and the extension's own texts are in English, Turkish, Japanese and
     node web/tests/github_tests.mjs
     python3 web/tools/package.py
 
-The tests need Node 22 or later, openssl and Chromium. They start a Chromium of their own, without a window, and a small server on the same computer that stands in for the sites with made-up pages. Your own browser is not touched, and nothing goes to the internet. The last line packs the extension as one ZIP, the form in which the Chrome Web Store and Microsoft Edge Add-ons take it; `berkeDark-web-2.1.0.zip` in this folder is that package.
+The tests need Node 22 or later, OpenSSL and Chromium. They start a Chromium of their own, without a window, and a small server on the same computer that stands in for the sites with made-up pages. Your own browser is not touched, and nothing goes to the internet.
+
+The same three programs run in Firefox. `web/tests/firefox.mjs` stands between them and a Firefox of its own, into which it loads the package exactly as Firefox gets it; it needs Python 3.9 or later. Put this in front of any of the three:
+
+    chmod +x web/tests/firefox.mjs
+    FIREFOX=/path/to/firefox CHROMIUM=web/tests/firefox.mjs node web/tests/run_tests.mjs
+
+`package.py` writes three packages into the current folder, or into the one you name: the extension for the Chrome Web Store and Microsoft Edge Add-ons (`berkeDark-web-2.1.0.zip` in this folder is that package), the extension for Firefox Add-ons, and the theme for Firefox's own window from the folder `firefox`. `package.py --source FILE.zip` packs the source the way Mozilla's reviewers ask for it, with `web/store/BUILD.md` at the top.
 
 ## Limits
 
@@ -85,6 +106,6 @@ The tests need Node 22 or later, openssl and Chromium. They start a Chromium of 
 - Numbers in your own messages stay turquoise, because the script leaves those messages out.
 - GitHub's pages about itself (its start page before you sign in, features, prices) keep GitHub's look, and so do notebooks, PDFs, maps and 3D models, which it shows in frames of their own. Kimi's pages about itself (help, features, blog and the like) and its design tool are left out: they keep Kimi's look, and nothing is read there. In GitHub's light themes some README pictures that come in two versions stay in the light one; with GitHub set to Dark this does not happen.
 - On claude.ai, words of code are told apart by the colours of the site's own Dark and Light code themes. Under another code theme fewer kinds are recognised.
-- Tested with Chromium 159 on Linux. Other systems and other browsers built on Chromium have not been tried.
+- Tested with Chromium 159 and Firefox 162 on Linux. In Firefox the test pages were looked at beside those in Chromium; of the real sites one shared chat each on claude.ai, ChatGPT, Gemini, Grok, Qwen and Kimi, and pages of a public repository, all without an account. DeepSeek was seen there only on its test page. Other systems, older versions of Firefox and other browsers built on Chromium have not been tried.
 
 berkeDark is an independent project. It is not made, endorsed or supported by the companies behind these sites. Claude is a trademark of Anthropic, PBC; the other names belong to their owners. The licences are those of the whole repository (`LICENSE`), except for the font, as said above.

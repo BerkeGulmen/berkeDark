@@ -10,6 +10,7 @@ tsconfig.json
 **/*.ts
 terminal/**
 browser/**
+firefox/**
 *.vsix
 !LICENSE-NONCOMMERCIAL.md
 !LICENSE-INTERNAL-USE.md

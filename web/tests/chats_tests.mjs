@@ -59,7 +59,7 @@ const LOOK = {
 const HINT = '#input color ::placeholder';
 const ELSEWHERE = {
   'chatgpt-in': { '#composer borderTopColor': ['#composer', 'boxShadow'], '#input-room color ::before': ['#input', ...BEFORE], [HINT]: ['#input p', ...BEFORE] },   // its borders cannot be had, so the lines are a shadow
-  'chatgpt-out': { 'html scrollbarColor': ['html', GROUND, '::-webkit-scrollbar-thumb'], '#send backgroundColor': ['#send', GROUND, '::before'], '#menu backgroundColor': ['#menu > nav', GROUND], '#menu-chosen color': null, '#dialog backgroundColor': ['#dialog-box', GROUND] },
+  'chatgpt-out': { 'html scrollbarColor': process.env.FIREFOX ? ['html', 'scrollbarColor', null, 'slide'] : ['html', GROUND, '::-webkit-scrollbar-thumb'], '#send backgroundColor': ['#send', GROUND, '::before'], '#menu backgroundColor': ['#menu > nav', GROUND], '#menu-chosen color': null, '#dialog backgroundColor': ['#dialog-box', GROUND] },
   'gemini-in': { [HINT]: ['#input', ...BEFORE] },
   'gemini-out': { [HINT]: ['#hint', 'color'] },
   grok: { '#rule borderTopColor': ['#rule-line', GROUND], [HINT]: ['#input p', ...BEFORE] },
@@ -152,7 +152,8 @@ async function end(code) {
   rmSync(ROOM, { recursive: true, force: true });
   process.exit(code);
 }
-setTimeout(() => { console.log('FAILED  the tests did not end within 90 seconds'); end(1); }, 90000).unref();
+const SECONDS = process.env.FIREFOX ? 240 : 90;
+setTimeout(() => { console.log(`FAILED  the tests did not end within ${SECONDS} seconds`); end(1); }, SECONDS * 1000).unref();
 for (const event of ['uncaughtException', 'unhandledRejection']) process.on(event, error => { console.log('FAILED  ' + error.stack); end(1); });
 
 /* What the tests ask a page. All of it runs inside of the page. */
@@ -185,8 +186,10 @@ const questions = () => {
       const { left, right, top } = root.getBoundingClientRect(), own = style(root), at = (side, edge) => parseFloat(own[`padding${side}`]) + parseFloat(own[`border${side}Width`]);
       return { box: { left: left + at('Left'), right: right - at('Right'), top: top + at('Top'), bottom: top + at('Top') + parseFloat(own.lineHeight) } };
     }
-    const node = wordsOf(root), from = node.data.search(/\S/), to = from + node.data.slice(from).match(/^\S{1,12}/)[0].length, range = document.createRange();
-    range.setStart(node, from); range.setEnd(node, to);
+    const node = wordsOf(root), from = node.data.search(/\S/), range = document.createRange();
+    let to = from + node.data.slice(from).match(/^\S{1,12}/)[0].length;
+    range.setStart(node, from);
+    do range.setEnd(node, to); while (range.getClientRects().length > 1 && --to > from + 1);   // an address may go on in the next line
     return { box: range.getClientRects()[0], letter: range.getBoundingClientRect().width / (to - from) - parseFloat(style(node.parentElement).fontSize) * .6 };
   }
   /* how many letters away from the edge that the band of your message begins at; on an Arabic page that is the right one */
@@ -204,6 +207,8 @@ const questions = () => {
     const own = ['::before', null].map(part => [style(element, part), part]).filter(([own, part]) => isPart(own, part) && (!part || own.position === 'absolute' && parseFloat(own.width) > 20)).map(([own]) => numbersOf(colourOf(own.backgroundColor)));
     return own.find(ground => ground[3] === 1) || own.reduceRight((below, ground) => over(ground, below), element.parentElement ? behind(element.parentElement) : [255, 255, 255]);
   }
+
+  const isOurs = element => style(element).fontFamily.replaceAll('"', '').startsWith('berkeDark Mono');   // not every browser writes the quotes
 
   window.ask = {
     values: places => places.map(([selector, property, part]) => style(document.querySelector(selector), part)[property]),
@@ -241,12 +246,14 @@ const questions = () => {
       return line;
     }))],
     /* The colours of the page. Of the other properties the browser tells what was written, though it paints the contrast theme's. */
-    all: () => [...new Set([...each()].filter(([, , element]) => !element.closest('svg')).flatMap(([, own]) => ['color', 'backgroundColor', 'outlineColor'].map(property => colourOf(own[property]))))],
+    all: () => [...each()].filter(([, , element]) => !element.closest('svg')).flatMap(([name, own]) => ['color', 'backgroundColor', 'outlineColor'].map(property => [`${name} ${property}`, colourOf(own[property])])),
+
+    system: name => { const probe = document.body.appendChild(document.createElement('i')); probe.style.color = name; const ink = colourOf(style(probe).color); probe.remove(); return ink; },
 
     type: names => names.map(name => { const { fontStyle, fontWeight, fontSize, textDecorationLine } = style(byId(name)); return [name, `${fontStyle} ${fontWeight} ${Math.round(parseFloat(fontSize) / size() * 100)} ${textDecorationLine}`.replace(' none', '')]; }),
     /* words that are set in another type, and words whose letters are not six tenths of their size wide */
-    others: () => [...new Set(shown().filter(element => isWord(element) && !style(element).fontFamily.startsWith('"berkeDark Mono"')).map(element => element.closest('[id]').id))],
-    drawn: () => shown().filter(element => isWord(element) && element.localName !== 'textarea' && style(element).fontFamily.startsWith('"berkeDark Mono"')).map(element => [nameOf(element), +firstWord(element).letter.toFixed(3)]).filter(([, letter]) => Math.abs(letter) > .03),
+    others: () => [...new Set(shown().filter(element => isWord(element) && !isOurs(element)).map(element => element.closest('[id]').id))],
+    drawn: () => shown().filter(element => isWord(element) && element.localName !== 'textarea' && isOurs(element)).map(element => [nameOf(element), +firstWord(element).letter.toFixed(3)]).filter(([, letter]) => Math.abs(letter) > .03),
     cuts: () => [...document.fonts].filter(font => font.status === 'loaded').map(font => [font.family.replaceAll('"', ''), font.weight, font.style].join(' ')).sort(),
     size, row,
     /* how many letters wide an element is */
@@ -260,6 +267,7 @@ const questions = () => {
     /* how many rows lie between two elements */
     between: (above, below) => +((byId(below).getBoundingClientRect().top - byId(above).getBoundingClientRect().bottom) / row()).toFixed(2),
     box: selector => { const { left, top, right, bottom } = document.querySelector(selector).getBoundingClientRect(); return { left, top, right, bottom }; },
+    level: name => { const own = document.body.style; own.position = own.top = ''; if (name) { const { top } = byId(name).getBoundingClientRect(); own.position = 'relative'; own.top = Math.round(top) - top + 'px'; } },
     /* words that something else lies on */
     covered: names => names.filter(name => { const element = byId(name); element.scrollIntoView({ block: 'center' }); const { left, right, top, bottom } = firstWord(element).box; return ![left + 2, right - 2].every(x => element.contains(document.elementFromPoint(x, (top + bottom) / 2))); }),
     /* words inside an element that need a second line or stand out of it */
@@ -272,7 +280,7 @@ const questions = () => {
       ...shown().filter(element => element.scrollWidth > element.clientWidth + 1 && /auto|scroll/.test(style(element).overflowX) && !element.closest('#code, #shell, #table') && !element.querySelector('#table, #code, #shell')).map(nameOf)],
     outside: () => shown().filter(element => { const { left, right, width } = element.getBoundingClientRect(); let holder = element.parentElement; while (holder && style(holder).overflowX === 'visible') holder = holder.parentElement; return width && (right > innerWidth + 1 || left < -1) && !holder && !element.closest('#mine-actions'); }).map(nameOf),
     /* colour and type of what has been typed */
-    typed: () => { const field = byId('input'), own = style(field.localName === 'textarea' ? field : wordsOf(field).parentElement); return [colourOf(own.color), own.fontStyle, own.fontWeight, parseFloat(own.fontSize) / size(), own.fontFamily.split(',')[0]]; },
+    typed: () => { const field = byId('input'), own = style(field.localName === 'textarea' ? field : wordsOf(field).parentElement); return [colourOf(own.color), own.fontStyle, own.fontWeight, parseFloat(own.fontSize) / size(), isOurs(field)]; },
 
     /* the marks inside an element, as "number 200 | date 16:05"; the kinds without their domain */
     marks: selector => {
@@ -291,14 +299,16 @@ const questions = () => {
     count: () => [...CSS.highlights.values()].reduce((sum, highlight) => sum + highlight.size, 0),
     lost: () => [...CSS.highlights.values()].flatMap(highlight => [...highlight]).filter(({ startContainer }) => !startContainer.isConnected).length,
 
-    /* the greatest difference between two pictures, in one colour of one point */
-    apart: async (...pictures) => {
-      const [one, other] = await Promise.all(pictures.map(async picture => {
+    /* the greatest difference between two pictures, in one colour of one point; `slack`: one of them may stand so many points higher */
+    apart: async (first, second, slack = 0) => {
+      const [one, other] = await Promise.all([first, second].map(async picture => {
         const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(picture), sign => sign.charCodeAt(0))])), sheet = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
         sheet.drawImage(bitmap, 0, 0);
-        return sheet.getImageData(0, 0, bitmap.width, bitmap.height).data;
+        return sheet.getImageData(0, 0, bitmap.width, bitmap.height);
       }));
-      return one.length === other.length ? one.reduce((most, part, i) => Math.max(most, Math.abs(part - other[i])), 0) : Infinity;
+      if (one.width !== other.width || one.height !== other.height) return Infinity;
+      const line = one.width * 4, far = (above, below) => above.reduce((most, part, i) => Math.max(most, Math.abs(part - below[i])), 0);
+      return Math.min(...[0, slack, -slack].map(down => far(one.data.subarray(Math.max(0, down) * line, one.data.length + Math.min(0, down) * line), other.data.subarray(Math.max(0, -down) * line, other.data.length - Math.max(0, down) * line))));
     },
     /* everything that can be seen of every element, one text for each: its colours, lines, shadows, type, place */
     look: () => Object.fromEntries([document.documentElement, ...document.body.querySelectorAll('*:not(script, style)')].flatMap((element, at) => [null, '::before', '::after', '::marker', '::placeholder'].map(part => {
@@ -412,7 +422,7 @@ function same(what, is, wanted) {
   console.log(`FAILED  ${what}\n        is      ${JSON.stringify(is)}\n        wanted  ${JSON.stringify(wanted)}`);
 }
 /* Two pictures of the same thing: when a page is painted anew, a point may come out one shade apart. */
-const alike = async (tab, one, other) => one === other || await tab.ask('apart', one, other) < 3;
+const alike = async (tab, one, other, slack) => one === other || await tab.ask('apart', one, other, slack) < 3;
 const different = (one, other) => Object.keys({ ...one, ...other }).filter(name => one[name] !== other[name]);
 const PAGE = colour('bg:base.background'), INKS = [...Object.values(pool.palette).map(({ hex }) => parts(hex).join(' ')), ...Object.keys(TONES).map(colour)];
 const texts = JSON.parse(read(PACKAGE, '_locales/en/messages.json'));
@@ -451,16 +461,16 @@ for (const face of FACES) {
 
   /* type and places */
   test('all words are set in the type of the package, but no formula, no drawing and no sign', await tab.ask('others'), { 'gemini-in': ['lumi', 'formula', 'icon'], 'gemini-out': ['icon'], qwen: ['codicon', 'formula'], deepseek: ['formula', 'drawing'] }[face] || ['formula']);
-  test('lists have hyphens and numbers', await Promise.all(['bullet', 'nested-item', 'number', 'nested-bullet', 'task'].map(tab.marker)), ['- ', '1. ', '1. ', '- ', '- '].map(sign => face === 'gemini-in' && sign === '1. ' ? 'counter(list-item) ". "' : sign));
+  test('lists have hyphens and numbers', (await Promise.all(['bullet', 'nested-item', 'number', 'nested-bullet', 'task'].map(tab.marker))).map(sign => sign?.replace('counter(list-item) ". "', '1. ')), ['- ', '1. ', '1. ', '- ', '- ']);   // Chromium names a sign that is set by "content" as it is written
   const [hint, , hintPart] = ELSEWHERE[face]?.[HINT] || ['#input', 'color', '::placeholder'];
   test('the hint in the input is upright', await tab.ask('values', [[hint, 'fontStyle', hintPart]]), ['normal']);
-  test('it begins behind the block of the cursor, and what you write begins under it', await tab.ask('indents', [[hint, hintPart], ['#input']]), [1, 0]);
+  test('it begins behind the block of the cursor, and what you write begins under it', await tab.ask('indents', [[hint, hintPart], ['#input']]), [await tab.run(() => CSS.supports('caret-shape', 'block')) ? 1 : 0, 0]);
   test('its four cuts are there', await tab.ask('cuts'), ['400 italic', '400 normal', '700 italic', '700 normal'].map(cut => 'berkeDark Mono ' + cut));
   test('slanted, bold and underlined words', await tab.ask('type', Object.keys(TYPE)), Object.entries(TYPE));
   test('what you write in other fields is upright and as large as the site shows it', await tab.ask('values', [['#note', 'fontStyle'], ['#note', 'fontSize']]), ['normal', '14px']);
   await tab.run(() => { scrollTo(0, 0); document.getElementById('input').focus(); });
   await tab.send('Input.insertText', { text: 'light 40 m' });
-  test('typed words are green and slanted', await tab.ask('typed'), [colour('chat.user.input.text'), 'italic', '400', 1, '"berkeDark Mono"']);
+  test('typed words are green and slanted', await tab.ask('typed'), [colour('chat.user.input.text'), 'italic', '400', 1, true]);
   test('no button lies on them', await tab.ask('pressed', ['plus', 'chooser', 'dictate', 'send']), []);
   const [field, room] = [await tab.ask('box', '#input'), await tab.ask('box', '#composer')];
   test('and the input has room for them', field.left >= room.left && field.right <= room.right + 1 && field.right - field.left > 500, true);
@@ -538,13 +548,15 @@ for (const face of FACES) {
     await layer(false);
     test('its scrollbars stay narrow', await tab.ask('values', [['html', 'scrollbarWidth'], ['#code', 'scrollbarWidth']]), ['thin', 'thin']);
   }
-  /* letters that begin half a point further along are drawn a little otherwise: there the window is one point wider */
+  /* letters that begin half a point further along are drawn a little otherwise: there the window is one point wider, and what
+     begins inside of a point is moved to a whole one. Firefox may still set the letters of a line one point higher. */
   const begins = async width => { await tab.width(width, 3000); return (await tab.ask('box', '#mine')).left; }, pictures = [];
   let edge = await begins(1600);
-  if (elsewhere && edge % 1 !== elsewhere.edge % 1) edge = await begins(1601);
-  for (const [from, to] of ALIKE) { const [above, below] = [await tab.ask('box', '#' + from), await tab.ask('box', '#' + to)]; pictures.push(await tab.picture({ left: Math.floor(edge), top: above.top, right: Math.floor(edge) + 700, bottom: below.bottom })); }
+  if (elsewhere && Math.abs(edge % 1 - elsewhere.edge % 1) > .1) edge = await begins(1601);
+  for (const [from, to] of ALIKE) { await tab.ask('level', from); const [above, below] = [await tab.ask('box', '#' + from), await tab.ask('box', '#' + to)]; pictures.push(await tab.picture({ left: Math.floor(edge), top: above.top, right: Math.floor(edge) + 700, bottom: below.bottom })); }
   elsewhere ??= Object.assign(pictures, { edge });
-  test(`these parts look as on ${FACES[0]}`, (await Promise.all(ALIKE.map(async (part, i) => (face === 'kimi' && part[0] === 'table') || await alike(tab, pictures[i], elsewhere[i]) ? '' : part.join(' … ')))).filter(Boolean), []);
+  await tab.ask('level');
+  test(`these parts look as on ${FACES[0]}`, (await Promise.all(ALIKE.map(async (part, i) => (face === 'kimi' && part[0] === 'table') || await alike(tab, pictures[i], elsewhere[i], process.env.FIREFOX ? 1 : 0) ? '' : part.join(' … ')))).filter(Boolean), []);
   await both(page => page.width(1600));
   for (const system of ['light', 'dark']) { await tab.media(system); await tab.picture(); }   // the first picture of a page is not quite like those after it
   const [night, there] = [await tab.ask('look'), await plain.ask('look')], picture = await tab.picture();
@@ -552,12 +564,24 @@ for (const face of FACES) {
   test('the same when the site is set to its light theme', [different(night, await tab.ask('look')), await alike(tab, await tab.picture(), picture)], [face === 'qwen' ? ['sign'] : [], true]);   // there a black picture, which is turned white
   test('without berkeDark its two themes differ', different(there, await plain.ask('look')).length > 100, true);
   await both(async page => { await page.media('dark', 'print'); await page.run("self.choose?.('dark')"); });
+  /* Styles that are worked out from the beginning: Firefox does not look again at a menu that is open while the medium changes.
+     And each page is in front, or there would be no picture, and has the pointer in its corner. */
+  const anew = async page => {
+    await page.show();
+    await page.run(() => { const own = document.documentElement.style; own.display = 'none'; document.body.offsetHeight; own.display = ''; });
+    await page.point({ left: 0, top: 0, right: 0, bottom: 0 });
+    await page.picture();
+  };
+  const paper = {};
+  await both(async page => { await anew(page); paper[page === tab] = await page.ask('look'); });   // the pointer is only on the page in front
   /* on Kimi the columns of a table keep the widths that the site has measured on the screen */
   const table = face === 'kimi' ? await tab.run(() => { const all = [...document.body.querySelectorAll('*:not(script, style)')]; return all.filter(element => element.closest('#table table')).map(element => element.id || `${all.indexOf(element) + 1} ${element.localName}`); }) : [];
-  test('printing stays as the site made it', different(await plain.ask('look'), await tab.ask('look')).filter(name => !table.includes(name)), []);
+  test('printing stays as the site made it', different(paper.false, paper.true).filter(name => !table.includes(name)), []);
   await both(page => page.media('dark', '', 'active'));
-  const theirs = await plain.ask('all');
-  test('under a contrast theme there are only its colours', (await tab.ask('all')).filter(ink => !theirs.includes(ink)), []);
+  await both(anew);
+  const theirs = [...(await plain.ask('all')).map(([, ink]) => ink), await plain.ask('system', 'LinkText')];
+  await tab.show();
+  test('under a contrast theme there are only its colours', (await tab.ask('all')).filter(([, ink]) => !theirs.includes(ink)), []);
   await both(page => page.media());
   for (const width of [1100, 800, 480, 360]) {
     await both(page => page.width(width));
@@ -799,7 +823,13 @@ const list = await shelf();
 same('at the end all pages have their marks', await marked(), names);
 await list.anew();
 for (const name of names) await tabs[name].run(() => document.getElementById('reply').append(' 12'));
-same('the old script in a page that is open during an update stops: it would not hear a no any more', await marked(), []);
+if (process.env.FIREFOX) {   // it starts the new script in the pages that are open, and closes those of the extension
+  same('after an update the new script goes on in the pages that are open', await marked(), names);
+  const again = await open(`chrome-extension://${(await list.own()).id}/welcome.html`);
+  await press(again, 'no');
+  same('and hears a no', await marked(), []);
+  await again.close();
+} else same('the old script in a page that is open during an update stops: it would not hear a no any more', await marked(), []);
 const { version, state: condition, errors } = await list.own();
 same('the browser has nothing to say against the package', [version, condition, errors], [JSON.parse(read(PACKAGE, 'manifest.json')).version, 'ENABLED', 0]);
 same('the same version loaded anew does not ask again', (await asking()).length, 0);
@@ -812,6 +842,7 @@ await end(bad ? 1 : 0);
 /* Version 2.0 comes from the project's history. Both versions lie one after the other in the same folder, because the browser
    knows an extension by its folder; to load that anew is an update then. */
 async function update() {
+  if (process.env.FIREFOX) return console.log('not tested: the update, because Firefox never had version 2.0');
   const folder = join(ROOM, 'package'), old = join(ROOM, 'old', 'web');
   mkdirSync(dirname(old));
   try { execFileSync('tar', ['-x', '-C', dirname(old)], { input: execFileSync('git', ['-C', PROJECT, 'archive', '58fa6e0', 'web'], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }) }); } catch { return console.log('not tested: the update, because version 2.0 is not in the history here'); }
