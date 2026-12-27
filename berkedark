@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """berkeDark's installer: one command for every surface berkeDark covers.
 
-    ./berkedark install [TARGET ...]     install the targets (all when none is named)
-    ./berkedark uninstall [TARGET ...]   take berkeDark out again: files it placed go, the keys it set go back
-    ./berkedark status                   what berkeDark has installed, file by file
-    ./berkedark settings                 create your settings file, with commented examples
-    ./berkedark qwen-diff-patch [ARGS]   the separate, explicit patch for Qwen Code's diff blocks
-                                         (ARGS: --dry-run, --restore, --root DIR; see cli/README.md)
+    python3 berkedark install [TARGET ...]     install the targets (all when none is named)
+    python3 berkedark uninstall [TARGET ...]   take berkeDark out again: files it placed go, the keys it set go back
+    python3 berkedark status                   what berkeDark has installed, file by file
+    python3 berkedark settings                 create your settings file, with commented examples
+    python3 berkedark qwen-diff-patch [ARGS]   the separate, explicit patch for Qwen Code's diff blocks
+                                               (ARGS: --dry-run, --restore, --root DIR; see cli/README.md)
 
     --dry-run (with install or uninstall) says what would change and changes nothing.
 
@@ -55,7 +55,7 @@ SETTINGS_TEMPLATE = '''# berkeDark: your own changes to berkeDark's colours.
 #
 # berkeDark's colours all come from one pool (pool/pool.json in berkeDark's folder): a palette of named
 # colours, and classes (what a colour is used for) that name palette colours. Change either here, then run
-#     ./berkedark install
+#     python3 berkedark install
 # and every berkeDark file is written again with your changes. Remove a line to go back to berkeDark's own.
 # The class names and their meaning are in pool/pool.json ("roles"); `python3 pool/tools/pool.py list` lists them.
 
@@ -739,12 +739,12 @@ def install_terminal(tree: Path, record: Record) -> int:
                 continue
             else:
                 line = line.replace("@SHELL@", shell)
-            note = (f"your shell, {shell}, is set in berkeDark.ini; run ./berkedark install again after you change"
+            note = (f"your shell, {shell}, is set in berkeDark.ini; run python3 berkedark install again after you change"
                     " the shell (shell= in foot.ini, or $SHELL)")
         ini.append(line)
     ini = "\n".join(ini) + "\n"
 
-    comment = ["# berkeDark: its colours, cursor and shell= live in berkeDark.ini, written by ./berkedark install;",
+    comment = ["# berkeDark: its colours, cursor and shell= live in berkeDark.ini, written by python3 berkedark install;",
                "# run it again after you change your shell."]
     if text is not None and include in split_lines(text)[0]:
         new, added = text, []
@@ -814,7 +814,7 @@ def install_qwen(tree: Path, record: Record):
     keys = {("ui", "theme"): str(theme)}
     data, records = merge_json(settings, keys)
     say(record.write("qwen", settings, data, edit=("json", records)), settings, fmt_keys(keys))
-    print("  note          ```diff blocks need a separate, explicit step: ./berkedark qwen-diff-patch --dry-run")
+    print("  note          ```diff blocks need a separate, explicit step: python3 berkedark qwen-diff-patch --dry-run")
 
 
 def install_codex(tree: Path, record: Record):
@@ -1034,7 +1034,7 @@ def cmd_settings() -> int:
         return 0
     SETTINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
     SETTINGS_FILE.write_text(SETTINGS_TEMPLATE, encoding="utf-8")
-    print(f"Created {SETTINGS_FILE}: change a colour there, then run ./berkedark install")
+    print(f"Created {SETTINGS_FILE}: change a colour there, then run python3 berkedark install")
     return 0
 
 

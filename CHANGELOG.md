@@ -12,6 +12,9 @@ Since 2.1.0 the VS Code extension, the browser extension and the release on GitH
 ### Changed
 - The theme for Firefox has new colours, chosen one by one: a thin line in five colours along the top edge and black behind the tabs, a wine-red active tab and sidebar, a dark grey toolbar with amber icons, a dark forest-green address bar, and black menus outlined in lavender
 
+### Fixed
+- The install command in the README is now `python3 berkedark install`: a copy downloaded from GitHub does not carry the permission that `./berkedark` needs
+
 ## [2.1.0] - 2026-12-24
 
 ### Added
